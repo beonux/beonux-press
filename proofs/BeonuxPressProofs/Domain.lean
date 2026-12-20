@@ -32,27 +32,18 @@ def hasDotDot : List Char → Bool
 /-- Safe archive member path predicate. -/
 def isSafeArchiveEntry : List Char → Bool
   | [] => false
-  | '/' :: _ => false
-  | cs => !hasDotDot cs
+  | c :: rest => (c != '/') && !hasDotDot (c :: rest)
 
 /-- Absolute paths can never enter a press media bundle. -/
 theorem archive_rejects_absolute (rest : List Char) :
-    isSafeArchiveEntry ('/' :: rest) = false := rfl
+    isSafeArchiveEntry ('/' :: rest) = false := by
+  simp [isSafeArchiveEntry]
 
 /-- Accepted archive entries contain no `..` traversal. -/
-theorem archive_no_dotdot (c : Char) (rest : List Char) (hne : c ≠ '/')
+theorem archive_no_dotdot (c : Char) (rest : List Char)
     (h : isSafeArchiveEntry (c :: rest) = true) :
     hasDotDot (c :: rest) = false := by
-  unfold isSafeArchiveEntry at h
-  cases hc : c == '/' with
-  | true =>
-    have heq : c = '/' := beq_iff_eq.mp hc
-    exact False.elim (hne heq)
-  | false =>
-    split at h
-    · contradiction
-    · exact False.elim (hne rfl)
-    · simp only [Bool.not_eq_true'] at h
-      exact h
+  simp [isSafeArchiveEntry, Bool.and_eq_true] at h
+  exact h.2
 
 end BeonuxPressProofs
