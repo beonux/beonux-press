@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: MIT
+% Generated deterministically from brand-guidelines/trademark-and-asset-usage.md via scripts/build-docs.py
+\documentclass[porcelain,portrait]{beonux-press}
+
+\beonuxTitle{Brand Guidelines}
+\beonuxSubtitle{Name capitalisation, plain b logo clear-space rules, and canonical Dusk and Porcelain colour tokens.}
+\beonuxVersion{0.0.1}
+\beonuxDate{December 2026}
+\beonuxKicker{BRAND \& LEGAL GUIDELINES}
+\beonuxBadge{IDENTITY}
+\beonuxAssetDir{../assets}
+
+\begin{document}
+\makebeonuxcover
+
+\beonuxsectiontag{BRAND \& LEGAL GUIDELINES}{IDENTITY}
+\section{Name \& Capitalization}
+\begin{itemize}
+\item \beonuxkey{Product / Organization:} \beonuxkey{Beonux} (or lowercase \beonuxcode{beonux} in CLI/repo identifiers such as \beonuxcode{beonux-src}, \beonuxcode{beonux-shell}).
+\item Never write \beonuxcode{BeoNux} or \beonuxcode{BEONUX} outside all-caps UI eyebrows.
+\end{itemize}
+\section{Logo Rules}
+\begin{itemize}
+\item Always use the \beonuxkey{plain geometric \beonuxcode{b} mark} from \href{https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg}{Beonux Icons}.
+\item \beonuxkey{Never} enclose the \beonuxcode{b} mark inside a circle, badge, or drop-shadow frame.
+\item Maintain clear space equal to at least 25\% of the \beonuxcode{b} height on all sides.
+\end{itemize}
+\section{Official Colour Palette (Dusk \& Porcelain)}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Token} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Hex} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Role} \\
+\midrule
+\beonuxkey{Dusk} & \beonuxcode{\#0D0D18} & Primary dark surface \& light-mode ink \\
+\beonuxkey{Porcelain} & \beonuxcode{\#F3F4F8} & Primary light surface \& dark-mode ink \\
+\beonuxkey{Periwinkle} & \beonuxcode{\#9CA2FF} & Dark-mode accent \\
+\beonuxkey{Indigo} & \beonuxcode{\#4349C8} & Light-mode accent \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+\section{Visual Specimens}
+\begin{beonuxrule}[COLOUR SWATCHES]
+\beonuxswatch{beonuxDusk}{Dusk}{\#0D0D18}\hspace{14pt}\beonuxswatch{beonuxSurface}{Porcelain}{\#F3F4F8}\hspace{14pt}\beonuxswatch{beonuxPeriwinkle}{Periwinkle}{\#9CA2FF}\hspace{14pt}\beonuxswatch{beonuxIndigo}{Indigo}{\#4349C8}
+\end{beonuxrule}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{XX}
+\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{../assets/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &
+\fcolorbox{beonuxHair}{white}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{../assets/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#FFFFFF)}}} \\
+\end{tabularx}
+
+\end{document}

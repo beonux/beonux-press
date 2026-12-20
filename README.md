@@ -77,11 +77,12 @@ Use a browser for the press kit. Contributors need Git, Make and Python 3. Deskt
 ## Quick Start
 
 ```sh
-make check
+make test
+make build   # requires TeX Live (pdflatex/lualatex) to recompile PDFs
 cat fact-sheet/beonux-v0.0.1-fact-sheet.md
 ```
 
-The check confirms the expected files are present. Before publishing, verify the release status and ask which build a quoted measurement describes.
+Every press artefact ships in **Markdown (`.md`)**, **LaTeX (`.tex`)** using the Beonux document class [tex/beonux-press.cls](tex/beonux-press.cls), and print-ready **PDF (`.pdf`)** modeled on the Beonux Build Workbook and Design Guidelines. Before publishing, verify the release status and ask which build a quoted measurement describes.
 
 ---
 
@@ -176,10 +177,11 @@ Do not use a planned launch date as evidence of release, a build target as a ben
 ## Development
 
 ```sh
-make check
+make test
+make build
 ```
 
-Verify links, inspect the release feed and record timings from three cold boots. List the USB model, firmware, CPU and the moment the launcher accepts input. Keep the [draft announcement](press-release/2027-01-01-beonux-v0.0.1-launch.md), [briefing](briefing-deck/beonux-briefing-deck.md) and fact sheet consistent.
+`make build` regenerates semantic `.tex` files from every `.md` source via [scripts/build-docs.py](scripts/build-docs.py) and compiles all 7 PDFs in parallel against [tex/beonux-press.cls](tex/beonux-press.cls). `make test` checks README structure, `.md` / `.tex` / `.pdf` parity, and runs [tests/test_press_kit.py](tests/test_press_kit.py). Verify links, inspect the release feed and record timings from three cold boots. Keep the [draft announcement](press-release/2027-01-01-beonux-v0.0.1-launch.md), [briefing](briefing-deck/beonux-briefing-deck.md) and fact sheet consistent.
 
 ---
 

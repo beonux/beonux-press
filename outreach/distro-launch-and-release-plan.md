@@ -3,12 +3,12 @@
 ## Part 1: New Year's Eve Release Countdown (Target: Jan 1, 2027 · 00:00 UTC)
 
 ### T-10 Days (Dec 21–23): Freeze & Green CI
-- [ ] Verify all `beonux` PRs (`beonux-src`, `beonux-iso`, `beonux-settings`, `beonux-upgrade`, `beonux-shell`, `.github`, `beonux-press`, `beonux.github.io`) are 100% green and merged to `main`.
+- [ ] Verify all 12 `beonux` PRs (`beonux-src`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-plymouth`, `beonux-upgrade`, `beonux-shell`, `beonux-icons`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
 - [ ] Build signed `x86-64-v3` and `znver4` OS images + Live ISOs (`SHA256SUMS` + GPG signatures).
 - [ ] Test Live USB boot + install on bare metal (AMD `znver4` desktop + Apple MacBook Air 2019).
 
 ### T-7 Days (Dec 24–27): Cloudflare, Email & Embargoed Press
-- [ ] Deploy `beonux.github.io` (`ssg` + `saas` theme) to Cloudflare Pages under **Team Beonux** (`beonux.com`).
+- [ ] Deploy `beonux.github.io` (`beonux.com`) and `beonux-wiki` (`wiki.beonux.com`) to Cloudflare Pages.
 - [ ] Configure Cloudflare Email Routing (`contact@beonux.com`, `security@beonux.com`, `press@beonux.com`, `hello@beonux.com`, `support@beonux.com` → Gmail) + Gmail "Send mail as" SMTP.
 - [ ] Verify Google Search Console, Bing Webmaster Tools, and `sitemap.xml` indexing.
 - [ ] Send embargoed Reviewer's Guide + ISO link to early Linux YouTubers and press (`Embargo: Jan 1, 00:00 UTC`).

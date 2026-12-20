@@ -14,7 +14,7 @@ The goal is to start the previous system if a new boot repeatedly fails. The hea
 
 ### Does the desktop phone home?
 
-First-login setup can contact Flathub. The optional local AI server uses loopback. A list of listening ports cannot tell you which outgoing requests an app makes. Inspect both before making a privacy claim.
+First-login seeding runs offline and makes zero network requests. The optional local AI server (`beonux-ai.service`) listens strictly on loopback (`127.0.0.1:11434`). Run `ss -tulnp` and inspect outbound connections separately before making a privacy claim.
 
 ### What does post-quantum mean here?
 
