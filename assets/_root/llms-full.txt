@@ -1,0 +1,311 @@
+# Beonux Press
+
+> Official Beonux OS press room at media.beonux.com: embargoed press release, technical fact sheet, reviewer's guide, PDF/TeX/Markdown downloads, logos, wallpapers, and screenshots.
+
+# Launch press release
+
+> Read the embargoed Beonux OS 0.0.1 announcement set for 1 January 2027 at 00:00 UTC.
+
+## Embargo and formats
+
+**Embargoed until 1 January 2027 at 00:00 UTC.:** Confirm links, hashes, and test notes before you publish.
+
+Download this release in your preferred format:
+
+- [Press Release PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
+- [LaTeX source (.tex)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
+- [Plain Markdown (.md)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md)
+
+## Beonux gives Linux users room to work
+
+London, UK — Beonux OS 0.0.1 brings a smooth scrolling desktop to a fast CachyOS-based Linux system. Open a browser next to your notes, add a terminal, and scroll back. Every window keeps its full width.
+
+Niri runs the scrolling strip. Beonux Shell keeps search, spaces, and quick controls close at hand. Pick the deep tones of Dusk or the crisp daylight look of Porcelain.
+
+Beonux keeps read-only core files apart from your personal data. Run portable AppImages from `~/Applications` or build an Arch dev box with Distrobox. When a remote server supports it, SSH prefers hybrid post-quantum key exchange.
+
+## Boilerplate and contact
+
+Beonux OS is an open-source Linux desktop built across 12 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
+
+# Technical fact sheet
+
+> Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print.
+
+## Download formats
+
+- [Technical Fact Sheet PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) (Porcelain cover, 2 pages)
+- [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-fact-sheet.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-fact-sheet.md)
+
+## Core stack at a glance
+
+Beonux lets you change your daily apps while keeping the base system steady.
+
+| Area | How Beonux builds it | What reviewers should test |
+| --- | --- | --- |
+| Read-only core | Arch, CachyOS kernel, EROFS + `dm-verity` `/usr`, Btrfs `/home` and `/var` | Active verity mount, root hash check, LUKS2 |
+| Scrolling desktop | Niri on Wayland, Beonux Shell (Dusk & Porcelain), Beonux Icons, Kitty, Yazi | Display scaling, input feel, sleep and wake |
+| User apps | AppImages in `~/Applications`, Arch tools in Distrobox with Podman | File paths, XDG folders, container access |
+
+## Hardware profiles and recovery
+
+We build two main CPU tiers. `x86-64-v3` runs on most Intel and AMD PCs, plus the 2019 MacBook Air. `znver4` targets AMD Zen 4 and 5 chips.
+
+Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
+
+## Privacy and security
+
+OpenSSH prefers `mlkem768x25519-sha256` with safe fallback for older hosts. Fresh boots target zero open ports (`ss -tulnp`), with `nftables` dropping unknown inbound traffic. The optional local AI server binds strictly to loopback (`127.0.0.1:11434`).
+
+# Logos & brand rules
+
+> Download official plain b marks, wordmarks, and Dusk and Porcelain colours for editorial use.
+
+## Logo specimens
+
+Grab the complete logo pack in [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) (SVG + 300-DPI PNG) or read the [Brand Guidelines PDF](/downloads/files/trademark-and-asset-usage.pdf).
+
+  
+    <img src="/images/beonux-symbol-white.svg" alt="White plain b symbol on Dusk surface" />
+    **Plain b symbol (Dusk)** — Use on dark surfaces.
+    <a href="/images/beonux-symbol-white.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
+  
+  
+    <img src="/images/beonux-symbol-black.svg" alt="Dark plain b symbol on Porcelain surface" />
+    **Plain b symbol (Porcelain)** — Use on light surfaces.
+    <a href="/images/beonux-symbol-black.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
+  
+  
+    <img src="/images/beonux-wordmark-white.svg" alt="White Beonux wordmark on Dusk surface" />
+    **Beonux wordmark (Dusk)** — Full lockup for dark headers.
+    <a href="/images/beonux-wordmark-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
+  
+  
+    <img src="/images/beonux-wordmark-black.svg" alt="Dark Beonux wordmark on Porcelain surface" />
+    **Beonux wordmark (Porcelain)** — Full lockup for light print.
+    <a href="/images/beonux-wordmark-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
+  
+
+## Name and usage rules
+
+Write **Beonux** in titles and prose, or lowercase `beonux` in commands and repo names. Never write `BeoNux` or `BEONUX` outside small uppercase labels.
+
+Always use the **plain b mark** with zero circle, badge, or drop shadow around it. Keep clear space equal to at least 25% of the mark height on all four sides.
+
+## Official colour palette
+
+| Token | Hex | Role |
+| --- | --- | --- |
+| Dusk | `#0D0D18` | Primary dark canvas and light-mode ink |
+| Porcelain | `#F3F4F8` | Primary light canvas and dark-mode ink |
+| Periwinkle | `#9CA2FF` | Dark-mode accent |
+| Indigo | `#4349C8` | Light-mode accent |
+
+# Screenshots & b-roll
+
+> Download crisp desktop screenshots, Apple-style boot splashes, and official Dusk and Porcelain wallpapers.
+
+## Desktop and launcher captures
+
+Download every visual in one archive: [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip).
+
+  
+    <img src="/images/screen-desktop.jpg" alt="Beonux OS Dusk desktop with dock and top bar" />
+    **Dusk desktop** — Niri with Beonux Shell.
+    <a href="/images/screen-desktop.jpg" download>Download JPG</a>
+  
+  
+    <img src="/images/screen-launcher.jpg" alt="Beonux Shell Spotlight launcher above the dock" />
+    **Spotlight launcher** — Search and BeonuxAI.
+    <a href="/images/screen-launcher.jpg" download>Download JPG</a>
+  
+  
+    <img src="/images/screen-files.jpg" alt="Yazi file manager running inside Kitty on Beonux" />
+    **Files in Kitty** — Keyboard-first Yazi workflow.
+    <a href="/images/screen-files.jpg" download>Download JPG</a>
+  
+
+## Boot splash and wallpapers
+
+  
+    <img src="/images/plymouth-dusk.png" alt="Beonux Dusk Plymouth boot splash with centered plain b" />
+    **Boot splash (Dusk)** — Centered plain b and hairline bar.
+    <a href="/images/plymouth-dusk.png" download>Download PNG</a>
+  
+  
+    <img src="/images/plymouth-porcelain.png" alt="Beonux Porcelain light Plymouth boot splash" />
+    **Boot splash (Porcelain)** — Daylight startup screen.
+    <a href="/images/plymouth-porcelain.png" download>Download PNG</a>
+  
+  
+    <img src="/images/wallpaper-dark.jpg" alt="Official Beonux Dusk fold wallpaper" />
+    **Dusk &amp; Porcelain folds** — Official backdrop pair.
+    <a href="/images/wallpaper-dark.jpg" download>Dusk JPG</a> <a href="/images/wallpaper-light.jpg" download>Porcelain JPG</a>
+  
+
+## Suggested captions
+
+Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demonstration on Niri rather than an installer benchmark.
+
+# Guided briefing deck
+
+> Walk journalists through Beonux OS in five crisp slides, ready to present in widescreen PDF.
+
+## Download the slide deck
+
+- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (Dusk landscape, 6 slides)
+- [LaTeX source (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
+
+## Five-slide narrative
+
+1. **Leave a little more room:** Place a browser beside your writing, add a terminal, and scroll back while each window keeps its width.
+2. **Keep the core steady:** Show read-only EROFS beside writable Btrfs, the CachyOS kernel, and two CPU tiers.
+3. **Work in your own light:** Open the launcher and control centre, then switch Dusk to Porcelain with matching icons.
+4. **Bring your tools:** Demo a portable AppImage in `~/Applications` and an Arch Distrobox project.
+5. **Show the evidence:** Inspect SSH key exchange live and separate measured numbers from goals.
+
+# Reviewer's guide
+
+> Follow our embargoed evaluation route to test Niri, themes, AppImages, Distrobox, and cold boot times.
+
+## Embargo and downloads
+
+**Embargo until 1 January 2027 at 00:00 UTC.:** Email press@beonux.com before publication.
+
+- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)
+- [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
+
+## Hands-on test route
+
+Boot the Live ISO in a clean VM or on spare bare metal. Close the installer unless you plan to wipe the chosen disk.
+
+1. Open Kitty with **Super + Return** and Yazi with **Super + E**.
+2. Add a browser, press **Super + H** twice, then **Super + L** to watch windows hold their width.
+3. Press **Super + A** and compare Dusk and Porcelain on the same screen.
+4. Compare an AppImage in `~/Applications` with an Arch Distrobox project and check where each writes settings.
+
+## Measure what matters
+
+Record the commit hash, image SHA-256, CPU tier, USB model, and firmware version. Time three cold boots from the boot menu until the launcher accepts text. Share all three times beside our 60-second goal. Hide host names, keys, and personal files before sharing captures.
+
+# Press FAQ
+
+> Direct answers to the five questions reporters and reviewers ask most about Beonux OS.
+
+Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
+
+## Why try Beonux over Arch or CachyOS?
+
+Try the scrolling desktop first. Open a third app and scroll back to the first without losing window width. Beonux also keeps read-only boot files apart from your project tools.
+
+## Where do user apps go?
+
+Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store settings in `~/.config` and data in `~/.local/share`. For pacman or AUR builds, create an Arch Distrobox container.
+
+## Can I roll back an update?
+
+Beonux aims to boot your prior slot if a new update fails three times. `beonux-health.service` checks the greeter and core units before blessing the boot. Still keep separate backups of your own files.
+
+## Does Beonux phone home?
+
+First-login seeding runs offline with zero web calls. The optional local AI server binds strictly to loopback (`127.0.0.1:11434`). Always inspect both `ss -tulnp` and outbound traffic on your test host.
+
+## What does post-quantum mean here?
+
+OpenSSH prefers `mlkem768x25519-sha256` when talking to modern servers. Older servers still negotiate classic X25519. Other apps and disk encryption use their own separate layers.
+
+# About & leadership
+
+> Meet the creator behind Beonux OS and review our open 12-repository engineering model.
+
+## Project mission
+
+Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop, and local AI. All code stays open with clear build steps and fast tests.
+
+## Creator bio
+
+**Sebastien Rousseau** started Beonux in London, UK. He builds fast Linux tools, Rust code, and clean visual systems with zero bloat. For talks or quotes, email **press@beonux.com**.
+
+## Open-source structure
+
+We keep Beonux in 12 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+
+# Launch schedule
+
+> Track our 1 January 2027 launch dates, embargo lift, and press news steps.
+
+## Download the launch plan
+
+- [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (Dusk cover, 3 pages)
+- [LaTeX source (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
+
+## Release countdown
+
+| Milestone | Window | Key deliverables |
+| --- | --- | --- |
+| T-10 Days | Dec 21–23 | Green CI across all 12 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| T-7 Days | Dec 24–27 | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
+| T-1 Day | Dec 31 | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
+| T-0 Launch | Jan 1 · 00:00 UTC | Lift embargo, publish GitHub Releases, notify press and distro trackers |
+
+## Distribution channels
+
+We send the launch note to DistroWatch and DistroWiz first. Next, we brief Linux news sites like 9to5Linux, It's FOSS, Linuxiac, Phoronix, and LWN. We also share early ISOs with video reviewers, podcasts, Hacker News, Lobsters, and Mastodon.
+
+# All downloads
+
+> Download the full press kit ZIP or grab individual PDFs, TeX files, logos, and SHA-256 sums.
+
+## Media bundles (ZIP)
+
+Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one full pack or grab just what you need.
+
+| Bundle | Contents | Download |
+| --- | --- | --- |
+| Complete Press Kit | All logos, screenshots, wallpapers, 7 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Brand Logos Pack | Plain `b` symbol & wordmarks (Dusk + Porcelain, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
+| Visuals & Wallpapers | Desktop captures, Plymouth Dusk/Porcelain, folds, 4K tour GIF | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
+| Documents Pack | All 7 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+
+## Print-ready documents (PDF, TeX, MD)
+
+| Document | PDF | LaTeX | Markdown |
+| --- | --- | --- | --- |
+| Press Release | [PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) | [MD](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md) |
+| Technical Fact Sheet | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
+| Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
+| Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
+| Guided Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
+| Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
+| Launch & Outreach Plan | [PDF](/downloads/files/distro-launch-and-release-plan.pdf) | [TeX](/downloads/files/distro-launch-and-release-plan.tex) | [MD](/downloads/files/distro-launch-and-release-plan.md) |
+| LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
+
+## Verify downloads with SHA-256
+
+Download [SHA256SUMS](/downloads/SHA256SUMS) to check any archive or PDF:
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+# Press contacts
+
+> Reach the Beonux press desk for embargoed builds, fact checks, interviews, or custom artwork.
+
+## Direct email channels
+
+| Desk | Address | Best for |
+| --- | --- | --- |
+| Press & Media | `press@beonux.com` | Embargoed builds, briefings, quotes, artwork |
+| Security | `security@beonux.com` | Private vulnerability disclosures |
+| General | `contact@beonux.com` | Partnerships and community enquiries |
+
+## Request a review build
+
+Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. We reply fast with Live ISO links and signed `SHA256SUMS`.
+
+<form action="mailto:press@beonux.com" method="post" enctype="text/plain">
+  <label for="press-outlet">**Outlet or channel**</label><br /><input id="press-outlet" name="outlet" type="text" required />
+  <label for="press-hw">**Test hardware**</label><br /><input id="press-hw" name="hardware" type="text" placeholder="Intel MacBook Air 2019, AMD Zen 4, or VM" />
+  <button class="btn btn-primary" type="submit">Open press email</button>
+</form>

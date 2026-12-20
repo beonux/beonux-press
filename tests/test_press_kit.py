@@ -71,6 +71,20 @@ class TestBeonuxPressKit(unittest.TestCase):
         )
         self.assertIn("[build-docs] OK:", res.stdout)
 
+    def test_media_site_config_and_bilingual_content(self) -> None:
+        import json
+        import tomllib
+
+        cfg = tomllib.loads((ROOT / "ssg.toml").read_text(encoding="utf-8"))
+        self.assertEqual(cfg["base_url"], "https://media.beonux.com")
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "media.beonux.com")
+        for locale in ("en", "fr"):
+            idx = json.loads((ROOT / f"assets/search-{locale}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(idx["pages"]), 11)
+        for slug in ("index.md", "press-release.md", "fact-sheet.md", "brand-assets.md", "media-gallery.md", "downloads.md"):
+            self.assertTrue((ROOT / "content" / slug).is_file())
+            self.assertTrue((ROOT / "content/fr" / slug).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

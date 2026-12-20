@@ -1,0 +1,24 @@
+site_name = "Beonux Press"
+site_title = "Beonux Press — Newsroom, Brand Assets & Review Kit"
+site_description = "Official Beonux OS press room at media.beonux.com: embargoed press release, technical fact sheet, reviewer's guide, PDF/TeX/Markdown downloads, logos, wallpapers, and screenshots."
+base_url = "https://media.beonux.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+
+[i18n]
+default_locale = "en"
+locales = ["en", "fr"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = true
+
+[agents.mcp]
+enabled = true
+
+[edge_headers]
+targets = ["cloudflare"]
