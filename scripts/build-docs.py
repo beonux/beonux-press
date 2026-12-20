@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass(frozen=True)
 class PressDoc:
+    """Class `PressDoc`."""
     md_rel: str
     theme: str          # "dusk" or "porcelain"
     orientation: str    # "portrait" or "landscape"
@@ -142,18 +143,21 @@ def convert_inline(text: str) -> str:
     tokens: list[str] = []
 
     def stash(val: str) -> str:
+        """Function `stash`."""
         idx = len(tokens)
         tokens.append(val)
         return f"@@TOK{idx}@@"
 
     # 1. Inline code
     def repl_code(m: re.Match[str]) -> str:
+        """Function `repl_code`."""
         return stash(r"\beonuxcode{" + tex_escape(m.group(1)) + "}")
 
     work = re.sub(r"`([^`]+)`", repl_code, text)
 
     # 2. Markdown links [label](url)
     def repl_link(m: re.Match[str]) -> str:
+        """Function `repl_link`."""
         label = tex_escape(m.group(1))
         url = m.group(2)
         if url.startswith(("http://", "https://", "mailto:")):
@@ -166,6 +170,7 @@ def convert_inline(text: str) -> str:
 
     # 3. Bare emails like press@beonux.com
     def repl_email(m: re.Match[str]) -> str:
+        """Function `repl_email`."""
         addr = m.group(0)
         return stash(r"\href{mailto:" + addr + "}{" + tex_escape(addr) + "}")
 
@@ -173,6 +178,7 @@ def convert_inline(text: str) -> str:
 
     # 4. Bold **...**
     def repl_bold(m: re.Match[str]) -> str:
+        """Function `repl_bold`."""
         inner = m.group(1)
         # Re-expand tokens inside bold if any
         return stash(r"\beonuxkey{" + tex_escape(inner) + "}")
@@ -181,6 +187,7 @@ def convert_inline(text: str) -> str:
 
     # 5. Italic *...*
     def repl_italic(m: re.Match[str]) -> str:
+        """Function `repl_italic`."""
         return stash(r"\emph{" + tex_escape(m.group(1)) + "}")
 
     work = re.sub(r"\*([^*]+)\*", repl_italic, work)
@@ -198,6 +205,7 @@ def convert_inline(text: str) -> str:
 
 
 def render_table(lines: list[str]) -> str:
+    """Function `render_table`."""
     rows: list[list[str]] = []
     for raw in lines:
         stripped = raw.strip().strip("|")
@@ -236,6 +244,7 @@ def render_table(lines: list[str]) -> str:
 
 
 def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
+    """Function `markdown_to_tex_body`."""
     lines = md_text.splitlines()
     out: list[str] = []
     i = 0
@@ -394,6 +403,7 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
 
 
 def generate_tex(doc: PressDoc) -> str:
+    """Function `generate_tex`."""
     md_path = ROOT / doc.md_rel
     md_text = md_path.read_text(encoding="utf-8")
     body = markdown_to_tex_body(md_text, doc)
@@ -427,6 +437,7 @@ def generate_tex(doc: PressDoc) -> str:
 
 
 def compile_one(doc: PressDoc, engine: str) -> tuple[str, int, str]:
+    """Function `compile_one`."""
     tex_path = (ROOT / doc.md_rel).with_suffix(".tex")
     pdf_path = (ROOT / doc.md_rel).with_suffix(".pdf")
     env = dict(os.environ)
@@ -470,6 +481,7 @@ def compile_one(doc: PressDoc, engine: str) -> tuple[str, int, str]:
 
 
 def render_previews(out_dir: Path) -> None:
+    """Function `render_previews`."""
     if not shutil.which("pdftoppm"):
         raise SystemExit("pdftoppm is required to render preview PNGs")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -484,6 +496,7 @@ def render_previews(out_dir: Path) -> None:
 
 
 def main() -> int:
+    """Function `main`."""
     parser = argparse.ArgumentParser(description="Build and verify Beonux Press MD/TeX/CLS/PDF kit.")
     parser.add_argument("--render-tex", action="store_true", help="Generate .tex files from .md sources")
     parser.add_argument("--build", action="store_true", help="Generate .tex and compile all .pdf files")

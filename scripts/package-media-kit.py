@@ -45,11 +45,13 @@ SCREENSHOTS = [
 
 
 def add_zip(zf: zipfile.ZipFile, arcname: str, src: Path) -> None:
+    """Function `add_zip`."""
     if src.is_file():
         zf.write(src, arcname)
 
 
 def build_bundles() -> None:
+    """Function `build_bundles`."""
     OUT.mkdir(parents=True, exist_ok=True)
 
     # Copy individual PDFs, TeX, CLS, and Markdown into public/downloads/files/
