@@ -1,17 +1,19 @@
-# Beonux OS v0.0.1 — Technical Fact Sheet & Spec Sheet
+# Beonux OS 0.0.1 at a glance
 
-| Specification | Details |
-| :--- | :--- |
-| **Release Version** | `0.0.1` (Public Launch: January 1, 2027, 00:00 UTC) |
-| **License / Price** | Open Source (MIT / GPLv2 kernel) — $0 / £0 / €0 |
-| **Base & Kernel** | Arch Linux + `linux-cachyos` (BORE scheduler) |
-| **CPU Tiers** | `x86-64-v3` (universal & Apple Intel Macs) · `znver4` (AMD Zen 4/5) |
-| **Root Architecture** | Hermetic read-only `EROFS` `/usr` verified by `dm-verity` |
-| **User Data Storage** | `Btrfs` (`/home`, `/var`) with LUKS2 + TPM2 support |
-| **Updates & Rollback** | `systemd-sysupdate` A/B slots + `beonux-health.service` auto-rollback |
-| **Desktop Environment** | Niri scrollable-tiling Wayland compositor + `beonux-shell` (Quickshell) |
-| **Theme & Iconography** | Dusk (`#0D0D18`) & Porcelain (`#F3F4F8`) + `beonux-icons` |
-| **Applications** | AppImage-first (`~/Applications`, XDG native), `systemd-sysext`, `Distrobox` |
-| **Security Posture** | `0` open listening ports (`ss -tulnp`), `nftables`, `AppArmor`, `sudo-rs`, `X25519MLKEM768` PQC SSH |
-| **Minimum Hardware** | 3 GB RAM, 30 GB storage, 8 GB+ USB drive (64-bit UEFI) |
-| **Recommended Hardware** | 8 GB+ RAM, 50 GB+ NVMe SSD, stable internet |
+Beonux is a Linux desktop for people who want to change their tools while keeping the base system steady. This source preview brings together three ideas.
+
+| What you can explore | How it works | What needs testing |
+| --- | --- | --- |
+| A read-only core | Arch Linux, the CachyOS kernel, EROFS and dm-verity for `/usr`, writable Btrfs for `/home` and `/var` | Active verification, trust in the root hash and encryption on a running image |
+| A scrolling desktop | Niri on Wayland, Beonux Shell derived from Dux, Dusk and Porcelain, Beonux Icons, Kitty and Yazi | Display scaling, input, suspend and resume on each device |
+| Your own apps | AppImages in `~/Applications`, Arch tooling in a Distrobox container using Podman | App permissions, data paths and access to the shared home folder |
+
+## Hardware and recovery
+
+The two featured profiles are x86-64-v3 for compatible Intel and AMD machines and znver4 for AMD Zen 4 and 5. A v4 profile also exists. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
+
+## Privacy and security
+
+OpenSSH prefers the hybrid `mlkem768x25519-sha256` exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The optional AI service listens on loopback when running. Inspect outbound traffic separately.
+
+[Release checks and methodology](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)

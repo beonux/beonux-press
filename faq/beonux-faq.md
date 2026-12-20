@@ -1,15 +1,21 @@
-# Beonux OS — Frequently Asked Questions
+# Questions about Beonux
 
-### Why choose Beonux over standard CachyOS or Arch?
-CachyOS is a fantastic mutable rolling distribution. Beonux takes CachyOS's CPU-tuned kernel and packages and wraps them in a verified, read-only `EROFS` + `dm-verity` A/B root with one cohesive Niri + `beonux-shell` desktop — eliminating system drift and broken updates.
+### Why try it if I already use Arch or CachyOS?
 
-### How do I install extra applications on an immutable `/usr`?
-1. **Desktop GUI apps:** AppImage-first (`~/Applications`), preserving native XDG user data and clean desktop integration without Flatpak runtime bloat.
-2. **CLI & AUR packages:** `Distrobox` (`podman`) gives you full `pacman` and AUR access inside your home directory.
-3. **System extensions:** `systemd-sysext` overlays signed layers cleanly onto `/usr` across A/B updates.
+Try the way windows move. Open a third app and scroll back to the first. Your work keeps its shape. The image also separates the system files you boot from the tools you install for individual projects.
 
-### What happens if an update fails to boot?
-`systemd-boot` and `beonux-health.service` automatically detect boot failure and roll back to the last known-good slot.
+### Where do my apps go?
 
-### Does Beonux collect telemetry?
-Zero. Beonux ships with zero telemetry, zero listening ports (`ss -tulnp` clean), `nftables` default-deny firewall, and `AppArmor` enabled.
+Start with a trusted AppImage in `~/Applications`. Apps following XDG conventions store preferences in `~/.config` and data in `~/.local/share`. For pacman or AUR builds, use an Arch Distrobox. Review packages carefully. A container can access your home directory.
+
+### Can I go back after an update?
+
+The goal is to start the previous system if a new boot repeatedly fails. The health check looks for the greeter and failed services. Recovery still needs a forced-failure test. Keep separate backups of personal files.
+
+### Does the desktop phone home?
+
+First-login setup can contact Flathub. The optional local AI server uses loopback. A list of listening ports cannot tell you which outgoing requests an app makes. Inspect both before making a privacy claim.
+
+### What does post-quantum mean here?
+
+It describes SSH key exchange with a compatible server. Check the algorithm negotiated for the connection. Other traffic, files on disk and login credentials need their own protections. See [OpenSSH’s guide](https://www.openssh.com/pq.html).

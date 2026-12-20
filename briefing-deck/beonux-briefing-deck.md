@@ -1,24 +1,21 @@
-# Beonux OS v0.0.1 — Guided Briefing Deck
+# Beonux OS 0.0.1 briefing
 
----
-## Slide 1: The Problem
-Linux users today choose between **fast, mutable rolling distros** (that eventually drift or break) and **slow, heavy immutable distros** (tied to generic `x86-64-v1` baselines and Flatpak runtimes).
+## 1. Leave a little more room
 
----
-## Slide 2: The Beonux Solution
-**One desktop. Two CPU tiers. Zero drift.**
-- CachyOS-tuned kernel (`x86-64-v3` + `znver4`)
-- Verified read-only `EROFS` + `dm-verity` `/usr`
-- Automatic A/B rollback (`systemd-boot` + `beonux-health`)
+Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Niri keeps each window’s size.
 
----
-## Slide 3: Calm Wayland Workspace
-- **Niri** scrollable tiling compositor
-- **beonux-shell** (Quickshell) in **Dusk & Porcelain**
-- **beonux-icons** crafted from a single vector source
+## 2. Keep the core steady
 
----
-## Slide 4: Practical Extensibility
-- **AppImage-first** for desktop apps (XDG native)
-- **Distrobox** for full `pacman` + AUR in `$HOME`
-- **systemd-sysext** for signed `/usr` extensions
+Show the read-only system image beside a writable home folder. Explain the role of the CachyOS kernel and the two featured CPU profiles. Label A/B recovery as a design under test.
+
+## 3. Work in your own light
+
+Open the launcher and control centre. Switch from Dusk to Porcelain. Show how the same icons guide you in both.
+
+## 4. Bring your tools
+
+Show an AppImage in the home folder and an Arch project in Distrobox. Explain which files each can reach.
+
+## 5. Show the evidence
+
+Identify the negotiated SSH key exchange on a test connection. Share [measured results](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md) separately from targets.

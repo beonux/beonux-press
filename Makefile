@@ -1,6 +1,7 @@
 .PHONY: check
 
 check:
+	@python3 scripts/check-readme.py
 	@test -f press-release/2027-01-01-beonux-v0.0.1-launch.md
 	@test -f fact-sheet/beonux-v0.0.1-fact-sheet.md
 	@test -f reviewers-guide/beonux-v0.0.1-reviewers-guide.md

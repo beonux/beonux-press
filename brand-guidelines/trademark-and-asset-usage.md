@@ -5,7 +5,7 @@
 - Never write `BeoNux` or `BEONUX` outside all-caps UI eyebrows.
 
 ## Logo Rules
-- Always use the **plain geometric `b` mark** from `assets/beonux-logo-dark.svg` (Porcelain `#F3F4F8` on dark) or `assets/beonux-logo-light.svg` (Dusk `#0D0D18` on light).
+- Always use the **plain geometric `b` mark** from [Beonux Icons](https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg).
 - **Never** enclose the `b` mark inside a circle, badge, or drop-shadow frame.
 - Maintain clear space equal to at least 25% of the `b` height on all sides.
 
