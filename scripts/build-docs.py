@@ -411,7 +411,9 @@ def generate_tex(doc: PressDoc) -> str:
     asset_dir = "../assets"
 
     header = [
+        # REUSE-IgnoreStart
         "% SPDX-License-Identifier: MIT",
+        # REUSE-IgnoreEnd
         f"% Generated deterministically from {doc.md_rel} via scripts/build-docs.py",
         f"\\documentclass[{doc.theme},{doc.orientation}]{{beonux-press}}",
         "",
