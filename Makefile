@@ -1,0 +1,72 @@
+.PHONY: render-tex build search site previews check test clean
+
+export PYTHONDONTWRITEBYTECODE := 1
+export PYTHONPYCACHEPREFIX := /tmp/beonux-press-pycache
+
+render-tex:
+	@python3 scripts/build-docs.py --render-tex
+
+build:
+	@python3 scripts/build-docs.py --build --check
+
+search:
+	@python3 tools/build_search.py
+
+site: search
+	@ssg build -f ssg.toml
+	@mkdir -p public/images public/assets
+	@cp -a images/. public/images/
+	@cp -a assets/docs-search.js assets/search-en.json assets/search-fr.json public/assets/
+	@cp -a assets/marks public/assets/
+	@cp -a assets/_root/. public/
+	@cp CNAME public/CNAME
+	@python3 scripts/package-media-kit.py
+
+previews:
+	@python3 scripts/build-docs.py --previews /tmp/beonux-press-previews
+
+check:
+	@python3 scripts/check-readme.py
+	@python3 scripts/build-docs.py --check
+	@python3 tools/build_search.py --check
+	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
+	@test "$$(cat CNAME)" = "media.beonux.com"
+	@test -f tex/beonux-press.cls
+	@test -f assets/beonux-demo.gif
+	@echo "[check] beonux-press checks passed."
+
+test: check
+	@python3 -m unittest discover -s tests -v
+	@if command -v ssg >/dev/null 2>&1; then \
+		$(MAKE) site >/dev/null && \
+		test -f public/index.html && \
+		test -f public/fr/index.html && \
+		test -f public/downloads/beonux-press-kit-0.0.1.zip && \
+		test -f public/downloads/SHA256SUMS && \
+		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		echo "[test] ssg media.beonux.com build, ZIP bundles, and EN/FR readability + browser gate verified."; \
+	fi
+	@echo "[test] beonux-press tests passed."
+
+clean:
+	@rm -rf public
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh
+
+.PHONY: coverage
+coverage:
+	@bash scripts/coverage.sh
+
+.PHONY: lean
+lean:
+	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
+
+.PHONY: telemetry
+telemetry:
+	@python3 scripts/observability.py
+
+.PHONY: sbom
+sbom:
+	@python3 scripts/sbom.py --verify

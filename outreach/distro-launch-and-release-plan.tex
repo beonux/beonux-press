@@ -1,0 +1,52 @@
+% SPDX-License-Identifier: MIT
+% Generated deterministically from outreach/distro-launch-and-release-plan.md via scripts/build-docs.py
+\documentclass[dusk,portrait]{beonux-press}
+
+\beonuxTitle{Launch Plan}
+\beonuxSubtitle{Midnight 1 January 2027 countdown checklist and Linux press, YouTube, podcast, and directory outreach.}
+\beonuxVersion{0.0.1}
+\beonuxDate{December 2026}
+\beonuxKicker{RELEASE OPERATIONS}
+\beonuxBadge{LAUNCH PLAN}
+\beonuxAssetDir{../assets}
+
+\begin{document}
+\makebeonuxcover
+
+\beonuxsectiontag{RELEASE OPERATIONS}{LAUNCH PLAN}
+\section{Part 1: New Year's Eve Release Countdown (Target: Jan 1, 2027 $\cdot$ 00:00 UTC)}
+\subsection{T-10 Days (Dec 21--23): Freeze \& Green CI}
+\begin{itemize}
+\item[$\square$] Verify all 12 \beonuxcode{beonux} PRs (\beonuxcode{beonux-src}, \beonuxcode{beonux-iso}, \beonuxcode{beonux-calamares}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-plymouth}, \beonuxcode{beonux-upgrade}, \beonuxcode{beonux-shell}, \beonuxcode{beonux-icons}, \beonuxcode{beonux-wiki}, \beonuxcode{beonux-press}, \beonuxcode{beonux.github.io}, \beonuxcode{.github}) are 100\% green and merged to \beonuxcode{main}.
+\item[$\square$] Build signed \beonuxcode{x86-64-v3} and \beonuxcode{znver4} OS images + Live ISOs (\beonuxcode{SHA256SUMS} + GPG signatures).
+\item[$\square$] Test Live USB boot + install on bare metal (AMD \beonuxcode{znver4} desktop + Apple MacBook Air 2019).
+\end{itemize}
+\subsection{T-7 Days (Dec 24--27): Cloudflare, Email \& Embargoed Press}
+\begin{itemize}
+\item[$\square$] Deploy \beonuxcode{beonux.github.io} (\beonuxcode{beonux.com}) and \beonuxcode{beonux-wiki} (\beonuxcode{wiki.beonux.com}) to Cloudflare Pages.
+\item[$\square$] Configure Cloudflare Email Routing (\beonuxcode{contact@beonux.com}, \beonuxcode{security@beonux.com}, \beonuxcode{press@beonux.com}, \beonuxcode{hello@beonux.com}, \beonuxcode{support@beonux.com} $\rightarrow$ Gmail) + Gmail "Send mail as" SMTP.
+\item[$\square$] Verify Google Search Console, Bing Webmaster Tools, and \beonuxcode{sitemap.xml} indexing.
+\item[$\square$] Send embargoed Reviewer's Guide + ISO link to early Linux YouTubers and press (\beonuxcode{Embargo: Jan 1, 00:00 UTC}).
+\end{itemize}
+\subsection{T-1 Day (Dec 31): Final Pre-Flight}
+\begin{itemize}
+\item[$\square$] Tag \beonuxcode{v0.0.1} across \beonuxcode{beonux-src}, \beonuxcode{beonux-iso}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-upgrade}.
+\item[$\square$] Upload final ISO artifacts + \beonuxcode{SHA256SUMS} to GitHub Releases (\beonuxcode{beonux/beonux-iso}).
+\item[$\square$] Pre-stage release announcement posts and DistroWatch email (\beonuxcode{distro@distrowatch.com}).
+\end{itemize}
+\subsection{T-0 (Jan 1, 00:00 UTC): Launch!}
+\begin{itemize}
+\item[$\square$] Publish GitHub Releases (\beonuxcode{v0.0.1}) and lift embargo.
+\item[$\square$] Send DistroWatch (\beonuxcode{distro@distrowatch.com}) + DistroWiz submissions with direct ISO URL and \beonuxcode{SHA256SUMS}.
+\item[$\square$] Publish launch announcement to Hacker News (\beonuxcode{Show HN}), Reddit (\beonuxcode{r/Linux}, \beonuxcode{r/DistroHopping}), Mastodon/Fosstodon (\beonuxcode{\#Linux}), and Lobsters.
+\item[$\square$] Send press release to 9to5Linux, It's FOSS, Linuxiac, Phoronix, LWN.net, LXer, Linux Today, and Linux podcasts.
+\end{itemize}
+\section{Part 2: Targeted Distro Outreach Directory}
+\begin{enumerate}
+\item \beonuxkey{Distro Directories \& Trackers:} DistroWatch (\beonuxcode{distro@distrowatch.com}), DistroWiz, Arch Linux Forums (derivative rules).
+\item \beonuxkey{Linux \& Open-Source Press:} 9to5Linux, It's FOSS, Linuxiac, Phoronix (CPU-tier \& BORE benchmarks), LWN.net (dm-verity + PQC + A/B architecture), LXer, Linux Today.
+\item \beonuxkey{Linux YouTubers:} DistroTube, The Linux Experiment, Linux Tex, 9to5Linux, Gary Newell, Michael Horn, TechHut.
+\item \beonuxkey{Podcasts \& Communities:} LINUX Unplugged, Late Night Linux, Destination Linux, This Week in Linux, The Linux Cast, \beonuxcode{r/Linux}, \beonuxcode{r/DistroHopping}, Hacker News (\beonuxcode{Show HN}), Fosstodon (\beonuxcode{\#Linux}), Lobsters.
+\end{enumerate}
+
+\end{document}
