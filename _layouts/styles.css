@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "Beonux Sans";
+  src: url("/fonts/beonux-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Beonux Sans";
+  src: url("/fonts/beonux-sans-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Docs: one documentation template for API reference, library guides and
  * app manuals, for SSG.
  *
@@ -24,7 +39,7 @@
   letter-spacing: inherit;
 }
 :where(code, kbd, samp, pre) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: "Beonux Sans Mono", ui-monospace, monospace;
 }
 
 :root,
@@ -177,8 +192,8 @@ body::before {
   --gutter: clamp(var(--space-s), 3vw, var(--space-m));
   /* Skeletonic's system stacks: SF Pro on Apple devices, the platform UI
    * face elsewhere. Nothing is downloaded. */
-  --sans: -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Beonux Sans", -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Beonux Sans Mono", ui-monospace, monospace;
   --r: var(--space-2xs);
   --tile: var(--space-m);
   --pill: 999px;
@@ -1527,3 +1542,32 @@ main h1 { font-optical-sizing: auto; }
 .press-specimen img { width: auto; max-height: 3.5rem; }
 .press-cap { font-size: var(--step--1); color: var(--ink-muted); margin: 0; }
 .press-links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-size: var(--step--1); }
+
+
+#main h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+@media (max-width: 50rem) {
+  #main h1 { font-size: 2rem; line-height: 1.125; }
+}
+
+
+body { font-size: 1.0625rem; line-height: 1.75rem; }
+@media (max-width: 50rem) { body { font-size: 1rem; line-height: 1.625rem; } }
+
+@font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+body { font-optical-sizing: auto; }
+
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+main figcaption { font-family: "Beonux Sans Caption", var(--sans); }

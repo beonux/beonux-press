@@ -133,8 +133,8 @@ related_1_href: "/downloads/"
 related_1_label: "All downloads (ZIP/PDF)"
 related_2_href: "/media-gallery/"
 related_2_label: "Screenshots & b-roll"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_3_href: "/leadership/"
+related_3_label: "About & leadership"
 ---
 
 ## Logo specimens
@@ -178,3 +178,11 @@ Always use the **plain b mark** with zero circle, badge, or drop shadow around i
 | Porcelain | `#F3F4F8` | Primary light canvas and dark-mode ink |
 | Periwinkle | `#9CA2FF` | Dark-mode accent |
 | Indigo | `#4349C8` | Light-mode accent |
+
+## Beonux Sans
+
+Beonux Sans is the type you see in menus, headlines and guides. Choose Regular (400) for a paragraph and SemiBold (600) for a headline. Optical sizing adjusts the drawing to the size of the text.
+
+[Download Beonux Sans](/fonts/beonux-sans.ttf) · [Italic](/fonts/beonux-sans-italic.ttf) · [Font licence](/fonts/OFL-Beonux-Sans.txt)
+
+Use [Beonux Sans Mono](/fonts/beonux-sans-mono.ttf) for commands and code ([licence](/fonts/OFL-Beonux-Sans-Mono.txt)). Use the supplied vector artwork for the logo.

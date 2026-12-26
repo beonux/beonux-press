@@ -29,18 +29,43 @@
 \PassOptionsToPackage{final}{hyperref}
 
 \RequirePackage{iftex}
-\ifPDFTeX
-  \RequirePackage[T1]{fontenc}
-  \RequirePackage[utf8]{inputenc}
+\newcommand{\beonuxcoverface}{\bfseries}
+\ifXeTeX
+  \RequirePackage{fontspec}
+  \setsansfont{BeonuxSans-Regular.ttf}[
+    Path=../tex/fonts/, BoldFont=BeonuxSans-Bold.ttf,
+    ItalicFont=BeonuxSans-Italic.ttf, BoldItalicFont=BeonuxSans-BoldItalic.ttf]
+  \setmonofont{BeonuxSansMono-Regular.ttf}[Path=../tex/fonts/, BoldFont=BeonuxSansMono-Bold.ttf]
+  \newfontface\beonuxheadline[Path=../tex/fonts/]{BeonuxSans-SemiBold.ttf}
+  \renewcommand{\beonuxcoverface}{\beonuxheadline}
+  % Beonux Sans draws these itself, so no TeX symbol font is embedded.
+  \newcommand{\beonuxdot}{\symbol{"00B7}}
+  \newcommand{\beonuxarrow}{\symbol{"2192}}
+  \newcommand{\beonuxtimes}{\symbol{"00D7}}
+  \newcommand{\beonuxbox}{\symbol{"25A1}}
+  \newcommand{\beonuxboxdone}{\rlap{\symbol{"25A1}}\symbol{"00D7}}
+  \newcommand{\beonuxbullet}{\symbol{"2022}}
 \else
   \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage{lmodern}
+  \RequirePackage{helvet}
+  \renewcommand{\sfdefault}{phv}
+  \newcommand{\beonuxdot}{$\cdot$}
+  \newcommand{\beonuxarrow}{$\rightarrow$}
+  \newcommand{\beonuxtimes}{$\times$}
+  \newcommand{\beonuxbox}{$\square$}
+  \newcommand{\beonuxboxdone}{$\boxtimes$}
+  \newcommand{\beonuxbullet}{\textbullet}
 \fi
-\RequirePackage{lmodern}
-\RequirePackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
-\renewcommand{\sfdefault}{phv}
 
-\RequirePackage[protrusion=true,expansion=true,verbose=silent,patch=none]{microtype}
+\ifXeTeX
+  \PassOptionsToPackage{expansion=false}{microtype}
+\else
+  \PassOptionsToPackage{expansion=true}{microtype}
+\fi
+\RequirePackage[protrusion=true,verbose=silent,patch=none]{microtype}
 \RequirePackage[table]{xcolor}
 \RequirePackage{graphicx}
 \RequirePackage{tikz}
@@ -82,7 +107,9 @@
 \linespread{1.22}
 \setlength{\parskip}{6pt}
 \setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{2em}
+% File and package names in code cannot be hyphenated, so let the words around them stretch.
+\tolerance=2000
+\setlength{\emergencystretch}{6em}
 \raggedbottom
 
 %% ── Canonical Beonux Dusk & Porcelain colour tokens ─────────────────────
@@ -143,7 +170,7 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{beonuxHair}\leaders\hrule height \footrulewidth\hfill}}
-\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{beonuxSlate}beonux \beonux@docTitle\ $\cdot$ \beonux@docVersion}
+\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{beonuxSlate}beonux \beonux@docTitle\ \beonuxdot{} \beonux@docVersion}
 \fancyfoot[R]{\fontsize{8}{10}\selectfont\color{beonuxSlate}\thepage}
 
 %% ── Section & subsection typography ─────────────────────────────────────
@@ -169,7 +196,7 @@
   parsep=1pt,
   topsep=4pt
 }
-\setlist[itemize]{label=\textcolor{beonuxIndigo}{\textbullet}}
+\setlist[itemize]{label=\textcolor{beonuxIndigo}{\beonuxbullet}}
 
 %% ── Clean horizontal-rule tables (zero vertical rules) ──────────────────
 \renewcommand{\arraystretch}{1.38}
@@ -276,12 +303,12 @@
         at ([xshift=22mm, yshift=16mm]current page.south west) {beonux};
       \node[anchor=south east, inner sep=0pt, text=beonuxCoverFoot, font=\fontsize{8.5}{10}\selectfont]
         at ([xshift=-22mm, yshift=16.5mm]current page.south east)
-        {Version \beonux@docVersion\ $\cdot$ \beonux@docDate\ $\cdot$ Beonux Press Kit};
+        {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate\ \beonuxdot{} Beonux Press Kit};
     \end{tikzpicture}%
     \null\par\vspace*{0.27\textheight}%
     {\fontsize{9}{11}\selectfont\bfseries\color{beonuxPeriwinkle}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxIndigo]{\beonux@docBadge}\par}
     \vspace{10pt}
-    {\fontsize{38}{43}\selectfont\bfseries\color{white}\raggedright\beonux@docTitle\par}
+    {\fontsize{38}{43}\selectfont\beonuxcoverface\color{white}\raggedright\beonux@docTitle\par}
     \vspace{12pt}
     {\fontsize{13.5}{19}\selectfont\color{beonuxCoverSub}\raggedright\beonux@docSubtitle\par}
   \else
@@ -296,12 +323,12 @@
         at ([xshift=22mm, yshift=16mm]current page.south west) {beonux};
       \node[anchor=south east, inner sep=0pt, text=beonuxSlate, font=\fontsize{8.5}{10}\selectfont]
         at ([xshift=-22mm, yshift=16.5mm]current page.south east)
-        {Version \beonux@docVersion\ $\cdot$ \beonux@docDate\ $\cdot$ Beonux Press Kit};
+        {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate\ \beonuxdot{} Beonux Press Kit};
     \end{tikzpicture}%
     \null\par\vspace*{0.29\textheight}%
     {\fontsize{9}{11}\selectfont\bfseries\color{beonuxIndigo}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxBadgeDark]{\beonux@docBadge}\par}
     \vspace{10pt}
-    {\fontsize{38}{43}\selectfont\bfseries\color{beonuxInk}\raggedright\beonux@docTitle\par}
+    {\fontsize{38}{43}\selectfont\beonuxcoverface\color{beonuxInk}\raggedright\beonux@docTitle\par}
     \vspace{12pt}
     {\fontsize{13.5}{19}\selectfont\color{beonuxSlate}\raggedright\beonux@docSubtitle\par}
   \fi

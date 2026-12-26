@@ -16,3 +16,7 @@
 | **Porcelain** | `#F3F4F8` | Primary light surface & dark-mode ink |
 | **Periwinkle** | `#9CA2FF` | Dark-mode accent |
 | **Indigo** | `#4349C8` | Light-mode accent |
+
+## Typography
+
+Use Beonux Sans SemiBold for headlines. Use Beonux Sans Mono for commands and code. On the web, set titles at 40 px on desktop and 32 px on phones with −0.02 em tracking. Use Beonux Sans Regular for paragraphs and Medium for interface controls. The downloadable press kit includes the variable font and its SIL Open Font License.

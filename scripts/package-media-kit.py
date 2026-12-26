@@ -81,6 +81,9 @@ def build_bundles() -> None:
     docs_zip = OUT / "beonux-documents-0.0.1.zip"
     with zipfile.ZipFile(docs_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         add_zip(zf, "Beonux press documents/tex/beonux-press.cls", cls_src)
+        for font in sorted((ROOT / "tex/fonts").glob("BeonuxSans*.ttf")):
+            zf.write(font, f"Beonux press documents/tex/fonts/{font.name}")
+        zf.write(ROOT / "assets/_root/fonts/OFL-Beonux-Sans.txt", "Beonux press documents/tex/fonts/OFL.txt")
         for base in DOCS:
             for ext in (".pdf", ".tex", ".md"):
                 src = ROOT / f"{base}{ext}"
@@ -89,11 +92,17 @@ def build_bundles() -> None:
     # 4. Complete All-in-One Press Kit ZIP (Anthropic media resources structure)
     full_zip = OUT / "beonux-press-kit-0.0.1.zip"
     with zipfile.ZipFile(full_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        fonts = ROOT / "assets/_root/fonts"
+        for face in sorted((*fonts.glob("beonux-*.ttf"), *fonts.glob("beonux-*.woff2"), *fonts.glob("OFL-Beonux-*.txt"))):
+            zf.write(face, f"Beonux media resources/Typography/{face.name}")
         for arc, rel in LOGOS:
             add_zip(zf, f"Beonux media resources/{arc}", ROOT / rel)
         for arc, rel in SCREENSHOTS:
             add_zip(zf, f"Beonux media resources/{arc}", ROOT / rel)
         add_zip(zf, "Beonux media resources/4 Press documents/tex/beonux-press.cls", cls_src)
+        for font in sorted((ROOT / "tex/fonts").glob("BeonuxSans*.ttf")):
+            zf.write(font, f"Beonux media resources/4 Press documents/tex/fonts/{font.name}")
+        zf.write(ROOT / "assets/_root/fonts/OFL-Beonux-Sans.txt", "Beonux media resources/4 Press documents/tex/fonts/OFL.txt")
         for base in DOCS:
             for ext in (".pdf", ".tex", ".md"):
                 src = ROOT / f"{base}{ext}"

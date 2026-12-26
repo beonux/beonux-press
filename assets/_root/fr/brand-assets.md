@@ -41,3 +41,11 @@ Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Ga
 | Porcelaine | `#F3F4F8` | Fond clair et encre sombre |
 | Periwinkle | `#9CA2FF` | Accent mode sombre |
 | Indigo | `#4349C8` | Accent mode clair |
+
+## Beonux Sans
+
+Beonux Sans habille les menus, les titres et les guides. Choisissez Regular (400) pour un paragraphe et SemiBold (600) pour un titre. La taille optique adapte le dessin à la taille du texte.
+
+[Télécharger Beonux Sans](/fonts/beonux-sans.ttf) · [Italique](/fonts/beonux-sans-italic.ttf) · [Licence](/fonts/OFL-Beonux-Sans.txt)
+
+Pour les commandes et le code, utilisez [Beonux Sans Mono](/fonts/beonux-sans-mono.ttf) ([licence](/fonts/OFL-Beonux-Sans-Mono.txt)). Pour le logo, utilisez le fichier vectoriel fourni.

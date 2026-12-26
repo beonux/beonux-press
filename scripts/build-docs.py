@@ -132,8 +132,8 @@ def tex_escape(text: str) -> str:
     out = text
     for old, new in repl:
         out = out.replace(old, new)
-    out = out.replace("—", "---").replace("–", "--").replace("·", r"$\cdot$")
-    out = out.replace("→", r"$\rightarrow$").replace("×", r"$\times$")
+    out = out.replace("—", "---").replace("–", "--").replace("·", r"\beonuxdot{}")
+    out = out.replace("→", r"\beonuxarrow{}").replace("×", r"\beonuxtimes{}")
     out = out.replace("’", "'").replace("‘", "`").replace("“", "``").replace("”", "''")
     return out
 
@@ -335,9 +335,9 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
             while i < len(lines) and lines[i].strip().startswith("- "):
                 raw_item = lines[i].strip()[2:].strip()
                 if raw_item.startswith("[ ] "):
-                    items.append(r"\item[$\square$] " + convert_inline(raw_item[4:]))
+                    items.append(r"\item[\beonuxbox] " + convert_inline(raw_item[4:]))
                 elif raw_item.startswith(("[x] ", "[X] ")):
-                    items.append(r"\item[$\boxtimes$] " + convert_inline(raw_item[4:]))
+                    items.append(r"\item[\beonuxboxdone] " + convert_inline(raw_item[4:]))
                 else:
                     items.append(r"\item " + convert_inline(raw_item))
                 i += 1
@@ -519,9 +519,9 @@ def main() -> int:
         print(f"[build-docs] Rendered {len(DOCS)} semantic .tex files from Markdown.")
 
     if args.build:
-        engine = shutil.which("pdflatex") or shutil.which("lualatex")
+        engine = shutil.which("xelatex") or shutil.which("pdflatex") or shutil.which("lualatex")
         if not engine:
-            raise SystemExit("No pdflatex or lualatex engine found on PATH")
+            raise SystemExit("No xelatex, pdflatex or lualatex engine found on PATH")
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(DOCS), 4)) as pool:
             futs = [pool.submit(compile_one, d, engine) for d in DOCS]
             for fut in futs:
