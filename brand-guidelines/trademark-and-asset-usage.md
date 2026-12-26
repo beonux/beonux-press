@@ -1,7 +1,7 @@
 # Beonux Brand & Asset Usage Guidelines
 
 ## Name & Capitalization
-- **Product / Organization:** **Beonux** (or lowercase `beonux` in CLI/repo identifiers such as `beonux-src`, `beonux-shell`).
+- **Product / Organization:** **Beonux** (or lowercase `beonux` in CLI/repo identifiers such as `beonux-core`, `beonux-shell`).
 - Never write `BeoNux` or `BEONUX` outside all-caps UI eyebrows.
 
 ## Logo Rules

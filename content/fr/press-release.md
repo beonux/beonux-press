@@ -131,10 +131,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/reviewers-guide/"
 related_1_label: "Guide des testeurs"
-related_2_href: "/fr/leadership/"
-related_2_label: "À propos & direction"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_2_href: "/fr/briefing-deck/"
+related_2_label: "Présentation presse"
+related_3_href: "/fr/leadership/"
+related_3_label: "À propos & direction"
 ---
 
 ## Embargo et formats
@@ -159,4 +159,4 @@ Le système sépare les fichiers de base de vos données perso. Posez vos AppIma
 
 ## À propos et contact
 
-Beonux OS vit en open source sur 12 dépôts à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.
+Beonux OS vit en open source sur 15 dépôts à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.

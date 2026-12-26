@@ -16,4 +16,4 @@ The two featured profiles are x86-64-v3 for compatible Intel and AMD machines an
 
 OpenSSH prefers the hybrid `mlkem768x25519-sha256` exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The optional AI service listens on loopback when running. Inspect outbound traffic separately.
 
-[Release checks and methodology](https://github.com/beonux/beonux-src/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)
+[Release checks and methodology](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)

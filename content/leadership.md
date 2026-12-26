@@ -107,7 +107,7 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "About & Leadership | Beonux Press"
-description: "Project background, founder bio, and open-source governance across all 12 Beonux repositories."
+description: "Project background, founder bio, and open-source governance across all 15 Beonux repositories."
 keywords: "beonux leadership, sebastien rousseau, open source governance"
 translation_key: "leadership"
 headline: "About & leadership"
@@ -147,4 +147,4 @@ Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop
 
 ## Open-source structure
 
-We keep Beonux in 12 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+We keep Beonux in 15 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.

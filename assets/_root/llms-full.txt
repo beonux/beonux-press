@@ -26,7 +26,7 @@ Beonux keeps read-only core files apart from your personal data. Run portable Ap
 
 ## Boilerplate and contact
 
-Beonux OS is an open-source Linux desktop built across 12 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
+Beonux OS is an open-source Linux desktop built across 15 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
 
 # Technical fact sheet
 
@@ -228,7 +228,7 @@ Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop
 
 ## Open-source structure
 
-We keep Beonux in 12 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+We keep Beonux in 15 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
 
 # Launch schedule
 
@@ -243,7 +243,7 @@ We keep Beonux in 12 small repos at [github.com/beonux](https://github.com/beonu
 
 | Milestone | Window | Key deliverables |
 | --- | --- | --- |
-| T-10 Days | Dec 21–23 | Green CI across all 12 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| T-10 Days | Dec 21–23 | Green CI across all 15 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
 | T-7 Days | Dec 24–27 | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
 | T-1 Day | Dec 31 | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
 | T-0 Launch | Jan 1 · 00:00 UTC | Lift embargo, publish GitHub Releases, notify press and distro trackers |

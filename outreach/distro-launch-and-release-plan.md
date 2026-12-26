@@ -3,7 +3,7 @@
 ## Part 1: New Year's Eve Release Countdown (Target: Jan 1, 2027 · 00:00 UTC)
 
 ### T-10 Days (Dec 21–23): Freeze & Green CI
-- [ ] Verify all 12 `beonux` PRs (`beonux-src`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-plymouth`, `beonux-upgrade`, `beonux-shell`, `beonux-icons`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
+- [ ] Verify all 15 `beonux` PRs (`beonux-core`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
 - [ ] Build signed `x86-64-v3` and `znver4` OS images + Live ISOs (`SHA256SUMS` + GPG signatures).
 - [ ] Test Live USB boot + install on bare metal (AMD `znver4` desktop + Apple MacBook Air 2019).
 
@@ -14,7 +14,7 @@
 - [ ] Send embargoed Reviewer's Guide + ISO link to early Linux YouTubers and press (`Embargo: Jan 1, 00:00 UTC`).
 
 ### T-1 Day (Dec 31): Final Pre-Flight
-- [ ] Tag `v0.0.1` across `beonux-src`, `beonux-iso`, `beonux-settings`, `beonux-upgrade`.
+- [ ] Tag `v0.0.1` across `beonux-core`, `beonux-iso`, `beonux-settings`, `beonux-upgrade`.
 - [ ] Upload final ISO artifacts + `SHA256SUMS` to GitHub Releases (`beonux/beonux-iso`).
 - [ ] Pre-stage release announcement posts and DistroWatch email (`distro@distrowatch.com`).
 
