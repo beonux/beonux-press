@@ -146,7 +146,7 @@ related_3_label: "Press contacts"
 
 | Milestone | Window | Key deliverables |
 | --- | --- | --- |
-| T-10 Days | Dec 21–23 | Green CI across all 15 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| T-10 Days | Dec 21–23 | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
 | T-7 Days | Dec 24–27 | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
 | T-1 Day | Dec 31 | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
 | T-0 Launch | Jan 1 · 00:00 UTC | Lift embargo, publish GitHub Releases, notify press and distro trackers |

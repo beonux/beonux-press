@@ -12,4 +12,4 @@ Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop
 
 ## Open-source structure
 
-We keep Beonux in 15 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+We keep Beonux in 16 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.

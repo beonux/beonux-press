@@ -22,4 +22,4 @@ Le système sépare les fichiers de base de vos données perso. Posez vos AppIma
 
 ## À propos et contact
 
-Beonux OS vit en open source sur 15 dépôts à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.
+Beonux OS vit en open source sur 16 dépôts à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.

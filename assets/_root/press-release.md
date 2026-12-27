@@ -22,4 +22,4 @@ Beonux keeps read-only core files apart from your personal data. Run portable Ap
 
 ## Boilerplate and contact
 
-Beonux OS is an open-source Linux desktop built across 15 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
+Beonux OS is an open-source Linux desktop built across 16 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
