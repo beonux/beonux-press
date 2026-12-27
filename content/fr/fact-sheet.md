@@ -156,7 +156,7 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 
 ## Matériel et reprise
 
-Nous livrons deux profils : `x86-64-v3` (PC Intel/AMD et MacBook Air 2019) et `znver4` (AMD Zen 4 et 5). L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
+Nous livrons deux profils : `x86-64-v3` (PC Intel/AMD ; Mac Intel pas encore testés) et `znver4` (AMD Zen 4 et 5). L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
 
 ## Vie privée et sécurité
 

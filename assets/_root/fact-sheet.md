@@ -19,7 +19,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 
 ## Hardware profiles and recovery
 
-We build two main CPU tiers. `x86-64-v3` runs on most Intel and AMD PCs, plus the 2019 MacBook Air. `znver4` targets AMD Zen 4 and 5 chips.
+We build two main CPU tiers. `x86-64-v3` is for most Intel and AMD PCs. Intel Macs, such as the 2019 MacBook Air, are not tested yet. `znver4` targets AMD Zen 4 and 5 chips.
 
 Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
 
