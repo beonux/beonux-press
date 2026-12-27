@@ -26,6 +26,7 @@ previews:
 	@python3 scripts/build-docs.py --previews /tmp/beonux-press-previews
 
 check:
+	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/build-docs.py --check
 	@python3 tools/build_search.py --check
