@@ -39,7 +39,7 @@ Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Ga
 | --- | --- | --- |
 | Dusk | `#0D0D18` | Fond sombre et encre claire |
 | Porcelaine | `#F3F4F8` | Fond clair et encre sombre |
-| Periwinkle | `#9CA2FF` | Accent mode sombre |
+| Periwinkle | `#ACB2FF` | Accent mode sombre |
 | Indigo | `#4349C8` | Accent mode clair |
 
 ## Beonux Sans

@@ -122,7 +122,7 @@
 \definecolor{beonuxPorcelain}{HTML}{F7F6F2}
 \definecolor{beonuxSurface}{HTML}{F3F4F8}
 \definecolor{beonuxIndigo}{HTML}{4349C8}
-\definecolor{beonuxPeriwinkle}{HTML}{9CA2FF}
+\definecolor{beonuxPeriwinkle}{HTML}{ACB2FF}
 \definecolor{beonuxRuleBg}{HTML}{EEF0FD}
 \definecolor{beonuxRuleInk}{HTML}{353AB0}
 \definecolor{beonuxWarnBg}{HTML}{FDF0ED}

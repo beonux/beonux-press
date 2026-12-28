@@ -391,7 +391,7 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
                 r"\begin{beonuxrule}[COLOUR SWATCHES]",
                 r"\beonuxswatch{beonuxDusk}{Dusk}{\#0D0D18}\hspace{14pt}"
                 r"\beonuxswatch{beonuxSurface}{Porcelain}{\#F3F4F8}\hspace{14pt}"
-                r"\beonuxswatch{beonuxPeriwinkle}{Periwinkle}{\#9CA2FF}\hspace{14pt}"
+                r"\beonuxswatch{beonuxPeriwinkle}{Periwinkle}{\#ACB2FF}\hspace{14pt}"
                 r"\beonuxswatch{beonuxIndigo}{Indigo}{\#4349C8}",
                 r"\end{beonuxrule}",
                 r"\vspace{4pt}",
