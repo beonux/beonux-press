@@ -129,9 +129,8 @@ def tex_escape(text: str) -> str:
         ("~", r"\textasciitilde{}"),
         ("^", r"\textasciicircum{}"),
     ]
-    out = text
-    for old, new in repl:
-        out = out.replace(old, new)
+    # All at once, so the braces of one replacement are not escaped by the next.
+    out = text.translate(str.maketrans(dict(repl)))
     out = out.replace("—", "---").replace("–", "--").replace("·", r"\beonuxdot{}")
     out = out.replace("→", r"\beonuxarrow{}").replace("×", r"\beonuxtimes{}")
     out = out.replace("’", "'").replace("‘", "`").replace("“", "``").replace("”", "''")
@@ -241,6 +240,18 @@ def render_table(lines: list[str]) -> str:
     out.append(r"\end{tabularx}")
     out.append(r"\vspace{6pt}")
     return "\n".join(out)
+
+
+def read_paragraph(lines: list[str]) -> list[str]:
+    """The lines up to the next block. A line that starts no known block is an error."""
+    para: list[str] = []
+    for line in map(str.strip, lines):
+        if not line or line.startswith(("#", "|", "- ", "```", "---")) or re.match(r"\d+\.\s+", line):
+            break
+        para.append(line)
+    if not para:
+        raise SystemExit(f"Cannot turn this line into LaTeX: {lines[0].strip()}")
+    return para
 
 
 def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
@@ -358,16 +369,8 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
             out.append(r"\end{enumerate}")
             continue
 
-        # Paragraph
-        para: list[str] = []
-        while (
-            i < len(lines)
-            and lines[i].strip()
-            and not lines[i].strip().startswith(("#", "|", "- ", "```", "---"))
-            and not re.match(r"^\d+\.\s+", lines[i].strip())
-        ):
-            para.append(lines[i].strip())
-            i += 1
+        para = read_paragraph(lines[i:])
+        i += len(para)
         out.append(convert_inline(" ".join(para)) + "\n")
 
     # Optional visual enrichments grounded in official press assets

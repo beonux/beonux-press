@@ -144,6 +144,10 @@ def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, fl
 # HTML Text & Structure Extractor (for built public/ pages)
 # ---------------------------------------------------------------------------
 
+# Tags that never have an end tag, so they must not count as a part that is open.
+VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
+
+
 class PageTextExtractor(HTMLParser):
     """Class `PageTextExtractor`."""
     def __init__(self) -> None:
@@ -171,7 +175,7 @@ class PageTextExtractor(HTMLParser):
             self.in_main = True
             self.main_count += 1
             return
-        if not self.in_main:
+        if not self.in_main or tag in VOID_TAGS:
             return
         if "hero" in cls.split():
             self.layout_hint = "_layouts/index.html"
@@ -202,7 +206,7 @@ class PageTextExtractor(HTMLParser):
         if tag == "main":
             self.in_main = False
             return
-        if not self.in_main:
+        if not self.in_main or tag in VOID_TAGS:
             return
         if self.skip_depth > 0:
             self.skip_depth -= 1
@@ -441,14 +445,12 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
                 try:
                     with urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1) as resp:
                         pages = json.loads(resp.read().decode("utf-8"))
-                        for p in pages:
-                            if p.get("type") == "page" and p.get("webSocketDebuggerUrl"):
-                                ws_url = p["webSocketDebuggerUrl"]
-                                break
+                    ws_url = next((p["webSocketDebuggerUrl"] for p in pages if p.get("type") == "page"), None)
                     if ws_url:
                         break
                 except Exception:
-                    time.sleep(0.1)
+                    pass  # The browser is still starting.
+                time.sleep(0.1)
             if not ws_url:
                 raise RuntimeError("Could not connect to headless Chrome CDP")
 
@@ -486,6 +488,7 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
             except subprocess.TimeoutExpired:
                 proc.kill()
             server.shutdown()
+            server.server_close()
 
     return results
 

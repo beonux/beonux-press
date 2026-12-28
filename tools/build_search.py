@@ -4,8 +4,8 @@
 
 Run it after editing any page under `content/`, then commit what it writes:
 
-    python3 themes/docs/tools/build_search.py           # write
-    python3 themes/docs/tools/build_search.py --check   # fail if stale
+    python3 tools/build_search.py           # write
+    python3 tools/build_search.py --check   # fail if stale
 
 It reads every documentation page in every locale and writes:
 
@@ -201,7 +201,10 @@ def plain(md: str) -> str:
 def sections(meta: dict, body: str) -> list[dict]:
     out = [{"a": "", "t": meta["headline"], "md": meta.get("lead", "") + "\n\n"}]
     pos = 0
+    fenced = [m.span() for m in FENCE_RE.finditer(body)]
     for m in HEAD_RE.finditer(body):
+        if any(start < m.start() < end for start, end in fenced):
+            continue
         out[-1]["md"] += body[pos:m.start()]
         if m.group(1):
             title, anchor = m.group(2).strip(), slugify(m.group(2))
@@ -422,7 +425,7 @@ def main() -> int:
     if check and stale:
         for path in stale:
             print(f"stale: {path.relative_to(THEME)}", file=sys.stderr)
-        print("Run python3 themes/docs/tools/build_search.py and commit the result.", file=sys.stderr)
+        print("Run python3 tools/build_search.py and commit the result.", file=sys.stderr)
         return 1
     print(f"{len(files)} file(s) {'checked' if check else 'written'}, {len(stale)} changed")
     return 0
