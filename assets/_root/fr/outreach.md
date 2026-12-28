@@ -1,20 +1,20 @@
 # Calendrier lancement
 
-> Suivez le compte à rebours du 1 janvier 2027 à 00:00 UTC et les jalons presse.
+> Suivez les phases du lancement et les jalons presse. La date dépend de l'image signée.
 
 ## Télécharger le plan
 
 - [Plan de lancement PDF](/downloads/files/distro-launch-and-release-plan.pdf) (couverture Dusk, 3 pages)
 - [Source LaTeX (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
-## Compte à rebours
+## Phases de la sortie
 
-| Étape | Dates | Actions clés |
+| Phase | Commence quand | Actions clés |
 | --- | --- | --- |
-| J-10 | 21–23 déc. | CI verte sur 16 dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
-| J-7 | 24–27 déc. | Mise en ligne `beonux.com`, `wiki.beonux.com`, `media.beonux.com` et envoi presse |
-| J-1 | 31 déc. | Tag `v0.0.1`, mise en ligne des ISO + `SHA256SUMS`, préparation annonces |
-| Jour J | 1 janv. · 00:00 UTC | Levée d'embargo, sorties GitHub, envoi presse et annuaires Linux |
+| Gel | L'image est finale | CI verte sur 16 dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
+| Sites et presse | Tous les contrôles sont verts | Mise en ligne `beonux.com`, `wiki.beonux.com`, `media.beonux.com` et envoi presse |
+| Dernier contrôle | Les dossiers sont envoyés | Tag `v0.0.1`, mise en ligne des ISO + `SHA256SUMS`, préparation annonces |
+| Lancement | L'image signée est prête à publier | Levée d'embargo, sorties GitHub, envoi presse et annuaires Linux |
 
 ## Canaux de diffusion
 

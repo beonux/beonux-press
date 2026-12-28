@@ -6,7 +6,7 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 
 ## Announcements
 
-- [Launch press release](press-release.md): Read the embargoed Beonux OS 0.0.1 announcement set for 1 January 2027 at 00:00 UTC.
+- [Launch press release](press-release.md): Read the embargoed Beonux OS 0.0.1 announcement, held until the release.
 - [Technical fact sheet](fact-sheet.md): Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print.
 
 ## Visuals & brand
@@ -23,7 +23,7 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 
 ## Launch & downloads
 
-- [Launch schedule](outreach.md): Track our 1 January 2027 launch dates, embargo lift, and press news steps.
+- [Launch schedule](outreach.md): Follow our launch phases, embargo lift, and press news steps. The date follows the signed image.
 - [All downloads](downloads.md): Download the full press kit ZIP or grab individual PDFs, TeX files, logos, and SHA-256 sums.
 - [Press contacts](contact.md): Reach the Beonux press desk for embargoed builds, fact checks, interviews, or custom artwork.
 

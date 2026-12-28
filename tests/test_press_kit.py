@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 ARTIFACTS = [
-    "press-release/2027-01-01-beonux-v0.0.1-launch",
+    "press-release/beonux-v0.0.1-launch",
     "fact-sheet/beonux-v0.0.1-fact-sheet",
     "reviewers-guide/beonux-v0.0.1-reviewers-guide",
     "faq/beonux-faq",

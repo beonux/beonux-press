@@ -196,7 +196,7 @@ make test
 make build
 ```
 
-`make build` regenerates semantic `.tex` files from every `.md` source via [scripts/build-docs.py](scripts/build-docs.py) and compiles all 7 PDFs in parallel against [tex/beonux-press.cls](tex/beonux-press.cls). `make test` checks README structure, `.md` / `.tex` / `.pdf` parity, and runs [tests/test_press_kit.py](tests/test_press_kit.py). Verify links, inspect the release feed and record timings from three cold boots. Keep the [draft announcement](press-release/2027-01-01-beonux-v0.0.1-launch.md), [briefing](briefing-deck/beonux-briefing-deck.md) and fact sheet consistent.
+`make build` regenerates semantic `.tex` files from every `.md` source via [scripts/build-docs.py](scripts/build-docs.py) and compiles all 7 PDFs in parallel against [tex/beonux-press.cls](tex/beonux-press.cls). `make test` checks README structure, `.md` / `.tex` / `.pdf` parity, and runs [tests/test_press_kit.py](tests/test_press_kit.py). Verify links, inspect the release feed and record timings from three cold boots. Keep the [draft announcement](press-release/beonux-v0.0.1-launch.md), [briefing](briefing-deck/beonux-briefing-deck.md) and fact sheet consistent.
 
 ---
 

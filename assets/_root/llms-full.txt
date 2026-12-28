@@ -4,17 +4,17 @@
 
 # Launch press release
 
-> Read the embargoed Beonux OS 0.0.1 announcement set for 1 January 2027 at 00:00 UTC.
+> Read the embargoed Beonux OS 0.0.1 announcement, held until the release.
 
 ## Embargo and formats
 
-**Embargoed until 1 January 2027 at 00:00 UTC.:** Confirm links, hashes, and test notes before you publish.
+**Embargoed until the release.:** Confirm links, hashes, and test notes before you publish.
 
 Download this release in your preferred format:
 
-- [Press Release PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
-- [LaTeX source (.tex)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
-- [Plain Markdown (.md)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md)
+- [Press Release PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
+- [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
+- [Plain Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux gives Linux users room to work
 
@@ -178,7 +178,7 @@ Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demons
 
 ## Embargo and downloads
 
-**Embargo until 1 January 2027 at 00:00 UTC.:** Email press@beonux.com before publication.
+**Embargoed until the release.:** Email press@beonux.com before publication.
 
 - [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
@@ -240,21 +240,21 @@ We keep Beonux in 16 small repos at [github.com/beonux](https://github.com/beonu
 
 # Launch schedule
 
-> Track our 1 January 2027 launch dates, embargo lift, and press news steps.
+> Follow our launch phases, embargo lift, and press news steps. The date follows the signed image.
 
 ## Download the launch plan
 
 - [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (Dusk cover, 3 pages)
 - [LaTeX source (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
-## Release countdown
+## Release phases
 
-| Milestone | Window | Key deliverables |
+| Phase | Starts when | Key deliverables |
 | --- | --- | --- |
-| T-10 Days | Dec 21–23 | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
-| T-7 Days | Dec 24–27 | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
-| T-1 Day | Dec 31 | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
-| T-0 Launch | Jan 1 · 00:00 UTC | Lift embargo, publish GitHub Releases, notify press and distro trackers |
+| Freeze | The image is final | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| Sites and press | Every check is green | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
+| Final check | Press kits are out | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
+| Launch | The signed image is ready to publish | Lift embargo, publish GitHub Releases, notify press and distro trackers |
 
 ## Distribution channels
 
@@ -279,7 +279,7 @@ Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one fu
 
 | Document | PDF | LaTeX | Markdown |
 | --- | --- | --- | --- |
-| Press Release | [PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) | [MD](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md) |
+| Press Release | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
 | Technical Fact Sheet | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
 | Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |

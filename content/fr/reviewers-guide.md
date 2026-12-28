@@ -140,7 +140,7 @@ related_3_label: "Présentation presse"
 ## Embargo et fichiers
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargo jusqu'au 1 janvier 2027 à 00:00 UTC.</strong> Écrivez à press@beonux.com avant publication.</p>
+<p><strong class="callout-h">Embargo jusqu'à la sortie.</strong> Écrivez à press@beonux.com avant publication.</p>
 </div>
 
 - [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (couverture Dusk, 2 pages)

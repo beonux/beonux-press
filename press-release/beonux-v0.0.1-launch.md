@@ -1,6 +1,6 @@
-# Draft for 1 January 2027 at 00:00 UTC
+# Draft launch announcement
 
-**Embargoed. Confirm availability, checksums and test results before publication.**
+**Embargoed until the release. Confirm availability, checksums and test results before publication.**
 
 ## Beonux gives Linux users room to work
 

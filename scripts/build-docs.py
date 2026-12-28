@@ -46,13 +46,13 @@ class PressDoc:
 
 DOCS: list[PressDoc] = [
     PressDoc(
-        md_rel="press-release/2027-01-01-beonux-v0.0.1-launch.md",
+        md_rel="press-release/beonux-v0.0.1-launch.md",
         theme="dusk",
         orientation="portrait",
         kicker="PRESS RELEASE",
         badge="EMBARGOED",
         cover_title="Beonux OS 0.0.1",
-        cover_subtitle="Draft launch announcement for 1 January 2027 at 00:00 UTC. Confirm availability, checksums, and test results before publication.",
+        cover_subtitle="Draft launch announcement, embargoed until the release. Confirm availability, checksums, and test results before publication.",
         add_desktop_figure=True,
     ),
     PressDoc(
@@ -110,7 +110,7 @@ DOCS: list[PressDoc] = [
         kicker="RELEASE OPERATIONS",
         badge="LAUNCH PLAN",
         cover_title="Launch Plan",
-        cover_subtitle="Midnight 1 January 2027 countdown checklist and Linux press, YouTube, podcast, and directory outreach.",
+        cover_subtitle="Release phases and a checklist, with Linux press, YouTube, podcast, and directory outreach.",
     ),
 ]
 
@@ -278,7 +278,7 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
 
         # Embargo callout line -> prominent IMPORTANT card (Build Workbook style)
         if stripped.startswith("**Embargo"):
-            clean = stripped.strip("*")
+            clean = stripped.replace("**", "")
             out.append(r"\begin{beonuximportant}[EMBARGO NOTICE]")
             out.append(convert_inline(clean))
             out.append(r"\end{beonuximportant}")

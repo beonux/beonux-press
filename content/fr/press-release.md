@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Communiqué de presse | Beonux Press"
-description: "Annonce sous embargo du 1 janvier 2027 pour Beonux OS 0.0.1 en PDF, TeX et Markdown."
-keywords: "communique beonux, annonce, 1 janvier 2027, embargo"
+description: "Annonce sous embargo jusqu'à la sortie pour Beonux OS 0.0.1 en PDF, TeX et Markdown."
+keywords: "communique beonux, annonce, embargo"
 translation_key: "press-release"
 headline: "Communiqué de presse"
-lead: "Lisez l'annonce sous embargo de Beonux OS 0.0.1 prévue le 1 janvier 2027 à 00:00 UTC."
+lead: "Lisez l'annonce sous embargo de Beonux OS 0.0.1, réservée jusqu'à la sortie."
 crumb: "Communiqué de presse"
 group_label: "Annonces"
 toc_1: "Embargo et formats"
@@ -125,29 +125,29 @@ prev_label: "Accueil"
 next_href: "/fr/fact-sheet/"
 next_label: "Fiche technique"
 md_url: "/fr/press-release.md"
-edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/press-release/2027-01-01-beonux-v0.0.1-launch.md"
+edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/press-release/beonux-v0.0.1-launch.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/reviewers-guide/"
-related_1_label: "Guide des testeurs"
-related_2_href: "/fr/briefing-deck/"
-related_2_label: "Présentation presse"
-related_3_href: "/fr/leadership/"
-related_3_label: "À propos & direction"
+related_1_href: "/fr/briefing-deck/"
+related_1_label: "Présentation presse"
+related_2_href: "/fr/leadership/"
+related_2_label: "À propos & direction"
+related_3_href: "/fr/reviewers-guide/"
+related_3_label: "Guide des testeurs"
 ---
 
 ## Embargo et formats
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargo jusqu'au 1 janvier 2027 à 00:00 UTC.</strong> Vérifiez liens et sommes avant publication.</p>
+<p><strong class="callout-h">Embargo jusqu'à la sortie.</strong> Vérifiez liens et sommes avant publication.</p>
 </div>
 
 Téléchargez ce communiqué dans votre format :
 
-- [Communiqué PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) (couverture Dusk, 2 pages)
-- [Source LaTeX (.tex)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) et [beonux-press.cls](/downloads/files/beonux-press.cls)
-- [Markdown (.md)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md)
+- [Communiqué PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (couverture Dusk, 2 pages)
+- [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) et [beonux-press.cls](/downloads/files/beonux-press.cls)
+- [Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux donne de l'espace sous Linux
 

@@ -131,10 +131,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
-related_2_href: "/fr/fact-sheet/"
-related_2_label: "Fiche technique"
-related_3_href: "/fr/outreach/"
-related_3_label: "Calendrier lancement"
+related_2_href: "/fr/outreach/"
+related_2_label: "Calendrier lancement"
+related_3_href: "/fr/fact-sheet/"
+related_3_label: "Fiche technique"
 ---
 
 ## Mission du projet

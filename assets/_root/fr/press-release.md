@@ -1,16 +1,16 @@
 # Communiqué de presse
 
-> Lisez l'annonce sous embargo de Beonux OS 0.0.1 prévue le 1 janvier 2027 à 00:00 UTC.
+> Lisez l'annonce sous embargo de Beonux OS 0.0.1, réservée jusqu'à la sortie.
 
 ## Embargo et formats
 
-**Embargo jusqu'au 1 janvier 2027 à 00:00 UTC.:** Vérifiez liens et sommes avant publication.
+**Embargo jusqu'à la sortie.:** Vérifiez liens et sommes avant publication.
 
 Téléchargez ce communiqué dans votre format :
 
-- [Communiqué PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) (couverture Dusk, 2 pages)
-- [Source LaTeX (.tex)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) et [beonux-press.cls](/downloads/files/beonux-press.cls)
-- [Markdown (.md)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md)
+- [Communiqué PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (couverture Dusk, 2 pages)
+- [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) et [beonux-press.cls](/downloads/files/beonux-press.cls)
+- [Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux donne de l'espace sous Linux
 

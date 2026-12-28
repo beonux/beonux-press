@@ -1,20 +1,20 @@
 # Launch schedule
 
-> Track our 1 January 2027 launch dates, embargo lift, and press news steps.
+> Follow our launch phases, embargo lift, and press news steps. The date follows the signed image.
 
 ## Download the launch plan
 
 - [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (Dusk cover, 3 pages)
 - [LaTeX source (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
-## Release countdown
+## Release phases
 
-| Milestone | Window | Key deliverables |
+| Phase | Starts when | Key deliverables |
 | --- | --- | --- |
-| T-10 Days | Dec 21–23 | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
-| T-7 Days | Dec 24–27 | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
-| T-1 Day | Dec 31 | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
-| T-0 Launch | Jan 1 · 00:00 UTC | Lift embargo, publish GitHub Releases, notify press and distro trackers |
+| Freeze | The image is final | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| Sites and press | Every check is green | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
+| Final check | Press kits are out | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
+| Launch | The signed image is ready to publish | Lift embargo, publish GitHub Releases, notify press and distro trackers |
 
 ## Distribution channels
 

@@ -85,6 +85,11 @@ class TestLatex(unittest.TestCase):
         ):
             self.assertIn(part, got)
 
+    def test_embargo_with_text_after_the_bold_part(self) -> None:
+        """No star is printed when only the first sentence is bold."""
+        got = self.body("**Embargoed until the release.** Write first.\n")
+        self.assertIn("[EMBARGO NOTICE]\nEmbargoed until the release. Write first.\n", got)
+
     def test_slides(self) -> None:
         """A deck numbers its slides, and shows a picture on three of them."""
         got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)

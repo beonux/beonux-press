@@ -4,7 +4,7 @@
 
 ## Embargo and downloads
 
-**Embargo until 1 January 2027 at 00:00 UTC.:** Email press@beonux.com before publication.
+**Embargoed until the release.:** Email press@beonux.com before publication.
 
 - [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)

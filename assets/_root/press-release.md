@@ -1,16 +1,16 @@
 # Launch press release
 
-> Read the embargoed Beonux OS 0.0.1 announcement set for 1 January 2027 at 00:00 UTC.
+> Read the embargoed Beonux OS 0.0.1 announcement, held until the release.
 
 ## Embargo and formats
 
-**Embargoed until 1 January 2027 at 00:00 UTC.:** Confirm links, hashes, and test notes before you publish.
+**Embargoed until the release.:** Confirm links, hashes, and test notes before you publish.
 
 Download this release in your preferred format:
 
-- [Press Release PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
-- [LaTeX source (.tex)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
-- [Plain Markdown (.md)](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md)
+- [Press Release PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
+- [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
+- [Plain Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux gives Linux users room to work
 

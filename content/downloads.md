@@ -152,7 +152,7 @@ Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one fu
 
 | Document | PDF | LaTeX | Markdown |
 | --- | --- | --- | --- |
-| Press Release | [PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) | [MD](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md) |
+| Press Release | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
 | Technical Fact Sheet | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
 | Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |

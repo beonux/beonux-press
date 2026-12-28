@@ -152,7 +152,7 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 
 | Document | PDF | LaTeX | Markdown |
 | --- | --- | --- | --- |
-| Communiqué de presse | [PDF](/downloads/files/2027-01-01-beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/2027-01-01-beonux-v0.0.1-launch.tex) | [MD](/downloads/files/2027-01-01-beonux-v0.0.1-launch.md) |
+| Communiqué de presse | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
 | Fiche technique | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
 | Guide des testeurs | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | FAQ presse | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |

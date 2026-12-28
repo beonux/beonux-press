@@ -107,17 +107,17 @@ cur_outreach: " aria-current=\"page\""
 cur_downloads: ""
 cur_contact: ""
 title: "Calendrier lancement | Beonux Press"
-description: "Compte à rebours du 1 janvier 2027 à minuit UTC et diffusion presse Linux."
-keywords: "lancement beonux, 1 janvier 2027, distrowatch"
+description: "Étapes de la sortie, phase par phase, et diffusion presse Linux."
+keywords: "lancement beonux, étapes de sortie, distrowatch"
 translation_key: "outreach"
 headline: "Calendrier lancement"
-lead: "Suivez le compte à rebours du 1 janvier 2027 à 00:00 UTC et les jalons presse."
+lead: "Suivez les phases du lancement et les jalons presse. La date dépend de l'image signée."
 crumb: "Calendrier lancement"
 group_label: "Lancement & fichiers"
 toc_1: "Télécharger le plan"
 toc_1_id: "telecharger-le-plan"
-toc_2: "Compte à rebours"
-toc_2_id: "compte-a-rebours"
+toc_2: "Phases de la sortie"
+toc_2_id: "phases-de-la-sortie"
 toc_3: "Canaux de diffusion"
 toc_3_id: "canaux-de-diffusion"
 prev_href: "/fr/leadership/"
@@ -129,12 +129,12 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/outreach/dis
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/press-release/"
-related_1_label: "Communiqué de presse"
-related_2_href: "/fr/contact/"
-related_2_label: "Contacts presse"
-related_3_href: "/fr/reviewers-guide/"
-related_3_label: "Guide des testeurs"
+related_1_href: "/fr/contact/"
+related_1_label: "Contacts presse"
+related_2_href: "/fr/press-release/"
+related_2_label: "Communiqué de presse"
+related_3_href: "/fr/leadership/"
+related_3_label: "À propos & direction"
 ---
 
 ## Télécharger le plan
@@ -142,14 +142,14 @@ related_3_label: "Guide des testeurs"
 - [Plan de lancement PDF](/downloads/files/distro-launch-and-release-plan.pdf) (couverture Dusk, 3 pages)
 - [Source LaTeX (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
-## Compte à rebours
+## Phases de la sortie
 
-| Étape | Dates | Actions clés |
+| Phase | Commence quand | Actions clés |
 | --- | --- | --- |
-| J-10 | 21–23 déc. | CI verte sur 16 dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
-| J-7 | 24–27 déc. | Mise en ligne `beonux.com`, `wiki.beonux.com`, `media.beonux.com` et envoi presse |
-| J-1 | 31 déc. | Tag `v0.0.1`, mise en ligne des ISO + `SHA256SUMS`, préparation annonces |
-| Jour J | 1 janv. · 00:00 UTC | Levée d'embargo, sorties GitHub, envoi presse et annuaires Linux |
+| Gel | L'image est finale | CI verte sur 16 dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
+| Sites et presse | Tous les contrôles sont verts | Mise en ligne `beonux.com`, `wiki.beonux.com`, `media.beonux.com` et envoi presse |
+| Dernier contrôle | Les dossiers sont envoyés | Tag `v0.0.1`, mise en ligne des ISO + `SHA256SUMS`, préparation annonces |
+| Lancement | L'image signée est prête à publier | Levée d'embargo, sorties GitHub, envoi presse et annuaires Linux |
 
 ## Canaux de diffusion
 

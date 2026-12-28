@@ -140,7 +140,7 @@ related_3_label: "Briefing deck"
 ## Embargo and downloads
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargo until 1 January 2027 at 00:00 UTC.</strong> Email press@beonux.com before publication.</p>
+<p><strong class="callout-h">Embargoed until the release.</strong> Email press@beonux.com before publication.</p>
 </div>
 
 - [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)

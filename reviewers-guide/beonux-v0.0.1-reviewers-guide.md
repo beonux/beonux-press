@@ -1,6 +1,6 @@
 # Review Beonux OS 0.0.1
 
-**Embargo until 1 January 2027 at 00:00 UTC.** Contact press@beonux.com before publication.
+**Embargoed until the release.** Contact press@beonux.com before publication.
 
 ## Start with the desktop
 

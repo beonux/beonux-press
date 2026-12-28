@@ -4,7 +4,7 @@
 
 ## Embargo et fichiers
 
-**Embargo jusqu'au 1 janvier 2027 à 00:00 UTC.:** Écrivez à press@beonux.com avant publication.
+**Embargo jusqu'à la sortie.:** Écrivez à press@beonux.com avant publication.
 
 - [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (couverture Dusk, 2 pages)
 - [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
