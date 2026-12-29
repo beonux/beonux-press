@@ -46,12 +46,21 @@ class TestDocuments(unittest.TestCase):
         for page in (ROOT / "content").rglob("*.md"):
             for name, count in re.findall(r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")):
                 said.setdefault(name, set()).add(int(count))
-        self.assertEqual(len(said), 5)
+        self.assertEqual(len(said), 6)
         for path in ROOT.glob("*/*.pdf"):
             info = subprocess.check_output(["pdfinfo", str(path)], text=True)
             with self.subTest(document=path.name):
                 self.assertIn("(A4)", info)
                 self.assertIn({int(re.search(r"Pages:\s+(\d+)", info).group(1))}, (said.get(path.name), {1}))
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext is not here")
+    def test_words_can_be_copied(self) -> None:
+        """A hyphen between capitals stays when somebody copies the text, as in ROYAUME-UNI."""
+        for path in ROOT.glob("*/*.pdf"):
+            wanted = set(re.findall(r"\b[A-Z]{2,}-[A-Z0-9]{2,}\b", re.sub(r"`[^`]*`|\([^)]*\)", "", path.with_suffix(".md").read_text(encoding="utf-8"))))
+            text = re.sub(r"\s", "", subprocess.check_output(["pdftotext", str(path), "-"], text=True))
+            with self.subTest(document=path.name):
+                self.assertEqual({word for word in wanted if word not in text}, set())
 
 
 if __name__ == "__main__":

@@ -139,8 +139,8 @@ related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/leadership/"
-related_3_label: "Qui fait Beonux"
+related_3_href: "/fr/briefing-deck/"
+related_3_label: "Présentation presse"
 ---
 
 Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).

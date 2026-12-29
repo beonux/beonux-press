@@ -131,8 +131,8 @@ related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
 related_2_href: "/leadership/"
 related_2_label: "Who makes Beonux"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_3_href: "/outreach/"
+related_3_label: "Launch schedule"
 ---
 
 ## Direct email channels

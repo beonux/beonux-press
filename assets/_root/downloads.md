@@ -8,16 +8,17 @@ Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one fu
 
 | Bundle | Contents | Download |
 | --- | --- | --- |
-| Complete Press Kit | All logos, screenshots, wallpapers, 7 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Complete Press Kit | All logos, screenshots, wallpapers, 8 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Brand Logos Pack | Plain `b` symbol & wordmarks (Dusk + Porcelain, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
 | Visuals & Wallpapers | Desktop captures, Plymouth Dusk/Porcelain, folds, 4K tour GIF | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Documents Pack | All 7 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Documents Pack | All 8 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Print-ready documents (PDF, TeX, MD)
 
 | Document | PDF | LaTeX | Markdown |
 | --- | --- | --- | --- |
 | Press Release | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
+| Press Release (French) | [PDF](/downloads/files/beonux-v0.0.1-launch-fr.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch-fr.tex) | [MD](/downloads/files/beonux-v0.0.1-launch-fr.md) |
 | Technical Fact Sheet | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
 | Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |

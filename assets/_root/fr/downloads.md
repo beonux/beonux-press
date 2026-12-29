@@ -8,16 +8,17 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 
 | Archive | Contenu | Lien |
 | --- | --- | --- |
-| Kit presse complet | Logos, captures, fonds, 7 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Kit presse complet | Logos, captures, fonds, 8 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Pack logos | Logo `b` et logotypes (Dusk + Porcelaine, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
 | Visuels et fonds | Captures bureau, boot Dusk/Porcelaine, fonds, GIF 4K | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Pack documents | Les 7 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Pack documents | Les 8 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Documents imprimables (PDF, TeX, MD)
 
 | Document | PDF | LaTeX | Markdown |
 | --- | --- | --- | --- |
-| Communiqué de presse | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
+| Communiqué de presse | [PDF](/downloads/files/beonux-v0.0.1-launch-fr.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch-fr.tex) | [MD](/downloads/files/beonux-v0.0.1-launch-fr.md) |
+| Communiqué de presse (anglais) | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
 | Fiche technique | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
 | Guide des testeurs | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | FAQ presse | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |

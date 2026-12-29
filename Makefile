@@ -40,10 +40,11 @@ check:
 	@test -f assets/beonux-demo.gif
 	@echo "[check] beonux-press checks passed."
 
+# The tests read the built pages, so the build comes first.
 test: check
+	@if command -v ssg >/dev/null 2>&1; then $(MAKE) site >/dev/null; fi
 	@python3 -m unittest discover -s tests -v
 	@if command -v ssg >/dev/null 2>&1; then \
-		$(MAKE) site >/dev/null && \
 		test -f public/index.html && \
 		test -f public/fr/index.html && \
 		test -f public/downloads/beonux-press-kit-0.0.1.zip && \

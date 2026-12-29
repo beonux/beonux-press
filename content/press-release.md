@@ -82,8 +82,8 @@ screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/SECURITY.md"
-date: "2026-12-20"
-date_label: "20 December 2026"
+date: "2026-12-29"
+date_label: "29 December 2026"
 slug_release: "press-release"
 slug_facts: "fact-sheet"
 slug_brand: "brand-assets"
@@ -116,10 +116,14 @@ crumb: "Press release"
 group_label: "Announcements"
 toc_1: "Status and formats"
 toc_1_id: "status-and-formats"
-toc_2: "Beonux gives Linux users room to work"
-toc_2_id: "beonux-gives-linux-users-room-to-work"
-toc_3: "Boilerplate and contact"
-toc_3_id: "boilerplate-and-contact"
+toc_2: "Beonux Brings Quiet to the Desktop"
+toc_2_id: "beonux-brings-quiet-to-the-desktop"
+toc_3: "Availability"
+toc_3_id: "availability"
+toc_4: "About Beonux"
+toc_4_id: "about-beonux"
+toc_5: "Media contact"
+toc_5_id: "media-contact"
 prev_href: "/"
 prev_label: "Home"
 next_href: "/fact-sheet/"
@@ -131,10 +135,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/leadership/"
 related_1_label: "Who makes Beonux"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer's guide"
-related_3_href: "/faq/"
-related_3_label: "Press FAQ"
+related_2_href: "/faq/"
+related_2_label: "Press FAQ"
+related_3_href: "/briefing-deck/"
+related_3_label: "Briefing deck"
 ---
 
 ## Status and formats
@@ -149,16 +153,32 @@ Download this release in your preferred format:
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
 - [Plain Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
-## Beonux gives Linux users room to work
+## Beonux Brings Quiet to the Desktop
 
-London, UK — Beonux is a free Linux desktop for people who keep many windows open. Each new window joins a row, and the others keep their width.
+*A free, open desktop built for busy minds.*
 
-Our own window manager runs the scrolling strip. Search and everyday controls stay close at hand. Dusk is the dark look, and Porcelain the light one.
+**LONDON, UK:** Beonux is a new Linux desktop for people who always have a lot going on at once. A single, effortless row replaces the constant shuffle of resizing and rearranging windows. Open something new, and everything you were already working on stays as you left it. Nothing shrinks to make room.
 
-Beonux keeps read-only core files apart from your personal data. Run portable AppImages from `~/Applications` or build an Arch dev box with Distrobox. When a remote server supports it, SSH prefers hybrid post-quantum key exchange.
+“A quiet room for your mind,” says Sebastien Rousseau, creator of Beonux.
 
-## Boilerplate and contact
+At the centre of the experience is a window manager designed to respect your focus. Beonux Shell brings the launcher, workspaces and everyday controls into one calm, predictable rhythm. It feels less like something you operate and more like a space you move through. Choose the deep, low-light tones of **Dusk**, or the bright, paper-like clarity of **Porcelain**.
 
-Beonux is free, and one person maintains it. It has only been tested in virtual machines. It has no support period yet.
+Made for the AI era, Beonux gives you room to work with AI on your terms. Its assistant waits to be asked, and stays off until you turn it on. It runs on your own computer, and reads your files only if you allow it. If you choose an online service or an agent, it opens beside your work, in its own window.
 
-Beonux OS is an open-source Linux desktop built in public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
+Beneath the surface, Beonux protects what matters most. The system stays apart from your files, and each update sits beside the version you know. If you don’t like it, go back.
+
+Connect to another computer over SSH, and Beonux uses quantum-ready encryption if the other side supports it. Need more? Portable apps and separate development environments fit right in without disturbing the calm.
+
+Free, open, and built without accounts or noise, Beonux does not ask for your attention. It simply gives it back.
+
+## Availability
+
+Beonux is free and open source. You can try it from a USB stick before you install anything. This first version has only been tested in virtual machines. There is no guaranteed support yet, so keep a second computer.
+
+## About Beonux
+
+Created by Sebastien Rousseau in London, UK, Beonux is an independent Linux desktop. It keeps your windows at their full width, your files your own, and everything else out of your way.
+
+## Media contact
+
+Sebastien Rousseau, creator of Beonux, London, UK. Write to press@beonux.com. Find pictures and facts at [media.beonux.com](https://media.beonux.com/).

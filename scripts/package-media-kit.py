@@ -13,6 +13,7 @@ OUT = ROOT / "public" / "downloads"
 
 DOCS = [
     "press-release/beonux-v0.0.1-launch",
+    "press-release/beonux-v0.0.1-launch-fr",
     "fact-sheet/beonux-v0.0.1-fact-sheet",
     "reviewers-guide/beonux-v0.0.1-reviewers-guide",
     "faq/beonux-faq",

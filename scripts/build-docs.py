@@ -41,6 +41,8 @@ class PressDoc:
     is_deck: bool = False
     add_brand_swatches: bool = False
     add_desktop_figure: bool = False
+    lang: str = "en"
+    one_sheet: bool = False
 
 
 DOCS: list[PressDoc] = [
@@ -49,10 +51,21 @@ DOCS: list[PressDoc] = [
         theme="dusk",
         orientation="portrait",
         kicker="PRESS RELEASE",
-        badge="DRAFT",
-        cover_title="Beonux OS 0.0.1",
-        cover_subtitle="The announcement of a free Linux desktop whose windows sit in one long row.",
-        add_desktop_figure=True,
+        badge="",
+        cover_title="Beonux Brings Quiet to the Desktop",
+        cover_subtitle="A free, open desktop built for busy minds.",
+        one_sheet=True,
+    ),
+    PressDoc(
+        md_rel="press-release/beonux-v0.0.1-launch-fr.md",
+        theme="dusk",
+        orientation="portrait",
+        kicker="COMMUNIQUÉ DE PRESSE",
+        badge="",
+        cover_title="Beonux ramène le calme sur le bureau",
+        cover_subtitle="Un bureau libre et gratuit, pensé pour les esprits bien occupés.",
+        lang="fr",
+        one_sheet=True,
     ),
     PressDoc(
         md_rel="fact-sheet/beonux-v0.0.1-fact-sheet.md",
@@ -394,11 +407,22 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
     return body
 
 
+# A French page says its language to a screen reader, and is not cut by the rules for English words.
+FRENCH = ["\\hypersetup{pdflang={fr}}", "\\hyphenpenalty=10000"]
+
+
+def prepared(text: str, doc: PressDoc) -> str:
+    """A single sheet has its subtitle in the band, and French signs keep the word beside them on their line."""
+    if doc.one_sheet:
+        text = text.replace(f"\n*{doc.cover_subtitle}*\n", "", 1)
+    return re.sub(r" (?=[:;!?»])|(?<=«) ", "\u00a0", text) if doc.lang == "fr" else text
+
+
 def generate_tex(doc: PressDoc) -> str:
     """Function `generate_tex`."""
     md_path = ROOT / doc.md_rel
     md_text = md_path.read_text(encoding="utf-8")
-    body = markdown_to_tex_body(md_text, doc)
+    body = markdown_to_tex_body(prepared(md_text, doc), doc)
     # Asset dir relative to the .tex file (all press docs sit 1 level below repo root)
     asset_dir = "../assets"
 
@@ -412,10 +436,12 @@ def generate_tex(doc: PressDoc) -> str:
         f"\\beonuxTitle{{{tex_escape(doc.cover_title)}}}",
         f"\\beonuxSubtitle{{{tex_escape(doc.cover_subtitle)}}}",
         "\\beonuxVersion{0.0.1}",
-        "\\beonuxDate{December 2026}",
+        f"\\beonuxDate{{{'' if doc.one_sheet else 'December 2026'}}}",
+        *(FRENCH if doc.lang == "fr" else []),
         f"\\beonuxKicker{{{tex_escape(doc.kicker)}}}",
         f"\\beonuxBadge{{{tex_escape(doc.badge)}}}",
         f"\\beonuxAssetDir{{{asset_dir}}}",
+        *(["\\beonuxonesheet"] if doc.one_sheet else []),
         "",
         "\\begin{document}",
         "\\makebeonuxcover",

@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 ARTIFACTS = [
     "press-release/beonux-v0.0.1-launch",
+    "press-release/beonux-v0.0.1-launch-fr",
     "fact-sheet/beonux-v0.0.1-fact-sheet",
     "reviewers-guide/beonux-v0.0.1-reviewers-guide",
     "faq/beonux-faq",
@@ -38,8 +39,8 @@ class TestBeonuxPressKit(unittest.TestCase):
         ):
             self.assertIn(token, cls_text)
 
-    def test_all_seven_documents_ship_md_tex_and_pdf(self) -> None:
-        """Function `test_all_seven_documents_ship_md_tex_and_pdf`."""
+    def test_every_document_ships_md_tex_and_pdf(self) -> None:
+        """Function `test_every_document_ships_md_tex_and_pdf`."""
         for base in ARTIFACTS:
             for ext in (".md", ".tex", ".pdf"):
                 path = ROOT / f"{base}{ext}"

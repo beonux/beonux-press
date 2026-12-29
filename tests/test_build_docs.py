@@ -90,6 +90,18 @@ class TestLatex(unittest.TestCase):
         got = self.body("**Draft.** Write first.\n")
         self.assertIn("[DRAFT]\nWrite first.\n", got)
 
+    def test_one_sheet(self) -> None:
+        """A single sheet has no date and no second subtitle. A French one names its language and keeps signs beside words."""
+        english, french = (doc for doc in tool.DOCS if doc.one_sheet)
+        for doc in (english, french):
+            tex = tool.generate_tex(doc)
+            self.assertIn("\\beonuxonesheet\n", tex)
+            self.assertIn("\\beonuxDate{}\n", tex)
+            self.assertEqual(tex.count(doc.cover_subtitle), 1)
+        self.assertIn("\\hypersetup{pdflang={fr}}", tex)
+        self.assertEqual(tool.prepared("Quoi ? « Oui » : non", french), "Quoi\u00a0? «\u00a0Oui\u00a0»\u00a0: non")
+        self.assertEqual(tool.prepared("What ?", english), "What ?")
+
     def test_slides(self) -> None:
         """A deck numbers its slides, and a slide without a capture shows the wallpaper."""
         got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)

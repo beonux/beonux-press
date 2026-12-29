@@ -34,7 +34,8 @@
   \RequirePackage{fontspec}
   \setsansfont{BeonuxSans-Regular.ttf}[
     Path=../tex/fonts/, BoldFont=BeonuxSans-Bold.ttf,
-    ItalicFont=BeonuxSans-Italic.ttf, BoldItalicFont=BeonuxSans-BoldItalic.ttf]
+    ItalicFont=BeonuxSans-Italic.ttf, BoldItalicFont=BeonuxSans-BoldItalic.ttf,
+    Contextuals=AlternateOff] % the hyphen it puts between capitals is lost when the text is copied
   \setmonofont{BeonuxSansMono-Regular.ttf}[Path=../tex/fonts/, BoldFont=BeonuxSansMono-Bold.ttf]
   \newfontface\beonuxheadline[Path=../tex/fonts/]{BeonuxSans-SemiBold.ttf}
   \renewcommand{\beonuxcoverface}{\beonuxheadline}
@@ -279,6 +280,13 @@
 %% ── Opening: a full cover for slides, a title band for documents ────────
 % A document of one or two pages does not spend a sheet on its cover. The band takes 70.1 mm,
 % the height of the sheet divided three times by the golden ratio.
+\def\beonux@bandtop{-29mm}
+% A document that must stay on one sheet has smaller section titles, and room for a title of two lines.
+\newcommand{\beonuxonesheet}{%
+  \def\beonux@bandtop{-24.5mm}%
+  \titleformat{\section}{\fontsize{12}{15}\selectfont\bfseries\color{beonuxInk}}{}{0pt}{}%
+  \titlespacing*{\section}{0pt}{10pt}{2pt}%
+}
 \newcommand{\beonux@band}{%
   \begin{tikzpicture}[remember picture, overlay]
     \ifbeonux@dusk
@@ -291,18 +299,18 @@
       \node[anchor=north west, inner sep=0pt] at ([xshift=27.5mm, yshift=-12mm]current page.north west) {%
         \includegraphics[height=8mm]{\beonux@assetDir/beonux-symbol-white.png}};
       \node[anchor=north east, inner sep=0pt, text=beonuxCoverFoot, font=\fontsize{8}{10}\selectfont]
-        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate};
+        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ifx\beonux@docDate\@empty\else\ \beonuxdot{} \beonux@docDate\fi};
     \else
       \draw[beonuxHair, line width=0.6pt] ([xshift=27.5mm, yshift=-70.1mm]current page.north west) -- ([xshift=-27.5mm, yshift=-70.1mm]current page.north east);
       \node[anchor=north west, inner sep=0pt] at ([xshift=27.5mm, yshift=-12mm]current page.north west) {%
         \includegraphics[height=8mm]{\beonux@assetDir/beonux-symbol-black.png}};
       \node[anchor=north east, inner sep=0pt, text=beonuxSlate, font=\fontsize{8}{10}\selectfont]
-        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate};
+        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ifx\beonux@docDate\@empty\else\ \beonuxdot{} \beonux@docDate\fi};
     \fi
-    \node[anchor=north west, inner sep=0pt, text width=155mm, align=left] at ([xshift=27.5mm, yshift=-29mm]current page.north west) {%
+    \node[anchor=north west, inner sep=0pt, text width=155mm, align=left] at ([xshift=27.5mm, yshift=\beonux@bandtop]current page.north west) {%
       \ifbeonux@dusk\color{beonuxPeriwinkle}\else\color{beonuxIndigo}\fi
       {\fontsize{8}{10}\selectfont\bfseries\MakeUppercase{\beonux@docKicker}\hspace{6pt}%
-        \ifbeonux@dusk\beonuxpill[beonuxIndigo]{\beonux@docBadge}\else\beonuxpill{\beonux@docBadge}\fi\par}
+        \ifx\beonux@docBadge\@empty\else\ifbeonux@dusk\beonuxpill[beonuxIndigo]{\beonux@docBadge}\else\beonuxpill{\beonux@docBadge}\fi\fi\par}
       \vspace{6.2pt}
       {\fontsize{26.2}{30}\selectfont\beonuxcoverface\ifbeonux@dusk\color{white}\else\color{beonuxInk}\fi\beonux@docTitle\par}
       \vspace{6.2pt}
