@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 - Initial `v0.0.1` release.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
 - Keep every word whole and every button in reach on a 320-pixel phone, and check it on each page.
+- Give the opening the header, sizes and places of beonux.com, so that nothing jumps between the sites. A check measures it.
 - Link to the credits of the photographers in the footer.
 - Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.
 - Measure every Python script, also the ones that a test starts, and cover each of their lines with a test. The old check counted three scripts. The tests found faults, now mended: the layout check gives a slow browser time to start and reads the text after a picture in a menu, and the search index keeps a comment in a code block out of the headings. A backslash in a press document prints as one, and a line that cannot be set is an error; it ran for ever.
