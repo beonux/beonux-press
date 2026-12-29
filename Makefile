@@ -53,6 +53,7 @@ test: check
 		test -f public/downloads/SHA256SUMS && \
 		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
 		python3 scripts/check_touch.py public && \
+		python3 scripts/check_fit.py public && \
 		echo "[test] ssg media.beonux.com build, ZIP bundles, and EN/FR readability + browser gate verified."; \
 	fi
 	@echo "[test] beonux-press tests passed."

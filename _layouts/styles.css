@@ -583,6 +583,7 @@ kbd {
 .topic-icon { display: inline-flex; width: 2rem; height: 2rem; margin-bottom: var(--space-2xs); color: var(--accent); }
 .topic-icon svg { width: 100%; height: 100%; }
 .topic-h { font-size: var(--step-1); font-weight: 600; line-height: 1.236; letter-spacing: -0.01em; }
+@media (max-width: 30rem) { .topic-h { font-size: 1rem; overflow-wrap: break-word; } }
 .topic:hover .topic-h { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 0.18em; }
 .topic-p { color: var(--ink-soft); }
 
@@ -1607,13 +1608,41 @@ main figcaption { font-family: "Beonux Sans Caption", var(--sans); }
 #main input[type="text"], #main input[type="email"] { min-height: 44px; }
 
 /* ---------- the opening: the same laptop and display as beonux.com ---------- */
-.hero:has(.machines) { container-type: inline-size; isolation: isolate; overflow: clip; padding-top: var(--space-l); }
-.hero-in > .machines { margin: var(--space-l) auto 0; }
+.hero:has(.machines) { container-type: inline-size; isolation: isolate; overflow: clip; padding-top: clamp(1.25rem, 3svh, var(--space-l)); }
+/* The opening is as tall as the window under the header. The words take what they need, and the computers take the
+   rest, so the moving picture is never cut off. scripts/check_fit.py measures it at common window sizes. */
+.opening { --free: calc(100svh - 3.625rem - clamp(1.25rem, 3svh, var(--space-l)) - .75rem); box-sizing: border-box; width: 100%; display: grid; grid-template-rows: auto minmax(6rem, 1fr); justify-items: center; gap: clamp(.75rem, 2.6svh, 2.5rem);
+  height: min(var(--free), 24rem + max(61.8cqi, min(94cqi, 34rem)) / 1.875); }
+.room { container-type: size; width: 100cqi; margin-inline: calc((100% - 100cqi) / 2); display: grid; place-items: center; }
+.opening-copy > * { margin-inline: auto; }
+/* The words of the opening, at the sizes of beonux.com. */
+.opening-copy { display: grid; justify-items: center; gap: .6rem; }
+.opening-copy > * { margin-block: 0; }
+.opening .hero-h { max-width: 18ch; font-size: clamp(2.25rem, min(5.4vw, 9svh), 4.5rem); line-height: 1.04; }
+@media (min-width: 50.001rem) { .opening .hero-h { max-width: none; } }
+.opening .hero-lead { max-width: 48ch; margin-top: .35rem; font-size: clamp(1.0625rem, 1.35vw, 1.272rem); line-height: 1.45; text-wrap: balance; }
+.opening .hero-actions { margin-top: .4rem; }
+@container (max-height: 18rem) { .machines .press { display: none; } }
+/* The smallest phones: the picture stays whole, and the words give way. */
+@media (max-width: 34.99rem) and (max-height: 38rem) {
+  .opening .eyebrow { display: none; }
+  .opening .hero-h { font-size: 1.875rem; }
+  .opening .hero-lead { font-size: 1rem; }
+}
 .machines img, .machines video { display: block; max-width: none; border-radius: 0; }
 .machines .look-dark { display: none; }
 /* Seen straight on: the laptop is the display divided by the golden ratio, stands in front of its
    lower corner on the same ground, and the pair takes the golden share of the page. */
-.machines { position: relative; width: min(61.8cqi, 100%, 187svh - 46.5rem); min-width: min(100%, 34rem); aspect-ratio: 4444 / 2370; margin: 0; }
+.machines { position: relative; width: min(max(61.8cqw, min(94cqw, 34rem)), 187.5cqh, 100rem); aspect-ratio: 4444 / 2370; margin: 0; }
+@media (max-width: 23rem) { .opening { --free: calc(100svh - 6rem - clamp(1.25rem, 3svh, var(--space-l)) - .75rem); } }
+/* A phone on its side: words on the left, computers on the right. */
+@media (max-height: 30rem) and (min-width: 35rem) {
+  .opening { height: auto; grid-template: auto / 1fr 1fr; align-items: center; }
+  .room { width: 100%; margin-inline: 0; height: var(--free); align-self: start; }
+  .machines { width: min(94cqw, 187.5cqh); }
+  .opening .hero-h { font-size: 1.75rem; }
+  .opening .hero-lead { font-size: 1rem; }
+}
 .machines::after { content: ""; position: absolute; inset: auto 3% -1.6% 1%; height: 3.4%; border-radius: 50%; background: radial-gradient(closest-side, rgb(30 22 14 / .3), transparent); z-index: -1; }
 .machine { position: absolute; bottom: 0; isolation: isolate; }
 .machine.display { left: 29.34%; width: 70.66%; }
