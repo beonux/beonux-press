@@ -18,13 +18,13 @@ Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
 | `/fr/downloads/` | FR | 76.4 | 16w | 1 | 16w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/fact-sheet/` | FR | 90.9 | 18w | 3 | 17w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/faq/` | FR | 83.8 | 19w | 4 | 11w | 4.0% | y=203..369 | **PASS** | — |
-| `/fr/` | FR | 95.7 | 18w | 3 | 28w | 0.0% | y=250..480 | **PASS** | — |
+| `/fr/` | FR | 95.7 | 18w | 3 | 28w | 0.0% | y=230..402 | **PASS** | — |
 | `/fr/leadership/` | FR | 87.2 | 18w | 3 | 18w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/media-gallery/` | FR | 83.2 | 17w | 2 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/outreach/` | FR | 74.6 | 14w | 3 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/press-release/` | FR | 82.2 | 18w | 4 | 11w | 5.4% | y=203..336 | **PASS** | — |
 | `/fr/reviewers-guide/` | FR | 83.9 | 14w | 4 | 15w | 0.0% | y=203..369 | **PASS** | — |
-| `/` | EN | 92.0 | 19w | 3 | 27w | 0.0% | y=250..448 | **PASS** | — |
+| `/` | EN | 92.0 | 19w | 3 | 27w | 0.0% | y=230..402 | **PASS** | — |
 | `/leadership/` | EN | 79.2 | 14w | 4 | 19w | 9.1% | y=203..369 | **PASS** | — |
 | `/media-gallery/` | EN | 64.9 | 15w | 2 | 12w | 0.0% | y=203..401 | **PASS** | — |
 | `/outreach/` | EN | 71.0 | 14w | 3 | 14w | 0.0% | y=203..369 | **PASS** | — |

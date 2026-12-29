@@ -2,6 +2,8 @@
 {{#block "main"}}
 <section class="hero" aria-labelledby="hero-h">
   <div class="lu-wide hero-in">
+    <div class="opening">
+    <div class="opening-copy">
     <p class="eyebrow">{{eyebrow}}</p>
     <h1 id="hero-h" class="hero-h">{{headline}}</h1>
     <p class="hero-lead">{{lead}}</p>
@@ -9,7 +11,10 @@
       <a class="btn btn-primary" href="/downloads/beonux-press-kit-0.0.1.zip">{{cta_primary}}</a>
       <a class="more" href="{{locale_path}}{{slug_release}}/">{{cta_secondary}}</a>
     </p>
-    {{> partials/machines}}
+    </div>
+    <div class="room">{{> partials/machines}}</div>
+    </div>
+    <p class="hero-meta">{{apps_note}}</p>
     <div class="term hero-term">
       <p class="term-bar"><span class="term-title">{{term_title}}</span></p>
       <pre class="term-body" tabindex="0" role="group" aria-label="{{term_title}}"><code>{{term_code}}</code></pre>
