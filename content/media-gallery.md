@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Screenshots & B-Roll | Beonux Press"
-description: "High-resolution Beonux OS desktop screenshots, Plymouth Dusk & Porcelain boot screens, wallpapers, and captions."
+description: "Download screenshots of the Beonux desktop, its boot screens and its wallpapers in light and dark, with captions you can print."
 keywords: "beonux screenshots, wallpapers, plymouth boot splash, press photos"
 translation_key: "media-gallery"
 headline: "Screenshots & b-roll"
-lead: "Download crisp desktop screenshots, Apple-style boot splashes, and official Dusk and Porcelain wallpapers."
+lead: "Download crisp desktop screenshots, boot screens, and official Dusk and Porcelain wallpapers."
 crumb: "Screenshots & b-roll"
 group_label: "Visuals & brand"
 toc_1: "Desktop and launcher captures"
@@ -133,8 +133,8 @@ related_1_href: "/downloads/"
 related_1_label: "All downloads (ZIP/PDF)"
 related_2_href: "/brand-assets/"
 related_2_label: "Logos & brand rules"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_3_href: "/faq/"
+related_3_label: "Press FAQ"
 ---
 
 ## Desktop and launcher captures
@@ -144,12 +144,12 @@ Download every visual in one archive: [beonux-screenshots-0.0.1.zip](/downloads/
 <div class="press-grid">
   <div class="press-card">
     <img src="/images/screen-desktop.jpg" alt="Beonux OS Dusk desktop with dock and top bar" />
-    <p class="press-cap"><strong>Dusk desktop</strong> — Niri with Beonux Shell.</p>
+    <p class="press-cap"><strong>Dusk desktop</strong> — Beonux Shell.</p>
     <p class="press-links"><a href="/images/screen-desktop.jpg" download>Download JPG</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-launcher.jpg" alt="Beonux Shell Spotlight launcher above the dock" />
-    <p class="press-cap"><strong>Spotlight launcher</strong> — Search and BeonuxAI.</p>
+    <img src="/images/screen-launcher.jpg" alt="Beonux search window above the dock" />
+    <p class="press-cap"><strong>Search</strong> — Apps, files and the assistant.</p>
     <p class="press-links"><a href="/images/screen-launcher.jpg" download>Download JPG</a></p>
   </div>
   <div class="press-card">
@@ -181,4 +181,4 @@ Download every visual in one archive: [beonux-screenshots-0.0.1.zip](/downloads/
 
 ## Suggested captions
 
-Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demonstration on Niri rather than an installer benchmark.
+Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demonstration rather than an installer benchmark.

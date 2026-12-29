@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -106,13 +106,13 @@ cur_leadership: " aria-current=\"page\""
 cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
-title: "About & Leadership | Beonux Press"
-description: "Project background, founder bio, and open-source governance across all 16 Beonux repositories."
+title: "Who Makes Beonux | Beonux Press"
+description: "Read why Beonux exists, who started it and how its open-source repositories fit together, with an address for quotes and talks."
 keywords: "beonux leadership, sebastien rousseau, open source governance"
 translation_key: "leadership"
-headline: "About & leadership"
-lead: "Meet the creator behind Beonux OS and review our open 12-repository engineering model."
-crumb: "About & leadership"
+headline: "Who makes Beonux"
+lead: "Beonux is made in the open by one person. Here is why it exists and where the code lives."
+crumb: "Who makes Beonux"
 group_label: "Reviewers & facts"
 toc_1: "Project mission"
 toc_1_id: "project-mission"
@@ -133,18 +133,18 @@ related_1_href: "/press-release/"
 related_1_label: "Press release"
 related_2_href: "/contact/"
 related_2_label: "Press contacts"
-related_3_href: "/fact-sheet/"
-related_3_label: "Fact sheet"
+related_3_href: "/outreach/"
+related_3_label: "Launch schedule"
 ---
 
 ## Project mission
 
-Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop, and local AI. All code stays open with clear build steps and fast tests.
+Beonux is for people who keep many windows open. The windows sit in one long row. You can undo an update, and the assistant works on your own computer. All of its code is open.
 
 ## Creator bio
 
-**Sebastien Rousseau** started Beonux in London, UK. He builds fast Linux tools, Rust code, and clean visual systems with zero bloat. For talks or quotes, email **press@beonux.com**.
+**Sebastien Rousseau** started Beonux in London, UK. He looks after it alone, and his other open-source work is on [sebastienrousseau.com](https://sebastienrousseau.com/). For talks or quotes, email **press@beonux.com**.
 
 ## Open-source structure
 
-We keep Beonux in 16 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+We keep Beonux in small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.

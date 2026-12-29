@@ -2,7 +2,7 @@
 
 ## 1. Leave a little more room
 
-Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Niri keeps each window’s size.
+Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Beonux keeps each window’s size.
 
 ## 2. Keep the core steady
 

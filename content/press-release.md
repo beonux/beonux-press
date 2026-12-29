@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,15 +107,15 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Press Release | Beonux Press"
-description: "Embargoed launch announcement for Beonux OS 0.0.1 with PDF, TeX, and Markdown downloads."
-keywords: "beonux press release, launch announcement, embargo"
+description: "Read the Beonux OS 0.0.1 announcement, held until the release, and download it as a PDF, a TeX source or a plain Markdown file."
+keywords: "beonux press release, launch announcement, draft"
 translation_key: "press-release"
 headline: "Launch press release"
-lead: "Read the embargoed Beonux OS 0.0.1 announcement, held until the release."
+lead: "Read the draft of the Beonux OS 0.0.1 announcement."
 crumb: "Press release"
 group_label: "Announcements"
-toc_1: "Embargo and formats"
-toc_1_id: "embargo-and-formats"
+toc_1: "Status and formats"
+toc_1_id: "status-and-formats"
 toc_2: "Beonux gives Linux users room to work"
 toc_2_id: "beonux-gives-linux-users-room-to-work"
 toc_3: "Boilerplate and contact"
@@ -129,34 +129,36 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/press-releas
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/briefing-deck/"
-related_1_label: "Briefing deck"
-related_2_href: "/leadership/"
-related_2_label: "About & leadership"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_1_href: "/leadership/"
+related_1_label: "Who makes Beonux"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer's guide"
+related_3_href: "/faq/"
+related_3_label: "Press FAQ"
 ---
 
-## Embargo and formats
+## Status and formats
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargoed until the release.</strong> Confirm links, hashes, and test notes before you publish.</p>
+<p><strong class="callout-h">Draft.</strong> The final version replaces this page at launch. Confirm links, hashes, and test notes before you publish.</p>
 </div>
 
 Download this release in your preferred format:
 
-- [Press Release PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (Dusk cover, 2 pages)
+- [Press Release PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) and [beonux-press.cls](/downloads/files/beonux-press.cls)
 - [Plain Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux gives Linux users room to work
 
-London, UK — Beonux OS 0.0.1 brings a smooth scrolling desktop to a fast CachyOS-based Linux system. Open a browser next to your notes, add a terminal, and scroll back. Every window keeps its full width.
+London, UK — Beonux is a free Linux desktop for people who keep many windows open. Each new window joins a row, and the others keep their width.
 
-Niri runs the scrolling strip. Beonux Shell keeps search, spaces, and quick controls close at hand. Pick the deep tones of Dusk or the crisp daylight look of Porcelain.
+Our own window manager runs the scrolling strip. Search and everyday controls stay close at hand. Dusk is the dark look, and Porcelain the light one.
 
 Beonux keeps read-only core files apart from your personal data. Run portable AppImages from `~/Applications` or build an Arch dev box with Distrobox. When a remote server supports it, SSH prefers hybrid post-quantum key exchange.
 
 ## Boilerplate and contact
 
-Beonux OS is an open-source Linux desktop built across 16 public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.
+Beonux is free, and one person maintains it. It has only been tested in virtual machines. It has no support period yet.
+
+Beonux OS is an open-source Linux desktop built in public repos under [github.com/beonux](https://github.com/beonux). For review builds or interview requests, write to **press@beonux.com**.

@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: " aria-current=\"page\""
 title: "Press Contacts | Beonux Press"
-description: "Media enquiries, embargoed review ISO requests, and security contacts for Beonux OS."
+description: "Reach the Beonux press desk, ask for a review copy of Beonux OS, or report a security problem in private. Every address is on this page."
 keywords: "press contact, media enquiry, review build, press@beonux.com"
 translation_key: "contact"
 headline: "Press contacts"
-lead: "Reach the Beonux press desk for embargoed builds, fact checks, interviews, or custom artwork."
+lead: "Write to us for facts, interviews or pictures. No review build exists yet. We will tell you when one does."
 crumb: "Press contacts"
 group_label: "Launch & downloads"
 toc_1: "Direct email channels"
@@ -127,28 +127,28 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/outreach/"
-related_1_label: "Launch schedule"
-related_2_href: "/fact-sheet/"
-related_2_label: "Fact sheet"
-related_3_href: "/leadership/"
-related_3_label: "About & leadership"
+related_1_href: "/fact-sheet/"
+related_1_label: "Fact sheet"
+related_2_href: "/leadership/"
+related_2_label: "Who makes Beonux"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 ## Direct email channels
 
 | Desk | Address | Best for |
 | --- | --- | --- |
-| Press & Media | `press@beonux.com` | Embargoed builds, briefings, quotes, artwork |
+| Press & Media | `press@beonux.com` | Facts, interviews, quotes, pictures |
 | Security | `security@beonux.com` | Private vulnerability disclosures |
 | General | `contact@beonux.com` | Partnerships and community enquiries |
 
 ## Request a review build
 
-Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. We reply fast with Live ISO links and signed `SHA256SUMS`.
+Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. No review build exists yet. We will write to you when there is one.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <p><label for="press-outlet"><strong>Outlet or channel</strong></label><br /><input id="press-outlet" name="outlet" type="text" required /></p>
-  <p><label for="press-hw"><strong>Test hardware</strong></label><br /><input id="press-hw" name="hardware" type="text" placeholder="Intel MacBook Air 2019, AMD Zen 4, or VM" /></p>
+  <p><label for="press-hw"><strong>Test hardware</strong></label><br /><input id="press-hw" name="hardware" type="text" placeholder="Your PC or laptop model, or a virtual machine" /></p>
   <p><button class="btn btn-primary" type="submit">Open press email</button></p>
 </form>

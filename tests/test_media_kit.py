@@ -30,7 +30,8 @@ class TestMediaKit(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.home = Path(folder.name).resolve()
-        for name in (*DOCUMENTS, *PICTURES, *FONTS, "tex/beonux-press.cls", "tex/fonts/BeonuxSans-Bold.ttf"):
+        for name in (*DOCUMENTS, *PICTURES, *FONTS, "tex/beonux-press.cls", "tex/fonts/BeonuxSans-Bold.ttf",
+                     "assets/_root/fonts/beonux-a-latin.woff2"):
             path = self.home / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(name, encoding="utf-8")

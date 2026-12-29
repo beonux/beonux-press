@@ -1,7 +1,6 @@
 """The reading check: what it counts, what it reports, and when it fails."""
 
 import contextlib
-import importlib.util
 import io
 import subprocess
 import sys
@@ -10,14 +9,16 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tests"))
-from fake_browser import GOOD  # noqa: E402
+from support import ROOT, load
 
 PROGRAM = ROOT / "scripts/check-readability-and-layout.py"
-SPEC = importlib.util.spec_from_file_location("readability", PROGRAM)
-tool = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(tool)
+tool = load("check-readability-and-layout")
+# What a browser measures on a page without faults.
+GOOD = {
+    "mainCount": 1, "h1Count": 1, "bodyFontPx": 18, "lineHeightRatio": 1.6, "h1Top": 100, "h1Bottom": 160,
+    "leadTop": 180, "leadBottom": 260, "secondaryBeforeMainCopy": False, "mainTextLen": 400,
+    "h1Visible": True, "leadVisible": True,
+}
 
 EASY = "The cat sat on the mat. The dog ran to the park."
 LONG = "The cat " + "and the dog " * 6 + "sat on the mat."

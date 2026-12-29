@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,8 +107,8 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Technical Fact Sheet | Beonux Press"
-description: "Verified Beonux OS 0.0.1 core specs, desktop stack, CPU tiers, and security posture."
-keywords: "beonux fact sheet, specs, erofs, dm-verity, niri, x86-64-v3, znver4"
+description: "Look up what Beonux OS 0.0.1 is built on: its desktop, its read-only system, its two processor versions and what reviewers should test."
+keywords: "beonux fact sheet, specs, erofs, dm-verity, scrolling windows, x86-64-v3, znver4"
 translation_key: "fact-sheet"
 headline: "Technical fact sheet"
 lead: "Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print."
@@ -135,13 +135,13 @@ related_1_href: "/faq/"
 related_1_label: "Press FAQ"
 related_2_href: "/briefing-deck/"
 related_2_label: "Briefing deck"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_3_href: "/contact/"
+related_3_label: "Press contacts"
 ---
 
 ## Download formats
 
-- [Technical Fact Sheet PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) (Porcelain cover, 2 pages)
+- [Technical Fact Sheet PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-fact-sheet.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-fact-sheet.md)
 
 ## Core stack at a glance
@@ -151,15 +151,15 @@ Beonux lets you change your daily apps while keeping the base system steady.
 | Area | How Beonux builds it | What reviewers should test |
 | --- | --- | --- |
 | Read-only core | Arch, CachyOS kernel, EROFS + `dm-verity` `/usr`, Btrfs `/home` and `/var` | Active verity mount, root hash check, LUKS2 |
-| Scrolling desktop | Niri on Wayland, Beonux Shell (Dusk & Porcelain), Beonux Icons, Kitty, Yazi | Display scaling, input feel, sleep and wake |
+| Scrolling desktop | Our own window manager on Wayland, Beonux Shell (Dusk & Porcelain), Beonux Icons, Kitty, Files | Display scaling, input feel, sleep and wake |
 | User apps | AppImages in `~/Applications`, Arch tools in Distrobox with Podman | File paths, XDG folders, container access |
 
 ## Hardware profiles and recovery
 
-We build two main CPU tiers. `x86-64-v3` is for most Intel and AMD PCs. Intel Macs, such as the 2019 MacBook Air, are not tested yet. `znver4` targets AMD Zen 4 and 5 chips.
+We build two main CPU tiers. `x86-64-v3` is for most Intel and AMD PCs. Intel Macs are not tested yet. `znver4` targets AMD Zen 4 and 5 chips.
 
 Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
 
 ## Privacy and security
 
-OpenSSH prefers `mlkem768x25519-sha256` with safe fallback for older hosts. Fresh boots target zero open ports (`ss -tulnp`), with `nftables` dropping unknown inbound traffic. The optional local AI server binds strictly to loopback (`127.0.0.1:11434`).
+OpenSSH prefers `mlkem768x25519-sha256` with safe fallback for older hosts. Fresh boots target zero open ports (`ss -tulnp`), with `nftables` dropping unknown inbound traffic. The assistant is off until you set it up, and its model runs on your own computer.

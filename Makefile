@@ -21,6 +21,9 @@ site: search
 	@cp -a assets/_root/. public/
 	@cp CNAME public/CNAME
 	@python3 scripts/package-media-kit.py
+	@python3 tools/finish_site.py public
+	@python3 tools/name_tables.py public
+	@python3 tools/french_spaces.py public
 
 previews:
 	@python3 scripts/build-docs.py --previews /tmp/beonux-press-previews
@@ -28,6 +31,7 @@ previews:
 check:
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
+	@python3 scripts/check-name.py
 	@python3 scripts/build-docs.py --check
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
@@ -45,6 +49,7 @@ test: check
 		test -f public/downloads/beonux-press-kit-0.0.1.zip && \
 		test -f public/downloads/SHA256SUMS && \
 		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		python3 scripts/check_touch.py public && \
 		echo "[test] ssg media.beonux.com build, ZIP bundles, and EN/FR readability + browser gate verified."; \
 	fi
 	@echo "[test] beonux-press tests passed."
@@ -54,11 +59,12 @@ clean:
 
 .PHONY: bench
 bench:
-	@bash scripts/bench.sh
+	@python3 scripts/bench.py
 
 .PHONY: coverage
-coverage:
+coverage: site
 	@python3 scripts/coverage.py
+	@python3 scripts/browser_coverage.py
 
 .PHONY: lean
 lean:

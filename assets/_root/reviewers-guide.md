@@ -1,21 +1,21 @@
 # Reviewer's guide
 
-> Follow our embargoed evaluation route to test Niri, themes, AppImages, Distrobox, and cold boot times.
+> Four things to try and three starts to time. Publish what you measure, not what we hope for.
 
-## Embargo and downloads
+## Status and downloads
 
-**Embargoed until the release.:** Email press@beonux.com before publication.
+**Draft.:** The final version replaces this page at launch. Email press@beonux.com before publication.
 
-- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)
+- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Hands-on test route
 
 Boot the Live ISO in a clean VM or on spare bare metal. Close the installer unless you plan to wipe the chosen disk.
 
-1. Open Kitty with **Super + Return** and Yazi with **Super + E**.
-2. Add a browser, press **Super + H** twice, then **Super + L** to watch windows hold their width.
-3. Press **Super + A** and compare Dusk and Porcelain on the same screen.
+1. Open Kitty with **Super + Enter** and Files with **Super + Alt + E**.
+2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.
+3. Press **Super + Alt + Space** and compare Dusk and Porcelain on the same screen.
 4. Compare an AppImage in `~/Applications` with an Arch Distrobox project and check where each writes settings.
 
 ## Measure what matters

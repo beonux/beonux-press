@@ -21,7 +21,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,9 +49,9 @@ DOCS: list[PressDoc] = [
         theme="dusk",
         orientation="portrait",
         kicker="PRESS RELEASE",
-        badge="EMBARGOED",
+        badge="DRAFT",
         cover_title="Beonux OS 0.0.1",
-        cover_subtitle="Draft launch announcement, embargoed until the release. Confirm availability, checksums, and test results before publication.",
+        cover_subtitle="The announcement of a free Linux desktop whose windows sit in one long row.",
         add_desktop_figure=True,
     ),
     PressDoc(
@@ -69,9 +68,9 @@ DOCS: list[PressDoc] = [
         theme="dusk",
         orientation="portrait",
         kicker="REVIEWER'S GUIDE",
-        badge="EMBARGOED",
+        badge="DRAFT",
         cover_title="Reviewer's Guide",
-        cover_subtitle="Hands-on evaluation route, measurement methodology, and embargo guidance for Beonux OS 0.0.1.",
+        cover_subtitle="Hands-on evaluation route, and measurement method for Beonux OS 0.0.1.",
         add_desktop_figure=True,
     ),
     PressDoc(
@@ -90,7 +89,7 @@ DOCS: list[PressDoc] = [
         kicker="GUIDED BRIEFING DECK",
         badge="SLIDES",
         cover_title="Beonux Briefing",
-        cover_subtitle="Five-part widescreen press walkthrough covering Niri, the read-only core, Dusk and Porcelain, AppImages, and verifiable evidence.",
+        cover_subtitle="Five-part widescreen press walkthrough covering scrolling windows, the read-only core, Dusk and Porcelain, AppImages, and verifiable evidence.",
         is_deck=True,
     ),
     PressDoc(
@@ -113,6 +112,10 @@ DOCS: list[PressDoc] = [
         cover_subtitle="Release phases and a checklist, with Linux press, YouTube, podcast, and directory outreach.",
     ),
 ]
+
+
+# A slide without a capture of its own shows the wallpaper, so nothing untested looks shown.
+SLIDE_PICTURES = {1: "screen-desktop.jpg", 3: "screen-launcher.jpg", 4: "screen-files.jpg"}
 
 
 def tex_escape(text: str) -> str:
@@ -218,14 +221,13 @@ def render_table(lines: list[str]) -> str:
     if ncols == 2:
         colspec = r">{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}X"
     elif ncols == 3:
-        colspec = r">{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.34\linewidth}"
+        colspec = r">{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.38\linewidth}"
     else:
         colspec = " ".join([r">{\raggedright\arraybackslash}X"] * ncols)
 
     out = [
         r"\vspace{4pt}",
         r"\begin{tabularx}{\linewidth}{" + colspec + "}",
-        r"\toprule",
     ]
     header = " & ".join(
         r"{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}" + convert_inline(c) + "}"
@@ -276,10 +278,10 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
             i += 1
             continue
 
-        # Embargo callout line -> prominent IMPORTANT card (Build Workbook style)
-        if stripped.startswith("**Embargo"):
-            clean = stripped.replace("**", "")
-            out.append(r"\begin{beonuximportant}[EMBARGO NOTICE]")
+        # Draft notice -> prominent IMPORTANT card (Build Workbook style)
+        if stripped.startswith("**Draft"):
+            clean = stripped.replace("**", "").removeprefix("Draft. ")
+            out.append(r"\begin{beonuximportant}[DRAFT]")
             out.append(convert_inline(clean))
             out.append(r"\end{beonuximportant}")
             i += 1
@@ -294,18 +296,8 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
                 out.append(
                     r"\beonuxslide{" + tex_escape(doc.kicker) + "}{" + badge + "}{" + convert_inline(heading) + "}"
                 )
-                if slide_num == 1:
-                    out.append(
-                        r"\begin{center}\includegraphics[width=0.56\linewidth]{\beonux@assetDir/screen-desktop.jpg}\end{center}"
-                    )
-                elif slide_num == 3:
-                    out.append(
-                        r"\begin{center}\includegraphics[width=0.56\linewidth]{\beonux@assetDir/screen-launcher.jpg}\end{center}"
-                    )
-                elif slide_num == 4:
-                    out.append(
-                        r"\begin{center}\includegraphics[width=0.56\linewidth]{\beonux@assetDir/screen-files.jpg}\end{center}"
-                    )
+                picture = SLIDE_PICTURES.get(slide_num, "wallpaper-dark.jpg")
+                out.append(r"\beonuxslidepicture{\beonux@assetDir/" + picture + "}")
             else:
                 out.append(r"\section{" + convert_inline(heading) + "}")
             i += 1
@@ -387,22 +379,19 @@ def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
     if doc.add_brand_swatches:
         out.extend(
             [
-                r"\section{Visual Specimens}",
-                r"\begin{beonuxrule}[COLOUR SWATCHES]",
-                r"\beonuxswatch{beonuxDusk}{Dusk}{\#0D0D18}\hspace{14pt}"
-                r"\beonuxswatch{beonuxSurface}{Porcelain}{\#F3F4F8}\hspace{14pt}"
-                r"\beonuxswatch{beonuxPeriwinkle}{Periwinkle}{\#ACB2FF}\hspace{14pt}"
-                r"\beonuxswatch{beonuxIndigo}{Indigo}{\#4349C8}",
-                r"\end{beonuxrule}",
-                r"\vspace{4pt}",
                 r"\begin{tabularx}{\linewidth}{XX}",
-                r"\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{\beonux@assetDir/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &",
-                r"\fcolorbox{beonuxHair}{white}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{\beonux@assetDir/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#FFFFFF)}}} \\",
+                r"\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &",
+                r"\fcolorbox{beonuxHair}{beonuxSurface}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F3F4F8)}}} \\",
                 r"\end{tabularx}",
             ]
         )
 
-    return "\n".join(out).strip() + "\n"
+    body = "\n".join(out).strip() + "\n"
+    if doc.add_brand_swatches:
+        for name in ("Dusk", "Porcelain", "Periwinkle", "Indigo"):
+            colour = "beonuxSurface" if name == "Porcelain" else f"beonux{name}"
+            body = body.replace(rf"\beonuxkey{{{name}}} &", rf"\beonuxswatch{{{colour}}}\beonuxkey{{{name}}} &")
+    return body
 
 
 def generate_tex(doc: PressDoc) -> str:
@@ -432,10 +421,6 @@ def generate_tex(doc: PressDoc) -> str:
         "\\makebeonuxcover",
         "",
     ]
-    if not doc.is_deck:
-        header.append(f"\\beonuxsectiontag{{{tex_escape(doc.kicker)}}}{{{tex_escape(doc.badge)}}}")
-        header.append("")
-
     # Allow internal \beonux@assetDir access cleanly inside document if referenced
     tex = "\n".join(header) + body.replace(r"\beonux@assetDir", asset_dir) + "\n\\end{document}\n"
     return tex

@@ -3,27 +3,25 @@
 \documentclass[dusk,portrait]{beonux-press}
 
 \beonuxTitle{Reviewer's Guide}
-\beonuxSubtitle{Hands-on evaluation route, measurement methodology, and embargo guidance for Beonux OS 0.0.1.}
+\beonuxSubtitle{Hands-on evaluation route, and measurement method for Beonux OS 0.0.1.}
 \beonuxVersion{0.0.1}
 \beonuxDate{December 2026}
 \beonuxKicker{REVIEWER'S GUIDE}
-\beonuxBadge{EMBARGOED}
+\beonuxBadge{DRAFT}
 \beonuxAssetDir{../assets}
 
 \begin{document}
 \makebeonuxcover
-
-\beonuxsectiontag{REVIEWER'S GUIDE}{EMBARGOED}
-\begin{beonuximportant}[EMBARGO NOTICE]
-Embargoed until the release. Contact \href{mailto:press@beonux.com}{press@beonux.com} before publication.
+\begin{beonuximportant}[DRAFT]
+The final version replaces this one at launch. Contact \href{mailto:press@beonux.com}{press@beonux.com} before publication.
 \end{beonuximportant}
 \section{Start with the desktop}
 Use the \href{https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md}{live guide} in a virtual machine without physical disks attached. Close the installer window. Confirming installation erases the selected disk.
 
 \begin{enumerate}
-\item Start Kitty with \beonuxkey{Super + Return}. Open Yazi with \beonuxkey{Super + E}.
-\item Add a browser. Press \beonuxkey{Super + H} twice, then \beonuxkey{Super + L}. Point out which windows kept their width.
-\item Open the control centre with \beonuxkey{Super + A}. Compare Dusk and Porcelain on the same display.
+\item Start Kitty with \beonuxkey{Super + Enter}. Open Files with \beonuxkey{Super + Alt + E}.
+\item Add a browser. Press \beonuxkey{Super + Alt + Left} twice, then \beonuxkey{Super + Alt + Right}. Check that each window kept its width.
+\item Open the control centre with \beonuxkey{Super + Alt + Space}. Compare Dusk and Porcelain on the same display.
 \item On an installed test image, compare an AppImage with a project inside Distrobox. Record where each writes its settings.
 \end{enumerate}
 \section{Measure what matters}

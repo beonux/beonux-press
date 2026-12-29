@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,17 +107,17 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Présentation presse | Beonux Press"
-description: "Présentation presse en cinq diapositives grand format (PDF, TeX et Markdown)."
+description: "Découvrez Beonux OS 0.0.1 en quelques diapositives : les fenêtres, le système en lecture seule, le clair et le sombre, vos outils et les preuves."
 keywords: "presentation beonux, slides presse, briefing"
 translation_key: "briefing-deck"
 headline: "Présentation presse"
-lead: "Présentez Beonux OS en cinq écrans clairs, prêts en PDF paysage grand format."
+lead: "Présentez Beonux OS en quelques écrans, prêts en PDF paysage grand format."
 crumb: "Présentation presse"
 group_label: "Visuels & marque"
 toc_1: "Télécharger la présentation"
 toc_1_id: "telecharger-la-presentation"
-toc_2: "Plan en cinq slides"
-toc_2_id: "plan-en-cinq-slides"
+toc_2: "Le plan, écran par écran"
+toc_2_id: "le-plan-ecran-par-ecran"
 prev_href: "/fr/media-gallery/"
 prev_label: "Captures & visuels"
 next_href: "/fr/reviewers-guide/"
@@ -127,20 +127,20 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/briefing-dec
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/press-release/"
-related_1_label: "Communiqué de presse"
-related_2_href: "/fr/fact-sheet/"
-related_2_label: "Fiche technique"
-related_3_href: "/fr/reviewers-guide/"
-related_3_label: "Guide des testeurs"
+related_1_href: "/fr/fact-sheet/"
+related_1_label: "Fiche technique"
+related_2_href: "/fr/reviewers-guide/"
+related_2_label: "Guide des testeurs"
+related_3_href: "/fr/press-release/"
+related_3_label: "Communiqué de presse"
 ---
 
 ## Télécharger la présentation
 
-- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (thème Dusk, 6 slides)
+- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (A4 paysage, 6 pages)
 - [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
 
-## Plan en cinq slides
+## Le plan, écran par écran
 
 1. **Plus d'espace :** Posez un navigateur près d'un texte, ajoutez Kitty et revenez sans rétrécir vos fenêtres.
 2. **Un cœur stable :** Montrez EROFS fixe près de Btrfs, le noyau CachyOS et nos deux paliers CPU.

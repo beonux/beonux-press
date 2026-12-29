@@ -44,7 +44,7 @@ Always use the **plain b mark** with zero circle, badge, or drop shadow around i
 
 ## Beonux Sans
 
-Beonux Sans is the type you see in menus, headlines and guides. Choose Regular (400) for a paragraph and SemiBold (600) for a headline. Optical sizing adjusts the drawing to the size of the text.
+Beonux Sans is the type for reading and for menus. Choose Regular (400) for a paragraph and SemiBold (600) for a heading. Large titles use Beonux Display. Optical sizing adjusts the drawing to the size of the text.
 
 [Download Beonux Sans](/fonts/beonux-sans.ttf) · [Italic](/fonts/beonux-sans-italic.ttf) · [Font licence](/fonts/OFL-Beonux-Sans.txt)
 

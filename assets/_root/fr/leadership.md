@@ -1,15 +1,15 @@
-# À propos & direction
+# Qui fait Beonux
 
-> Découvrez le créateur de Beonux OS et notre modèle open source en 16 dépôts publics.
+> Une seule personne fait Beonux, au grand jour. Voici pourquoi il existe et où se trouve le code.
 
 ## Mission du projet
 
-Beonux unit la vitesse CachyOS, un cœur fixe, un bureau Niri calme et une IA locale. Chaque brique reste ouverte avec des tests clairs.
+Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour peut s’annuler et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
 
 ## Biographie du créateur
 
-**Sebastien Rousseau** a créé Beonux à Londres, Royaume-Uni. Il bâtit des outils système, du code Rust et des interfaces sobres et rapides. Contact presse : **press@beonux.com**.
+**Sebastien Rousseau** a créé Beonux à Londres, Royaume-Uni. Il s’en occupe seul, et ses autres projets ouverts sont sur [sebastienrousseau.com](https://sebastienrousseau.com/). Contact presse : **press@beonux.com**.
 
 ## Structure open source
 
-L'organisation publie 16 dépôts clairs sur [github.com/beonux](https://github.com/beonux) : `beonux-core`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io` et `.github`.
+Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l'image disque aux icônes et aux documents presse.

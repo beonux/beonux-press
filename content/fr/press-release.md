@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,17 +107,17 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Communiqué de presse | Beonux Press"
-description: "Annonce sous embargo jusqu'à la sortie pour Beonux OS 0.0.1 en PDF, TeX et Markdown."
-keywords: "communique beonux, annonce, embargo"
+description: "Lisez le brouillon de l’annonce de Beonux OS 0.0.1, et téléchargez-la en PDF, en source TeX ou en simple Markdown."
+keywords: "communique beonux, annonce, brouillon"
 translation_key: "press-release"
 headline: "Communiqué de presse"
-lead: "Lisez l'annonce sous embargo de Beonux OS 0.0.1, réservée jusqu'à la sortie."
+lead: "Lisez le brouillon de l'annonce de Beonux OS 0.0.1."
 crumb: "Communiqué de presse"
 group_label: "Annonces"
-toc_1: "Embargo et formats"
-toc_1_id: "embargo-et-formats"
+toc_1: "État et formats"
+toc_1_id: "etat-et-formats"
 toc_2: "Beonux donne de l'espace sous Linux"
-toc_2_id: "beonux-donne-de-lespace-sous-linux"
+toc_2_id: "beonux-donne-de-l-espace-sous-linux"
 toc_3: "À propos et contact"
 toc_3_id: "a-propos-et-contact"
 prev_href: "/fr/"
@@ -129,34 +129,36 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/press-releas
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/briefing-deck/"
-related_1_label: "Présentation presse"
-related_2_href: "/fr/leadership/"
-related_2_label: "À propos & direction"
+related_1_href: "/fr/leadership/"
+related_1_label: "Qui fait Beonux"
+related_2_href: "/fr/faq/"
+related_2_label: "FAQ presse"
 related_3_href: "/fr/reviewers-guide/"
 related_3_label: "Guide des testeurs"
 ---
 
-## Embargo et formats
+## État et formats
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargo jusqu'à la sortie.</strong> Vérifiez liens et sommes avant publication.</p>
+<p><strong class="callout-h">Brouillon.</strong> La version finale remplacera cette page au lancement. Vérifiez liens et sommes avant publication.</p>
 </div>
 
 Téléchargez ce communiqué dans votre format :
 
-- [Communiqué PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (couverture Dusk, 2 pages)
+- [Communiqué PDF](/downloads/files/beonux-v0.0.1-launch.pdf) (A4, 1 page)
 - [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-launch.tex) et [beonux-press.cls](/downloads/files/beonux-press.cls)
 - [Markdown (.md)](/downloads/files/beonux-v0.0.1-launch.md)
 
 ## Beonux donne de l'espace sous Linux
 
-Londres, Royaume-Uni — Beonux OS 0.0.1 apporte un bureau fluide sur une base CachyOS rapide. Ouvrez un navigateur près de vos notes, ajoutez un terminal puis revenez. Chaque fenêtre garde sa taille.
+Londres, Royaume-Uni — Beonux est un bureau Linux gratuit pour ceux qui gardent beaucoup de fenêtres ouvertes. Chaque nouvelle fenêtre rejoint une rangée, et les autres gardent leur largeur.
 
-Niri gère la bande de fenêtres. Beonux Shell place le lanceur et vos réglages sous la main. Choisissez le mode sombre Dusk ou la clarté Porcelaine.
+Notre propre gestionnaire fait défiler les fenêtres. Beonux Shell place le lanceur et vos réglages sous la main. Choisissez le mode sombre Dusk ou la clarté Porcelaine.
 
 Le système sépare les fichiers de base de vos données perso. Posez vos AppImages dans `~/Applications` ou créez un bac Arch avec Distrobox. SSH préfère un échange post-quantique dès que le serveur le gère.
 
 ## À propos et contact
 
-Beonux OS vit en open source sur 16 dépôts à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.
+Beonux est gratuit et maintenu par une seule personne. Il n'a été testé que dans des machines virtuelles. Sa durée de suivi n'est pas encore fixée.
+
+Beonux OS vit en open source dans des dépôts publics à [github.com/beonux](https://github.com/beonux). Pour une ISO testeur ou un entretien, écrivez à **press@beonux.com**.

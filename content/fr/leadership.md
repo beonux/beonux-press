@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -106,13 +106,13 @@ cur_leadership: " aria-current=\"page\""
 cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
-title: "À propos & direction | Beonux Press"
-description: "Mission du projet, biographie du créateur et organisation open source en 16 dépôts."
+title: "Qui fait Beonux | Beonux Press"
+description: "Lisez pourquoi Beonux existe, qui l’a créé et comment ses dépôts open source s’assemblent, avec une adresse pour vos questions."
 keywords: "sebastien rousseau, direction beonux, open source"
 translation_key: "leadership"
-headline: "À propos & direction"
-lead: "Découvrez le créateur de Beonux OS et notre modèle open source en 16 dépôts publics."
-crumb: "À propos & direction"
+headline: "Qui fait Beonux"
+lead: "Une seule personne fait Beonux, au grand jour. Voici pourquoi il existe et où se trouve le code."
+crumb: "Qui fait Beonux"
 group_label: "Testeurs & faits"
 toc_1: "Mission du projet"
 toc_1_id: "mission-du-projet"
@@ -131,20 +131,20 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
-related_2_href: "/fr/outreach/"
-related_2_label: "Calendrier lancement"
-related_3_href: "/fr/fact-sheet/"
-related_3_label: "Fiche technique"
+related_2_href: "/fr/contact/"
+related_2_label: "Contacts presse"
+related_3_href: "/fr/outreach/"
+related_3_label: "Calendrier lancement"
 ---
 
 ## Mission du projet
 
-Beonux unit la vitesse CachyOS, un cœur fixe, un bureau Niri calme et une IA locale. Chaque brique reste ouverte avec des tests clairs.
+Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour peut s’annuler et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
 
 ## Biographie du créateur
 
-**Sebastien Rousseau** a créé Beonux à Londres, Royaume-Uni. Il bâtit des outils système, du code Rust et des interfaces sobres et rapides. Contact presse : **press@beonux.com**.
+**Sebastien Rousseau** a créé Beonux à Londres, Royaume-Uni. Il s’en occupe seul, et ses autres projets ouverts sont sur [sebastienrousseau.com](https://sebastienrousseau.com/). Contact presse : **press@beonux.com**.
 
 ## Structure open source
 
-L'organisation publie 16 dépôts clairs sur [github.com/beonux](https://github.com/beonux) : `beonux-core`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io` et `.github`.
+Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l'image disque aux icônes et aux documents presse.

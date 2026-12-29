@@ -94,6 +94,8 @@ def build_bundles() -> None:
     with zipfile.ZipFile(full_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         fonts = ROOT / "assets/_root/fonts"
         for face in sorted((*fonts.glob("beonux-*.ttf"), *fonts.glob("beonux-*.woff2"), *fonts.glob("OFL-Beonux-*.txt"))):
+            if face.stem.endswith("-latin"):
+                continue  # cut down to the letters of this website
             zf.write(face, f"Beonux media resources/Typography/{face.name}")
         for arc, rel in LOGOS:
             add_zip(zf, f"Beonux media resources/{arc}", ROOT / rel)

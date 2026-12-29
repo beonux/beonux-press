@@ -8,12 +8,12 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 
   
     <img src="/images/screen-desktop.jpg" alt="Bureau Dusk Beonux OS avec barre et dock" />
-    **Bureau Dusk** — Niri et Beonux Shell.
+    **Bureau Dusk** — Beonux Shell.
     <a href="/images/screen-desktop.jpg" download>Télécharger JPG</a>
   
   
-    <img src="/images/screen-launcher.jpg" alt="Lanceur Spotlight Beonux Shell" />
-    **Lanceur Spotlight** — Recherche et BeonuxAI.
+    <img src="/images/screen-launcher.jpg" alt="Fenêtre de recherche de Beonux" />
+    **Recherche** — Applis, fichiers et assistant.
     <a href="/images/screen-launcher.jpg" download>Télécharger JPG</a>
   
   
@@ -26,7 +26,7 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 
   
     <img src="/images/plymouth-dusk.png" alt="Écran de démarrage Dusk Beonux avec b centré" />
-    **Boot Dusk** — Symbole b pur et fine barre.
+    **Boot Dusk** — Logo b et fine barre.
     <a href="/images/plymouth-dusk.png" download>Télécharger PNG</a>
   
   
@@ -42,4 +42,4 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 
 ## Légendes conseillées
 
-Restez précis dans vos légendes. Présentez le GIF comme un tour de Beonux Shell sur Niri, non comme un test de vitesse de boot.
+Restez précis dans vos légendes. Présentez le GIF comme un tour de Beonux Shell, non comme un test de vitesse de boot.

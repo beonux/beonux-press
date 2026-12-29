@@ -1,12 +1,12 @@
 # FAQ presse
 
-> Réponses claires aux cinq questions clés posées par les journalistes sur Beonux OS.
+> Réponses claires aux questions posées par les journalistes sur Beonux OS.
 
 Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
 
 ## Pourquoi essayer face à Arch ou CachyOS ?
 
-Testez d'abord le bureau fluide Niri. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi l'OS de base des outils de vos projets.
+Testez d'abord le bureau à fenêtres défilantes. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi le système de vos outils.
 
 ## Où vont mes apps ?
 
@@ -14,11 +14,19 @@ Placez vos AppImages sûres dans `~/Applications`. Les apps XDG rangent leurs r�
 
 ## Puis-je revenir en arrière ?
 
-Beonux vise un retour auto sur l'ancien slot après trois échecs de boot. `beonux-health.service` contrôle les services clés avant de valider. Gardez toujours une copie à part de vos fichiers perso.
+Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouvez y revenir. Gardez une sauvegarde à part de vos fichiers.
+
+## Que manque-t-il à la 0.0.1 ?
+
+Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
+
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et les Réglages Système sont en anglais.
 
 ## Le bureau appelle-t-il le web ?
 
-Le premier login tourne hors ligne sans appel réseau. Le serveur IA en option écoute juste sur `127.0.0.1:11434`. Contrôlez toujours `ss -tulnp` et le trafic sortant sur votre poste de test.
+La première session s'ouvre hors ligne. Ensuite, le bureau règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+
+L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 
 ## Que veut dire post-quantique ici ?
 

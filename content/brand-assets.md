@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,7 +107,7 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Logos & Brand Rules | Beonux Press"
-description: "Download the canonical plain b symbol, Beonux wordmarks, Dusk & Porcelain palette, and trademark rules."
+description: "Download the Beonux symbol, wordmarks, colours and typeface in SVG and PNG, with short rules on how to write the name and place the logo."
 keywords: "beonux logo, brand guidelines, dusk porcelain palette, plain b mark"
 translation_key: "brand-assets"
 headline: "Logos & brand rules"
@@ -133,8 +133,8 @@ related_1_href: "/downloads/"
 related_1_label: "All downloads (ZIP/PDF)"
 related_2_href: "/media-gallery/"
 related_2_label: "Screenshots & b-roll"
-related_3_href: "/leadership/"
-related_3_label: "About & leadership"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 ## Logo specimens
@@ -181,7 +181,7 @@ Always use the **plain b mark** with zero circle, badge, or drop shadow around i
 
 ## Beonux Sans
 
-Beonux Sans is the type you see in menus, headlines and guides. Choose Regular (400) for a paragraph and SemiBold (600) for a headline. Optical sizing adjusts the drawing to the size of the text.
+Beonux Sans is the type for reading and for menus. Choose Regular (400) for a paragraph and SemiBold (600) for a heading. Large titles use Beonux Display. Optical sizing adjusts the drawing to the size of the text.
 
 [Download Beonux Sans](/fonts/beonux-sans.ttf) · [Italic](/fonts/beonux-sans-italic.ttf) · [Font licence](/fonts/OFL-Beonux-Sans.txt)
 

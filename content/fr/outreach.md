@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,7 +107,7 @@ cur_outreach: " aria-current=\"page\""
 cur_downloads: ""
 cur_contact: ""
 title: "Calendrier lancement | Beonux Press"
-description: "Étapes de la sortie, phase par phase, et diffusion presse Linux."
+description: "Suivez les étapes de l’image finale à la sortie publique de Beonux OS 0.0.1, et voyez où part l’annonce. Il n’y a pas encore de date."
 keywords: "lancement beonux, étapes de sortie, distrowatch"
 translation_key: "outreach"
 headline: "Calendrier lancement"
@@ -121,7 +121,7 @@ toc_2_id: "phases-de-la-sortie"
 toc_3: "Canaux de diffusion"
 toc_3_id: "canaux-de-diffusion"
 prev_href: "/fr/leadership/"
-prev_label: "À propos & direction"
+prev_label: "Qui fait Beonux"
 next_href: "/fr/downloads/"
 next_label: "Tous les fichiers (ZIP/PDF)"
 md_url: "/fr/outreach.md"
@@ -134,22 +134,22 @@ related_1_label: "Contacts presse"
 related_2_href: "/fr/press-release/"
 related_2_label: "Communiqué de presse"
 related_3_href: "/fr/leadership/"
-related_3_label: "À propos & direction"
+related_3_label: "Qui fait Beonux"
 ---
 
 ## Télécharger le plan
 
-- [Plan de lancement PDF](/downloads/files/distro-launch-and-release-plan.pdf) (couverture Dusk, 3 pages)
+- [Plan de lancement PDF](/downloads/files/distro-launch-and-release-plan.pdf) (A4, 2 pages)
 - [Source LaTeX (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
 ## Phases de la sortie
 
 | Phase | Commence quand | Actions clés |
 | --- | --- | --- |
-| Gel | L'image est finale | CI verte sur 16 dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
+| Gel | L'image est finale | CI verte sur tous les dépôts, ISO `x86-64-v3` et `znver4` signées, tests Mac et Zen 4 |
 | Sites et presse | Tous les contrôles sont verts | Mise en ligne `beonux.com`, `wiki.beonux.com`, `media.beonux.com` et envoi presse |
 | Dernier contrôle | Les dossiers sont envoyés | Tag `v0.0.1`, mise en ligne des ISO + `SHA256SUMS`, préparation annonces |
-| Lancement | L'image signée est prête à publier | Levée d'embargo, sorties GitHub, envoi presse et annuaires Linux |
+| Lancement | L'image signée est prête à publier | Sorties GitHub, envoi presse et annuaires Linux |
 
 ## Canaux de diffusion
 

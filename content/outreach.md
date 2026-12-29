@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: " aria-current=\"page\""
 cur_downloads: ""
 cur_contact: ""
 title: "Launch Schedule | Beonux Press"
-description: "Release steps, phase by phase, and Linux press, YouTube, and distro directory outreach plan."
+description: "See the steps from the final image to the public release of Beonux OS 0.0.1, and where the announcement goes. There is no date yet."
 keywords: "beonux launch plan, release steps, distrowatch, linux press"
 translation_key: "outreach"
 headline: "Launch schedule"
-lead: "Follow our launch phases, embargo lift, and press news steps. The date follows the signed image."
+lead: "Follow our launch phases, and press news steps. The date follows the signed image."
 crumb: "Launch schedule"
 group_label: "Launch & downloads"
 toc_1: "Download the launch plan"
@@ -121,7 +121,7 @@ toc_2_id: "release-phases"
 toc_3: "Distribution channels"
 toc_3_id: "distribution-channels"
 prev_href: "/leadership/"
-prev_label: "About & leadership"
+prev_label: "Who makes Beonux"
 next_href: "/downloads/"
 next_label: "All downloads (ZIP/PDF)"
 md_url: "/outreach.md"
@@ -129,27 +129,27 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/outreach/dis
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/contact/"
-related_1_label: "Press contacts"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer's guide"
+related_1_href: "/reviewers-guide/"
+related_1_label: "Reviewer's guide"
+related_2_href: "/downloads/"
+related_2_label: "All downloads (ZIP/PDF)"
 related_3_href: "/press-release/"
 related_3_label: "Press release"
 ---
 
 ## Download the launch plan
 
-- [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (Dusk cover, 3 pages)
+- [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (A4, 2 pages)
 - [LaTeX source (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
 
 ## Release phases
 
 | Phase | Starts when | Key deliverables |
 | --- | --- | --- |
-| Freeze | The image is final | Green CI across all 16 repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
-| Sites and press | Every check is green | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send embargoed review kits |
+| Freeze | The image is final | Green CI across all repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
+| Sites and press | Every check is green | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send review kits |
 | Final check | Press kits are out | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
-| Launch | The signed image is ready to publish | Lift embargo, publish GitHub Releases, notify press and distro trackers |
+| Launch | The signed image is ready to publish | Publish GitHub Releases, notify press and distro trackers |
 
 ## Distribution channels
 

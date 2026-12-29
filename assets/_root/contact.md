@@ -1,21 +1,21 @@
 # Press contacts
 
-> Reach the Beonux press desk for embargoed builds, fact checks, interviews, or custom artwork.
+> Write to us for facts, interviews or pictures. No review build exists yet. We will tell you when one does.
 
 ## Direct email channels
 
 | Desk | Address | Best for |
 | --- | --- | --- |
-| Press & Media | `press@beonux.com` | Embargoed builds, briefings, quotes, artwork |
+| Press & Media | `press@beonux.com` | Facts, interviews, quotes, pictures |
 | Security | `security@beonux.com` | Private vulnerability disclosures |
 | General | `contact@beonux.com` | Partnerships and community enquiries |
 
 ## Request a review build
 
-Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. We reply fast with Live ISO links and signed `SHA256SUMS`.
+Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. No review build exists yet. We will write to you when there is one.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <label for="press-outlet">**Outlet or channel**</label><br /><input id="press-outlet" name="outlet" type="text" required />
-  <label for="press-hw">**Test hardware**</label><br /><input id="press-hw" name="hardware" type="text" placeholder="Intel MacBook Air 2019, AMD Zen 4, or VM" />
+  <label for="press-hw">**Test hardware**</label><br /><input id="press-hw" name="hardware" type="text" placeholder="Your PC or laptop model, or a virtual machine" />
   <button class="btn btn-primary" type="submit">Open press email</button>
 </form>

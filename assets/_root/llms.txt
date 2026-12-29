@@ -1,31 +1,31 @@
 # Beonux Press
 
-> Official Beonux OS press room at media.beonux.com: embargoed press release, technical fact sheet, reviewer's guide, PDF/TeX/Markdown downloads, logos, wallpapers, and screenshots.
+> Official Beonux OS press room at media.beonux.com: draft press release, technical fact sheet, reviewer's guide, PDF/TeX/Markdown downloads, logos, wallpapers, and screenshots.
 
 Official Beonux OS press room served at https://media.beonux.com. Every link below is a plain Markdown copy of the corresponding press kit page.
 
 ## Announcements
 
-- [Launch press release](press-release.md): Read the embargoed Beonux OS 0.0.1 announcement, held until the release.
+- [Launch press release](press-release.md): Read the draft of the Beonux OS 0.0.1 announcement.
 - [Technical fact sheet](fact-sheet.md): Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print.
 
 ## Visuals & brand
 
 - [Logos & brand rules](brand-assets.md): Download official plain b marks, wordmarks, and Dusk and Porcelain colours for editorial use.
-- [Screenshots & b-roll](media-gallery.md): Download crisp desktop screenshots, Apple-style boot splashes, and official Dusk and Porcelain wallpapers.
-- [Guided briefing deck](briefing-deck.md): Walk journalists through Beonux OS in five crisp slides, ready to present in widescreen PDF.
+- [Screenshots & b-roll](media-gallery.md): Download crisp desktop screenshots, boot screens, and official Dusk and Porcelain wallpapers.
+- [Guided briefing deck](briefing-deck.md): Six slides that show Beonux to a journalist, ready to present.
 
 ## Reviewers & facts
 
-- [Reviewer's guide](reviewers-guide.md): Follow our embargoed evaluation route to test Niri, themes, AppImages, Distrobox, and cold boot times.
-- [Press FAQ](faq.md): Direct answers to the five questions reporters and reviewers ask most about Beonux OS.
-- [About & leadership](leadership.md): Meet the creator behind Beonux OS and review our open 12-repository engineering model.
+- [Reviewer's guide](reviewers-guide.md): Four things to try and three starts to time. Publish what you measure, not what we hope for.
+- [Press FAQ](faq.md): Direct answers to the questions reporters and reviewers ask most about Beonux OS.
+- [Who makes Beonux](leadership.md): Beonux is made in the open by one person. Here is why it exists and where the code lives.
 
 ## Launch & downloads
 
-- [Launch schedule](outreach.md): Follow our launch phases, embargo lift, and press news steps. The date follows the signed image.
+- [Launch schedule](outreach.md): Follow our launch phases, and press news steps. The date follows the signed image.
 - [All downloads](downloads.md): Download the full press kit ZIP or grab individual PDFs, TeX files, logos, and SHA-256 sums.
-- [Press contacts](contact.md): Reach the Beonux press desk for embargoed builds, fact checks, interviews, or custom artwork.
+- [Press contacts](contact.md): Write to us for facts, interviews or pictures. No review build exists yet. We will tell you when one does.
 
 ## Optional
 

@@ -1,19 +1,19 @@
 # Logos & charte
 
-> Téléchargez les signes b purs, les logotypes et nos couleurs Dusk et Porcelaine pour vos articles.
+> Téléchargez les logos b, les logotypes et nos couleurs Dusk et Porcelaine pour vos articles.
 
 ## Modèles de logos
 
 Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) (SVG + PNG 300 DPI) ou la [Charte PDF](/downloads/files/trademark-and-asset-usage.pdf).
 
   
-    <img src="/images/beonux-symbol-white.svg" alt="Symbole b blanc pur sur fond Dusk" />
-    **Symbole b pur (Dusk)** — Sur fond sombre.
+    <img src="/images/beonux-symbol-white.svg" alt="Logo b blanc sur fond Dusk" />
+    **Logo b (Dusk)** — Sur fond sombre.
     <a href="/images/beonux-symbol-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-symbol-black.svg" alt="Symbole b sombre pur sur fond Porcelaine" />
-    **Symbole b pur (Porcelaine)** — Sur fond clair.
+    <img src="/images/beonux-symbol-black.svg" alt="Logo b sombre sur fond Porcelaine" />
+    **Logo b (Porcelaine)** — Sur fond clair.
     <a href="/images/beonux-symbol-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
@@ -31,7 +31,7 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
 
 Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N'écrivez jamais `BeoNux` ni `BEONUX`.
 
-Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
+Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
 
 ## Palette officielle
 
@@ -44,7 +44,7 @@ Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Ga
 
 ## Beonux Sans
 
-Beonux Sans habille les menus, les titres et les guides. Choisissez Regular (400) pour un paragraphe et SemiBold (600) pour un titre. La taille optique adapte le dessin à la taille du texte.
+Beonux Sans sert à la lecture et aux menus. Choisissez Regular (400) pour un paragraphe et SemiBold (600) pour un intertitre. Les grands titres utilisent Beonux Display. La taille optique adapte le dessin à la taille du texte.
 
 [Télécharger Beonux Sans](/fonts/beonux-sans.ttf) · [Italique](/fonts/beonux-sans-italic.ttf) · [Licence](/fonts/OFL-Beonux-Sans.txt)
 

@@ -64,19 +64,19 @@ class TestLatex(unittest.TestCase):
         got = tool.render_table(["| Key | Use |", "| :-- | --- |", "| a | b | c |", "| d |"])
         self.assertIn(r"p{0.28\linewidth}", got)
         self.assertIn("\\midrule\na & b \\\\\nd &  \\\\\n\\bottomrule", got)
-        self.assertIn(r"p{0.34\linewidth}", tool.render_table(["| a | b | c |"]))
+        self.assertIn(r"p{0.38\linewidth}", tool.render_table(["| a | b | c |"]))
         self.assertEqual(tool.render_table(["| a | b | c | d |"]).count("arraybackslash}X"), 4)
         self.assertEqual(tool.render_table(["| --- | --- |"]), "")
 
     def test_body(self) -> None:
         """The first title goes to the cover, and the rest follows in order."""
         got = self.body(
-            "# Title\n---\n**Embargo until 1 January**\n\n## Part\n### Detail\nOne\ntwo.\n\n"
+            "# Title\n---\n**Draft until 1 January**\n\n## Part\n### Detail\nOne\ntwo.\n\n"
             "```sh\nls_a\nls b\n```\n- [ ] do\n- [x] done\n- item\n\n1. first\n2. second\n| a | b |\n"
         )
         self.assertNotIn("Title", got)
         for part in (
-            "\\begin{beonuximportant}[EMBARGO NOTICE]\nEmbargo until 1 January\n\\end{beonuximportant}\n",
+            "\\begin{beonuximportant}[DRAFT]\nDraft until 1 January\n\\end{beonuximportant}\n",
             "\\section{Part}\n\\subsection{Detail}\nOne two.\n",
             "\\begin{beonuxcodeblock}\nls\\_a\\\\ls b\n\\end{beonuxcodeblock}\n",
             "\\item[\\beonuxbox] do\n\\item[\\beonuxboxdone] done\n\\item item\n\\end{itemize}\n",
@@ -85,23 +85,25 @@ class TestLatex(unittest.TestCase):
         ):
             self.assertIn(part, got)
 
-    def test_embargo_with_text_after_the_bold_part(self) -> None:
-        """No star is printed when only the first sentence is bold."""
-        got = self.body("**Embargoed until the release.** Write first.\n")
-        self.assertIn("[EMBARGO NOTICE]\nEmbargoed until the release. Write first.\n", got)
+    def test_draft_with_text_after_the_bold_part(self) -> None:
+        """The label says draft once, and no star is printed."""
+        got = self.body("**Draft.** Write first.\n")
+        self.assertIn("[DRAFT]\nWrite first.\n", got)
 
     def test_slides(self) -> None:
-        """A deck numbers its slides, and shows a picture on three of them."""
+        """A deck numbers its slides, and a slide without a capture shows the wallpaper."""
         got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)
         self.assertIn(r"\beonuxslide{NOTE}{SLIDE 02}{B}", got)
         names = [line.partition("assetDir/")[2].split(".")[0] for line in got.splitlines() if "assetDir" in line]
-        self.assertEqual(names, ["screen-desktop", "screen-launcher", "screen-files"])
+        self.assertEqual(names, ["screen-desktop", "wallpaper-dark", "screen-launcher", "screen-files"])
 
     def test_extras(self) -> None:
         """The contact card and the colours are there only when a document asks for them."""
         self.assertEqual(self.body("Text."), "Text.\n")
         self.assertIn("VERIFICATION CONTACT", self.body("Text.", add_desktop_figure=True))
-        self.assertIn("COLOUR SWATCHES", self.body("Text.", add_brand_swatches=True))
+        got = self.body("| Token | Hex |\n| --- | --- |\n| **Porcelain** | `#F3F4F8` |\n", add_brand_swatches=True)
+        self.assertIn(r"\beonuxswatch{beonuxSurface}\beonuxkey{Porcelain} &", got)
+        self.assertIn("beonux-symbol-white.png", got)
 
 
 class TestCommand(unittest.TestCase):

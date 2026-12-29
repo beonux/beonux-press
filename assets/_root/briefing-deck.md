@@ -1,13 +1,13 @@
 # Guided briefing deck
 
-> Walk journalists through Beonux OS in five crisp slides, ready to present in widescreen PDF.
+> Six slides that show Beonux to a journalist, ready to present.
 
 ## Download the slide deck
 
-- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (Dusk landscape, 6 slides)
+- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (A4 landscape, 6 pages)
 - [LaTeX source (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
 
-## Five-slide narrative
+## The story, slide by slide
 
 1. **Leave a little more room:** Place a browser beside your writing, add a terminal, and scroll back while each window keeps its width.
 2. **Keep the core steady:** Show read-only EROFS beside writable Btrfs, the CachyOS kernel, and two CPU tiers.

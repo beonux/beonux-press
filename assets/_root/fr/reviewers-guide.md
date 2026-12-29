@@ -1,21 +1,21 @@
 # Guide des testeurs
 
-> Suivez notre parcours de test sous embargo pour évaluer Niri, les thèmes, AppImage et le boot.
+> Quatre choses à essayer et trois démarrages à chronométrer. Publiez vos mesures, pas nos espoirs.
 
-## Embargo et fichiers
+## État et fichiers
 
-**Embargo jusqu'à la sortie.:** Écrivez à press@beonux.com avant publication.
+**Brouillon.:** La version finale remplacera cette page au lancement. Écrivez à press@beonux.com avant publication.
 
-- [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (couverture Dusk, 2 pages)
+- [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Parcours pratique
 
 Démarrez l'ISO Live dans une VM vierge ou un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
 
-1. Ouvrez Kitty avec **Super + Entrée** et Yazi avec **Super + E**.
-2. Ajoutez un navigateur, faites **Super + H** deux fois puis **Super + L** pour voir les largeurs stables.
-3. Faites **Super + A** et comparez Dusk et Porcelaine sur le même écran.
+1. Ouvrez Kitty avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
+2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.
+3. Faites **Super + Alt + Espace** et comparez Dusk et Porcelaine sur le même écran.
 4. Comparez une AppImage dans `~/Applications` avec un projet Distrobox.
 
 ## Mesurer ce qui compte

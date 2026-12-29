@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Press FAQ | Beonux Press"
-description: "Straight answers for journalists on CachyOS, AppImages, Distrobox, A/B recovery, privacy, and PQC SSH."
+description: "Short answers for journalists about Beonux OS: how it differs from Arch and CachyOS, what is missing, updates, privacy and post-quantum SSH."
 keywords: "beonux faq, press questions, privacy, appimage, post-quantum ssh"
 translation_key: "faq"
 headline: "Press FAQ"
-lead: "Direct answers to the five questions reporters and reviewers ask most about Beonux OS."
+lead: "Direct answers to the questions reporters and reviewers ask most about Beonux OS."
 crumb: "Press FAQ"
 group_label: "Reviewers & facts"
 toc_1: "Why try Beonux over Arch or CachyOS?"
@@ -120,14 +120,16 @@ toc_2: "Where do user apps go?"
 toc_2_id: "where-do-user-apps-go"
 toc_3: "Can I roll back an update?"
 toc_3_id: "can-i-roll-back-an-update"
-toc_4: "Does Beonux phone home?"
-toc_4_id: "does-beonux-phone-home"
-toc_5: "What does post-quantum mean here?"
-toc_5_id: "what-does-post-quantum-mean-here"
+toc_4: "What is missing from 0.0.1?"
+toc_4_id: "what-is-missing-from-0-0-1"
+toc_5: "Does Beonux phone home?"
+toc_5_id: "does-beonux-phone-home"
+toc_6: "What does post-quantum mean here?"
+toc_6_id: "what-does-post-quantum-mean-here"
 prev_href: "/reviewers-guide/"
 prev_label: "Reviewer's guide"
 next_href: "/leadership/"
-next_label: "About & leadership"
+next_label: "Who makes Beonux"
 md_url: "/faq.md"
 edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/faq/beonux-faq.md"
 schema: "page"
@@ -135,10 +137,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
-related_2_href: "/press-release/"
-related_2_label: "Press release"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer's guide"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
@@ -153,11 +155,19 @@ Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store set
 
 ## Can I roll back an update?
 
-Beonux aims to boot your prior slot if a new update fails three times. `beonux-health.service` checks the greeter and core units before blessing the boot. Still keep separate backups of your own files.
+Yes. Beonux keeps the previous version beside the new one, and you can return to it. Keep a separate backup of your own files.
+
+## What is missing from 0.0.1?
+
+There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
+
+You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The installer and System Settings are in English only.
 
 ## Does Beonux phone home?
 
-First-login seeding runs offline with zero web calls. The optional local AI server binds strictly to loopback (`127.0.0.1:11434`). Always inspect both `ss -tulnp` and outbound traffic on your test host.
+First-login seeding runs offline. After that, the desktop asks time servers for the time, GitHub for updates and Open-Meteo for the weather. It can also contact Flathub for apps, location services, and music services for cover pictures.
+
+ The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 
 ## What does post-quantum mean here?
 

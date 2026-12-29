@@ -12,9 +12,15 @@ Start with a trusted AppImage in `~/Applications`. Apps following XDG convention
 
 The goal is to start the previous system if a new boot repeatedly fails. The health check looks for the greeter and failed services. Recovery still needs a forced-failure test. Keep separate backups of personal files.
 
+### What is missing from 0.0.1?
+
+There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
+
+You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The installer and System Settings are in English only.
+
 ### Does the desktop phone home?
 
-First-login seeding runs offline and makes zero network requests. The optional local AI server (`beonux-ai.service`) listens strictly on loopback (`127.0.0.1:11434`). Run `ss -tulnp` and inspect outbound connections separately before making a privacy claim.
+First-login seeding runs offline. After that, the desktop asks time servers for the time, GitHub for updates and Open-Meteo for the weather. The assistant is off until you set it up, and its model runs on your own computer. Run `ss -tulnp` and inspect outbound connections separately before making a privacy claim.
 
 ### What does post-quantum mean here?
 

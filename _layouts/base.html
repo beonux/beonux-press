@@ -15,7 +15,8 @@
                object-src 'none';
                script-src 'self';
                style-src 'self';
-               img-src 'self' data:;
+               img-src 'self' data: https://cloudcdn.pro/beonux/v1/images/;
+               media-src 'self' https://cloudcdn.pro/beonux/v1/images/;
                font-src 'self';
                connect-src 'self';
                manifest-src 'self';
@@ -50,19 +51,13 @@
       "@context": "https://schema.org",
       "@graph": [
         {{#if is_home}}{
-          "@type": "SoftwareApplication",
-          "@id": "{{site_url}}{{home_rel}}#software",
+          "@type": "WebSite",
+          "@id": "{{site_url}}{{home_rel}}#website",
           "name": "{{name}}",
           "description": "{{description}}",
-          "applicationCategory": "DeveloperApplication",
-          "applicationSubCategory": "Documentation template",
-          "operatingSystem": "Any; builds static HTML with ssg 0.0.56 or newer",
-          "softwareVersion": "{{version_label}}",
-          "license": "{{licence_href}}",
           "url": "{{site_url}}{{home_rel}}",
           "inLanguage": "{{language}}",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
-          "author": { "@type": "Organization", "name": "{{author}}" }
+          "publisher": { "@type": "Organization", "name": "{{author}}" }
         }{{else}}{
           "@type": "TechArticle",
           "@id": "{{permalink}}#article",
@@ -98,6 +93,8 @@
     }
     </script>
 
+    <link rel="preload" href="/fonts/beonux-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {{#if is_home}}<link rel="preload" as="image" media="(prefers-color-scheme: light)" href="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-light-1600-0.0.1.webp 1600w" imagesizes="(max-width: 50rem) 68vw, 44vw"><link rel="preload" as="image" media="(prefers-color-scheme: dark)" href="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp" imagesrcset="https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-800-0.0.1.webp 800w, https://cloudcdn.pro/beonux/v1/images/home/hero-display-dark-1600-0.0.1.webp 1600w" imagesizes="(max-width: 50rem) 68vw, 44vw">{{/if}}
     <!-- Skeletonic Stylus core, loaded before the theme stylesheet so its
          layer blocks are declared first and the theme wins every overlap. -->
     <link rel="stylesheet" href="{{base_path}}skeletonic.min.css" />

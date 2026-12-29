@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: " aria-current=\"page\""
 title: "Contacts presse | Beonux Press"
-description: "Contacts presse, demandes d'ISO sous embargo et sécurité pour Beonux OS."
+description: "Joignez le service presse de Beonux, demandez une version de test ou signalez une faille en privé. Toutes les adresses sont ici."
 keywords: "contact presse, media, iso test, press@beonux.com"
 translation_key: "contact"
 headline: "Contacts presse"
-lead: "Écrivez à l'équipe presse pour une ISO sous embargo, un entretien ou des visuels dédiés."
+lead: "Écrivez-nous pour des faits, un entretien ou des images. Il n'y a pas encore de version de test. Nous vous préviendrons."
 crumb: "Contacts presse"
 group_label: "Lancement & fichiers"
 toc_1: "Adresses directes"
@@ -131,24 +131,24 @@ related_1_href: "/fr/outreach/"
 related_1_label: "Calendrier lancement"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/press-release/"
-related_3_label: "Communiqué de presse"
+related_3_href: "/fr/leadership/"
+related_3_label: "Qui fait Beonux"
 ---
 
 ## Adresses directes
 
 | Équipe | Adresse | Objet |
 | --- | --- | --- |
-| Presse & Médias | `press@beonux.com` | ISO sous embargo, entretiens, citations, visuels |
+| Presse & Médias | `press@beonux.com` | Faits, entretiens, citations, images |
 | Sécurité | `security@beonux.com` | Signalements de failles en privé |
 | Général | `contact@beonux.com` | Partenariats et questions générales |
 
 ## Demander une ISO de test
 
-Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Nous répondons vite avec l'ISO et `SHA256SUMS`.
+Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n'existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <p><label for="press-outlet-fr"><strong>Média ou chaîne</strong></label><br /><input id="press-outlet-fr" name="media" type="text" required /></p>
-  <p><label for="press-hw-fr"><strong>Matériel de test</strong></label><br /><input id="press-hw-fr" name="materiel" type="text" placeholder="MacBook Air 2019, AMD Zen 4 ou VM" /></p>
+  <p><label for="press-hw-fr"><strong>Matériel de test</strong></label><br /><input id="press-hw-fr" name="materiel" type="text" placeholder="Modèle de votre PC, ou machine virtuelle" /></p>
   <p><button class="btn btn-primary" type="submit">Ouvrir le courriel presse</button></p>
 </form>

@@ -83,26 +83,15 @@
 \RequirePackage{amssymb}
 
 %% ── Page geometry ───────────────────────────────────────────────────────
+% A4 in the golden ratio. Portrait: a text block of 155 by 250.8 mm, with 17.6 mm above and 28.6 mm below.
+% Landscape: the words take 94.3 mm and the picture 152.7 mm of the 247 mm between the margins.
 \ifbeonux@landscape
-  \geometry{
-    a4paper,
-    landscape,
-    top=22mm,
-    bottom=22mm,
-    left=24mm,
-    right=24mm,
-    footskip=11mm
-  }
+  \geometry{a4paper, landscape, top=44mm, bottom=24mm, left=20mm, right=182.7mm, footskip=11mm}
 \else
-  \geometry{
-    a4paper,
-    top=22mm,
-    bottom=24mm,
-    left=22mm,
-    right=22mm,
-    footskip=12mm
-  }
+  \geometry{a4paper, top=17.6mm, bottom=28.6mm, left=27.5mm, right=27.5mm, footskip=12mm}
 \fi
+\newlength{\beonuxfullwidth}
+\ifbeonux@landscape\setlength{\beonuxfullwidth}{257mm}\else\setlength{\beonuxfullwidth}{155mm}\fi
 
 \linespread{1.22}
 \setlength{\parskip}{6pt}
@@ -110,7 +99,10 @@
 % File and package names in code cannot be hyphenated, so let the words around them stretch.
 \tolerance=2000
 \setlength{\emergencystretch}{6em}
+\raggedright
 \raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
 
 %% ── Canonical Beonux Dusk & Porcelain colour tokens ─────────────────────
 \definecolor{beonuxDusk}{HTML}{0D0D18}
@@ -160,34 +152,36 @@
     pdftitle={\beonux@docTitle},
     pdfauthor={Sebastien Rousseau and Beonux Contributors},
     pdfsubject={Beonux OS \beonux@docVersion\ Press Kit},
-    pdfkeywords={Beonux OS, Linux, Niri, Beonux Shell, CachyOS, EROFS, dm-verity, AppImage, Distrobox}
+    pdfkeywords={Beonux OS, Linux, scrolling windows, Beonux Shell, CachyOS, EROFS, dm-verity, AppImage, Distrobox}
   }%
 }
 
 %% ── Quiet Beonux running footer (Build Workbook & Design Guidelines) ────
 \pagestyle{fancy}
+\setlength{\headwidth}{\beonuxfullwidth}
+\fancyhfoffset[R]{\dimexpr\beonuxfullwidth-\textwidth\relax}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{beonuxHair}\leaders\hrule height \footrulewidth\hfill}}
-\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{beonuxSlate}beonux \beonux@docTitle\ \beonuxdot{} \beonux@docVersion}
+\fancyfoot[L]{\fontsize{8}{10}\selectfont\color{beonuxSlate}media.beonux.com}
 \fancyfoot[R]{\fontsize{8}{10}\selectfont\color{beonuxSlate}\thepage}
 
 %% ── Section & subsection typography ─────────────────────────────────────
 \setcounter{secnumdepth}{0}
 \titleformat{\section}
-  {\fontsize{18}{22}\selectfont\bfseries\color{beonuxInk}}
+  {\fontsize{16.2}{19.4}\selectfont\bfseries\color{beonuxInk}}
   {}
   {0pt}
   {}
-\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\section}{0pt}{16.2pt}{4pt}
 
 \titleformat{\subsection}
-  {\fontsize{12.5}{16}\selectfont\bfseries\color{beonuxInk}}
+  {\fontsize{10.5}{14}\selectfont\bfseries\color{beonuxInk}}
   {}
   {0pt}
   {}
-\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
 
 %% ── List spacing (explicit leftmargin for TeX Live 2026 compatibility) ──
 \setlist{
@@ -224,10 +218,11 @@
   {\fontsize{7.5}{9}\selectfont\bfseries\color{beonuxSlate}\MakeUppercase{#1}}\hspace{6pt}\beonuxpill{#2}%
   \par\vspace{-2pt}%
 }
-\newcommand{\beonuxswatch}[3]{%
+% A colour chip before the name of a colour in a table.
+\newcommand{\beonuxswatch}[1]{%
   \tikz[baseline=(s.base)]{%
     \node[fill=#1, draw=beonuxHair, rounded corners=3pt, minimum width=12pt, minimum height=9pt, inner sep=0pt] (s) {};%
-  }\hspace{5pt}\textbf{\color{beonuxInk}#2}\ (\beonuxcode{#3})%
+  }\hspace{5pt}%
 }
 
 %% ── Callout cards (Build Workbook p. 4: RULE & IMPORTANT) ───────────────
@@ -244,7 +239,7 @@
   bottom=9pt,
   before skip=10pt,
   after skip=10pt,
-  fontupper=\fontsize{9.5}{13.5}\selectfont\color{beonuxBody},
+  fontupper=\fontsize{9.5}{13.5}\selectfont\color{beonuxBody}\raggedright,
   before upper={{\fontsize{8}{10}\selectfont\bfseries\color{beonuxRuleInk}#1}\par\vspace{3pt}}
 }
 
@@ -261,7 +256,7 @@
   bottom=9pt,
   before skip=10pt,
   after skip=10pt,
-  fontupper=\fontsize{9.5}{13.5}\selectfont\color{beonuxBody},
+  fontupper=\fontsize{9.5}{13.5}\selectfont\color{beonuxBody}\raggedright,
   before upper={{\fontsize{8}{10}\selectfont\bfseries\color{beonuxWarnInk}#1}\par\vspace{3pt}}
 }
 
@@ -281,10 +276,42 @@
   fontupper=\ttfamily\fontsize{8.8}{12.5}\selectfont\color{beonuxInk}
 }
 
-%% ── Cover page (Dusk full-bleed fold OR Porcelain clean white) ──────────
-\newcommand{\makebeonuxcover}{%
+%% ── Opening: a full cover for slides, a title band for documents ────────
+% A document of one or two pages does not spend a sheet on its cover. The band takes 70.1 mm,
+% the height of the sheet divided three times by the golden ratio.
+\newcommand{\beonux@band}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \ifbeonux@dusk
+      \begin{scope}
+        \clip (current page.north west) rectangle ([yshift=-70.1mm]current page.north east);
+        \node[anchor=north, inner sep=0pt] at (current page.north) {%
+          \includegraphics[width=1.02\paperwidth]{\beonux@assetDir/wallpaper-dark.jpg}};
+        \fill[beonuxDusk, fill opacity=0.45] (current page.north west) rectangle ([yshift=-70.1mm]current page.north east);
+      \end{scope}
+      \node[anchor=north west, inner sep=0pt] at ([xshift=27.5mm, yshift=-12mm]current page.north west) {%
+        \includegraphics[height=8mm]{\beonux@assetDir/beonux-symbol-white.png}};
+      \node[anchor=north east, inner sep=0pt, text=beonuxCoverFoot, font=\fontsize{8}{10}\selectfont]
+        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate};
+    \else
+      \draw[beonuxHair, line width=0.6pt] ([xshift=27.5mm, yshift=-70.1mm]current page.north west) -- ([xshift=-27.5mm, yshift=-70.1mm]current page.north east);
+      \node[anchor=north west, inner sep=0pt] at ([xshift=27.5mm, yshift=-12mm]current page.north west) {%
+        \includegraphics[height=8mm]{\beonux@assetDir/beonux-symbol-black.png}};
+      \node[anchor=north east, inner sep=0pt, text=beonuxSlate, font=\fontsize{8}{10}\selectfont]
+        at ([xshift=-27.5mm, yshift=-14.5mm]current page.north east) {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate};
+    \fi
+    \node[anchor=north west, inner sep=0pt, text width=155mm, align=left] at ([xshift=27.5mm, yshift=-29mm]current page.north west) {%
+      \ifbeonux@dusk\color{beonuxPeriwinkle}\else\color{beonuxIndigo}\fi
+      {\fontsize{8}{10}\selectfont\bfseries\MakeUppercase{\beonux@docKicker}\hspace{6pt}%
+        \ifbeonux@dusk\beonuxpill[beonuxIndigo]{\beonux@docBadge}\else\beonuxpill{\beonux@docBadge}\fi\par}
+      \vspace{6.2pt}
+      {\fontsize{26.2}{30}\selectfont\beonuxcoverface\ifbeonux@dusk\color{white}\else\color{beonuxInk}\fi\beonux@docTitle\par}
+      \vspace{6.2pt}
+      {\fontsize{10}{15}\selectfont\ifbeonux@dusk\color{beonuxCoverSub}\else\color{beonuxSlate}\fi\beonux@docSubtitle\par}};
+  \end{tikzpicture}%
+  \null\par\vspace*{52.5mm}%
+}
+\newcommand{\beonux@cover}{%
   \thispagestyle{empty}%
-  \ifbeonux@dusk
     % Full-bleed Dusk fold wallpaper cover (Beonux Build Workbook style)
     \begin{tikzpicture}[remember picture, overlay]
       \node[anchor=center, inner sep=0pt] at (current page.center) {%
@@ -311,36 +338,29 @@
     {\fontsize{38}{43}\selectfont\beonuxcoverface\color{white}\raggedright\beonux@docTitle\par}
     \vspace{12pt}
     {\fontsize{13.5}{19}\selectfont\color{beonuxCoverSub}\raggedright\beonux@docSubtitle\par}
-  \else
-    % Porcelain pure white cover (Beonux Design Guidelines style)
-    \begin{tikzpicture}[remember picture, overlay]
-      \node[anchor=north west, inner sep=0pt] at ([xshift=22mm, yshift=-20mm]current page.north west) {%
-        \includegraphics[height=14mm]{\beonux@assetDir/beonux-symbol-black.png}%
-      };
-      \draw[beonuxHair, line width=0.6pt]
-        ([xshift=22mm, yshift=25mm]current page.south west) -- ([xshift=-22mm, yshift=25mm]current page.south east);
-      \node[anchor=south west, inner sep=0pt, text=beonuxInk, font=\fontsize{12}{14}\selectfont\bfseries]
-        at ([xshift=22mm, yshift=16mm]current page.south west) {beonux};
-      \node[anchor=south east, inner sep=0pt, text=beonuxSlate, font=\fontsize{8.5}{10}\selectfont]
-        at ([xshift=-22mm, yshift=16.5mm]current page.south east)
-        {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate\ \beonuxdot{} Beonux Press Kit};
-    \end{tikzpicture}%
-    \null\par\vspace*{0.29\textheight}%
-    {\fontsize{9}{11}\selectfont\bfseries\color{beonuxIndigo}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxBadgeDark]{\beonux@docBadge}\par}
-    \vspace{10pt}
-    {\fontsize{38}{43}\selectfont\beonuxcoverface\color{beonuxInk}\raggedright\beonux@docTitle\par}
-    \vspace{12pt}
-    {\fontsize{13.5}{19}\selectfont\color{beonuxSlate}\raggedright\beonux@docSubtitle\par}
-  \fi
   \clearpage
 }
+\newcommand{\makebeonuxcover}{\ifbeonux@landscape\beonux@cover\else\beonux@band\fi}
 
-%% ── Slide helper for widescreen landscape Briefing Deck ─────────────────
+%% ── Slides: large words on the left, a picture on the right ─────────────
 \newcommand{\beonuxslide}[3]{%
   \clearpage
-  \beonuxsectiontag{#1}{#2}
-  \section*{#3}
-  \vspace{4pt}
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, inner sep=0pt] at ([xshift=20mm, yshift=-32mm]current page.north west)
+      {\fontsize{8}{10}\selectfont\bfseries\color{beonuxSlate}\MakeUppercase{#1}\hspace{6pt}\beonuxpill{#2}};
+  \end{tikzpicture}%
+  {\fontsize{26.2}{30}\selectfont\beonuxcoverface\color{beonuxInk}#3\par}
+  \vspace{10pt}
+  \fontsize{16.2}{24}\selectfont
+}
+\newcommand{\beonuxslidepicture}[1]{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \begin{scope}
+      \clip[rounded corners=6pt] ([xshift=-172.7mm, yshift=-44mm]current page.north east) rectangle ++(152.7mm,-94.3mm);
+      \node[anchor=center, inner sep=0pt] at ([xshift=-96.35mm, yshift=-91.15mm]current page.north east)
+        {\includegraphics[height=94.6mm]{#1}};
+    \end{scope}
+  \end{tikzpicture}\ignorespaces
 }
 
 \endinput

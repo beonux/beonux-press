@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,17 +107,17 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Guided Briefing Deck | Beonux Press"
-description: "Five-slide widescreen press walkthrough of Beonux OS 0.0.1 in PDF, TeX, and Markdown."
+description: "Walk through Beonux OS 0.0.1 in a few widescreen slides: the windows, the read-only system, light and dark, your tools and the evidence."
 keywords: "beonux briefing deck, press slides, product walkthrough"
 translation_key: "briefing-deck"
 headline: "Guided briefing deck"
-lead: "Walk journalists through Beonux OS in five crisp slides, ready to present in widescreen PDF."
+lead: "Six slides that show Beonux to a journalist, ready to present."
 crumb: "Briefing deck"
 group_label: "Visuals & brand"
 toc_1: "Download the slide deck"
 toc_1_id: "download-the-slide-deck"
-toc_2: "Five-slide narrative"
-toc_2_id: "five-slide-narrative"
+toc_2: "The story, slide by slide"
+toc_2_id: "the-story-slide-by-slide"
 prev_href: "/media-gallery/"
 prev_label: "Screenshots & b-roll"
 next_href: "/reviewers-guide/"
@@ -127,20 +127,20 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/briefing-dec
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/press-release/"
-related_1_label: "Press release"
-related_2_href: "/fact-sheet/"
-related_2_label: "Fact sheet"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_1_href: "/fact-sheet/"
+related_1_label: "Fact sheet"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer's guide"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 ## Download the slide deck
 
-- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (Dusk landscape, 6 slides)
+- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (A4 landscape, 6 pages)
 - [LaTeX source (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
 
-## Five-slide narrative
+## The story, slide by slide
 
 1. **Leave a little more room:** Place a browser beside your writing, add a terminal, and scroll back while each window keeps its width.
 2. **Keep the core steady:** Show read-only EROFS beside writable Btrfs, the CachyOS kernel, and two CPU tiers.

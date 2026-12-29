@@ -1,0 +1,58 @@
+"""Keep printed pages on A4, in the golden ratio, without the parts that only work on a screen."""
+import re
+import shutil
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CSS = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
+SHEET = (210, 297)
+
+
+class TestPaper(unittest.TestCase):
+    """The sheet, its margins and what stays off it."""
+
+    def test_golden_page(self) -> None:
+        """Text block and margins follow the golden ratio on an A4 sheet."""
+        found = re.search(r"@page \{\s*size: A4 portrait;\s*margin: ([\d.]+)mm ([\d.]+)mm ([\d.]+)mm;", CSS)
+        self.assertIsNotNone(found)
+        top, side, bottom = map(float, found.groups())
+        width, height = SHEET[0] - 2 * side, SHEET[1] - top - bottom
+        self.assertAlmostEqual(height / width, 1.618, places=2)
+        self.assertAlmostEqual(bottom / top, 1.618, delta=.01)
+
+    def test_screen_parts_stay_off_the_paper(self) -> None:
+        """Menus, buttons, forms and demonstrations are not printed."""
+        hidden = re.search(r":is\(#paper,(.*?)\) \{ display: none !important; \}", CSS, re.DOTALL)
+        self.assertIsNotNone(hidden)
+        names = {name.strip() for name in hidden.group(1).split(",")}
+        self.assertLessEqual({".masthead", ".site-footer", ".doc-actions", ".btn", "main form", "main button"}, names)
+
+    def test_nothing_is_cut(self) -> None:
+        """Rows, figures and commands stay whole, and a title never ends a page."""
+        for rule in (r"tr, figure[^}]*break-inside: avoid", r"h1, h2, h3, h4, caption[^}]*break-after: avoid", r"orphans: 3; widows: 3"):
+            with self.subTest(rule=rule):
+                self.assertRegex(CSS, rule)
+
+
+class TestDocuments(unittest.TestCase):
+    """The PDF documents and what the pages say of them."""
+
+    @unittest.skipUnless(shutil.which("pdfinfo"), "pdfinfo is not here")
+    def test_sheets(self) -> None:
+        """Every document is A4, and has the pages its web page names."""
+        said = {}
+        for page in (ROOT / "content").rglob("*.md"):
+            for name, count in re.findall(r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")):
+                said.setdefault(name, set()).add(int(count))
+        self.assertEqual(len(said), 5)
+        for path in ROOT.glob("*/*.pdf"):
+            info = subprocess.check_output(["pdfinfo", str(path)], text=True)
+            with self.subTest(document=path.name):
+                self.assertIn("(A4)", info)
+                self.assertIn({int(re.search(r"Pages:\s+(\d+)", info).group(1))}, (said.get(path.name), {1}))
+
+
+if __name__ == "__main__":
+    unittest.main()

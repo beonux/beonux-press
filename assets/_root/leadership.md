@@ -1,15 +1,15 @@
-# About & leadership
+# Who makes Beonux
 
-> Meet the creator behind Beonux OS and review our open 12-repository engineering model.
+> Beonux is made in the open by one person. Here is why it exists and where the code lives.
 
 ## Project mission
 
-Beonux pairs fast CachyOS builds with a safe read-only core, a calm Niri desktop, and local AI. All code stays open with clear build steps and fast tests.
+Beonux is for people who keep many windows open. The windows sit in one long row. You can undo an update, and the assistant works on your own computer. All of its code is open.
 
 ## Creator bio
 
-**Sebastien Rousseau** started Beonux in London, UK. He builds fast Linux tools, Rust code, and clean visual systems with zero bloat. For talks or quotes, email **press@beonux.com**.
+**Sebastien Rousseau** started Beonux in London, UK. He looks after it alone, and his other open-source work is on [sebastienrousseau.com](https://sebastienrousseau.com/). For talks or quotes, email **press@beonux.com**.
 
 ## Open-source structure
 
-We keep Beonux in 16 small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
+We keep Beonux in small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.

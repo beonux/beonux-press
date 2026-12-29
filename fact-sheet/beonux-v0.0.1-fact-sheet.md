@@ -1,11 +1,11 @@
 # Beonux OS 0.0.1 at a glance
 
-Beonux is a Linux desktop for people who want to change their tools while keeping the base system steady. This source preview brings together three ideas.
+Beonux is a Linux desktop for people who want to change their tools while keeping the base system steady. Version 0.0.1 brings together three ideas.
 
 | What you can explore | How it works | What needs testing |
 | --- | --- | --- |
 | A read-only core | Arch Linux, the CachyOS kernel, EROFS and dm-verity for `/usr`, writable Btrfs for `/home` and `/var` | Active verification, trust in the root hash and encryption on a running image |
-| A scrolling desktop | Niri on Wayland, Beonux Shell derived from Dux, Dusk and Porcelain, Beonux Icons, Kitty and Yazi | Display scaling, input, suspend and resume on each device |
+| A scrolling desktop | Our own window manager on Wayland, Beonux Shell derived from Dux, Dusk and Porcelain, Beonux Icons, Kitty and Files | Display scaling, input, suspend and resume on each device |
 | Your own apps | AppImages in `~/Applications`, Arch tooling in a Distrobox container using Podman | App permissions, data paths and access to the shared home folder |
 
 ## Hardware and recovery
@@ -14,6 +14,6 @@ The two featured profiles are x86-64-v3 for compatible Intel and AMD machines an
 
 ## Privacy and security
 
-OpenSSH prefers the hybrid `mlkem768x25519-sha256` exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The optional AI service listens on loopback when running. Inspect outbound traffic separately.
+OpenSSH prefers the hybrid `mlkem768x25519-sha256` exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The assistant is off until you set it up, and its model runs on your own computer. Inspect outbound traffic separately.
 
 [Release checks and methodology](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)

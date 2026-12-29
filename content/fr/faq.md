@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,11 +107,11 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "FAQ presse | Beonux Press"
-description: "Réponses nettes sur Arch, CachyOS, AppImage, Distrobox, retour A/B, vie privée et SSH PQC."
+description: "Des réponses courtes pour les journalistes : ce qui sépare Beonux d’Arch et de CachyOS, ce qui manque, les mises à jour et la vie privée."
 keywords: "faq presse beonux, vie privee, appimage, ssh post-quantique"
 translation_key: "faq"
 headline: "FAQ presse"
-lead: "Réponses claires aux cinq questions clés posées par les journalistes sur Beonux OS."
+lead: "Réponses claires aux questions posées par les journalistes sur Beonux OS."
 crumb: "FAQ presse"
 group_label: "Testeurs & faits"
 toc_1: "Pourquoi essayer face à Arch ou CachyOS ?"
@@ -120,32 +120,34 @@ toc_2: "Où vont mes apps ?"
 toc_2_id: "ou-vont-mes-apps"
 toc_3: "Puis-je revenir en arrière ?"
 toc_3_id: "puis-je-revenir-en-arriere"
-toc_4: "Le bureau appelle-t-il le web ?"
-toc_4_id: "le-bureau-appelle-t-il-le-web"
-toc_5: "Que veut dire post-quantique ici ?"
-toc_5_id: "que-veut-dire-post-quantique-ici"
+toc_4: "Que manque-t-il à la 0.0.1 ?"
+toc_4_id: "que-manque-t-il-a-la-0-0-1"
+toc_5: "Le bureau appelle-t-il le web ?"
+toc_5_id: "le-bureau-appelle-t-il-le-web"
+toc_6: "Que veut dire post-quantique ici ?"
+toc_6_id: "que-veut-dire-post-quantique-ici"
 prev_href: "/fr/reviewers-guide/"
 prev_label: "Guide des testeurs"
 next_href: "/fr/leadership/"
-next_label: "À propos & direction"
+next_label: "Qui fait Beonux"
 md_url: "/fr/faq.md"
 edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/faq/beonux-faq.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/fact-sheet/"
-related_1_label: "Fiche technique"
-related_2_href: "/fr/press-release/"
-related_2_label: "Communiqué de presse"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_1_href: "/fr/press-release/"
+related_1_label: "Communiqué de presse"
+related_2_href: "/fr/fact-sheet/"
+related_2_label: "Fiche technique"
+related_3_href: "/fr/leadership/"
+related_3_label: "Qui fait Beonux"
 ---
 
 Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
 
 ## Pourquoi essayer face à Arch ou CachyOS ?
 
-Testez d'abord le bureau fluide Niri. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi l'OS de base des outils de vos projets.
+Testez d'abord le bureau à fenêtres défilantes. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi le système de vos outils.
 
 ## Où vont mes apps ?
 
@@ -153,11 +155,19 @@ Placez vos AppImages sûres dans `~/Applications`. Les apps XDG rangent leurs r�
 
 ## Puis-je revenir en arrière ?
 
-Beonux vise un retour auto sur l'ancien slot après trois échecs de boot. `beonux-health.service` contrôle les services clés avant de valider. Gardez toujours une copie à part de vos fichiers perso.
+Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouvez y revenir. Gardez une sauvegarde à part de vos fichiers.
+
+## Que manque-t-il à la 0.0.1 ?
+
+Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
+
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et les Réglages Système sont en anglais.
 
 ## Le bureau appelle-t-il le web ?
 
-Le premier login tourne hors ligne sans appel réseau. Le serveur IA en option écoute juste sur `127.0.0.1:11434`. Contrôlez toujours `ss -tulnp` et le trafic sortant sur votre poste de test.
+La première session s'ouvre hors ligne. Ensuite, le bureau règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+
+L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 
 ## Que veut dire post-quantique ici ?
 

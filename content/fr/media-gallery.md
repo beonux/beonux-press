@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,7 +107,7 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Captures & visuels | Beonux Press"
-description: "Captures du bureau Dusk, lanceur, fichiers Yazi, écrans de boot et fonds officiels."
+description: "Téléchargez les captures du bureau Beonux, ses écrans de démarrage et ses fonds, en clair et en sombre, avec des légendes à imprimer."
 keywords: "captures beonux, fonds ecran, plymouth, visuels presse"
 translation_key: "media-gallery"
 headline: "Captures & visuels"
@@ -144,12 +144,12 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 <div class="press-grid">
   <div class="press-card">
     <img src="/images/screen-desktop.jpg" alt="Bureau Dusk Beonux OS avec barre et dock" />
-    <p class="press-cap"><strong>Bureau Dusk</strong> — Niri et Beonux Shell.</p>
+    <p class="press-cap"><strong>Bureau Dusk</strong> — Beonux Shell.</p>
     <p class="press-links"><a href="/images/screen-desktop.jpg" download>Télécharger JPG</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-launcher.jpg" alt="Lanceur Spotlight Beonux Shell" />
-    <p class="press-cap"><strong>Lanceur Spotlight</strong> — Recherche et BeonuxAI.</p>
+    <img src="/images/screen-launcher.jpg" alt="Fenêtre de recherche de Beonux" />
+    <p class="press-cap"><strong>Recherche</strong> — Applis, fichiers et assistant.</p>
     <p class="press-links"><a href="/images/screen-launcher.jpg" download>Télécharger JPG</a></p>
   </div>
   <div class="press-card">
@@ -164,7 +164,7 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 <div class="press-grid">
   <div class="press-card">
     <img src="/images/plymouth-dusk.png" alt="Écran de démarrage Dusk Beonux avec b centré" />
-    <p class="press-cap"><strong>Boot Dusk</strong> — Symbole b pur et fine barre.</p>
+    <p class="press-cap"><strong>Boot Dusk</strong> — Logo b et fine barre.</p>
     <p class="press-links"><a href="/images/plymouth-dusk.png" download>Télécharger PNG</a></p>
   </div>
   <div class="press-card">
@@ -181,4 +181,4 @@ Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/download
 
 ## Légendes conseillées
 
-Restez précis dans vos légendes. Présentez le GIF comme un tour de Beonux Shell sur Niri, non comme un test de vitesse de boot.
+Restez précis dans vos légendes. Présentez le GIF comme un tour de Beonux Shell, non comme un test de vitesse de boot.

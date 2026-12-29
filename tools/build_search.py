@@ -357,14 +357,14 @@ def build_locale(locale: str, default: str, prefix: str):
     related = []
     for i in range(n):
         scores = sorted(
-            ((-sum(w * tfidf[j].get(t, 0.0) for t, w in tfidf[i].items()), j) for j in range(n) if j != i))
+            (-sum(w * tfidf[j].get(t, 0.0) for t, w in tfidf[i].items()), j) for j in range(n) if j != i)
         related.append([j for _, j in scores[:3]])
 
     files: dict[Path, str] = {}
     files[ASSETS / f"search-{locale}.json"] = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
     for i, (path, meta, head, body) in enumerate(pages):
         files[ROOT / prefix / f"{path.stem}.md"] = markdown_copy(meta, body)
-        lines = [l for l in head.splitlines() if not l.startswith("related_")]
+        lines = [lang for lang in head.splitlines() if not lang.startswith("related_")]
         for k, j in enumerate(related[i], 1):
             target = pages[j]
             lines.append(f'related_{k}_href: {json.dumps(idx_pages[j]["u"], ensure_ascii=False)}')
@@ -388,7 +388,7 @@ def llms(pages, site: dict) -> tuple[str, str]:
         out.append("")
     out += ["## Optional", "", "- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file", ""]
     full = [f"# {site['site_name']}", "", f"> {site['site_description']}", ""]
-    for path, meta, _h, body in pages:
+    for _path, meta, _h, body in pages:
         full.append(markdown_copy(meta, body))
     return "\n".join(out), "\n".join(full)
 

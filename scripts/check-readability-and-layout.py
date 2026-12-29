@@ -12,26 +12,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import base64
-import hashlib
-import http.server
-import json
-import os
 import re
-import shutil
-import socket
-import struct
-import subprocess
-import sys
-import tempfile
-import threading
 import time
-import unicodedata
-import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 
+from devtools import CDPClient, find_browser, headless_page, serve, wait_until_loaded
+
 ROOT = Path(__file__).resolve().parent.parent
+ROUTE_BATCH, AT_ONCE = 3, 4
 
 # ---------------------------------------------------------------------------
 # Syllable counters & Reading Ease formulas (English Flesch & French Kandel-Moles)
@@ -230,124 +220,6 @@ class PageTextExtractor(HTMLParser):
             self.buf.append(data)
 
 
-# ---------------------------------------------------------------------------
-# Minimal RFC 6455 WebSocket Client for Chrome DevTools Protocol (stdlib only)
-# ---------------------------------------------------------------------------
-
-class CDPClient:
-    """Class `CDPClient`."""
-    def __init__(self, ws_url: str) -> None:
-        m = re.match(r"^ws://([^:/]+):(\d+)(/.*)$", ws_url)
-        if not m:
-            raise ValueError(f"Unsupported ws_url: {ws_url}")
-        host, port, path = m.group(1), int(m.group(2)), m.group(3)
-        self.sock = socket.create_connection((host, port), timeout=15)
-        key = base64.b64encode(os.urandom(16)).decode("ascii")
-        req = (
-            f"GET {path} HTTP/1.1\r\n"
-            f"Host: {host}:{port}\r\n"
-            "Upgrade: websocket\r\n"
-            "Connection: Upgrade\r\n"
-            f"Sec-WebSocket-Key: {key}\r\n"
-            "Sec-WebSocket-Version: 13\r\n\r\n"
-        )
-        self.sock.sendall(req.encode("ascii"))
-        resp = b""
-        while b"\r\n\r\n" not in resp:
-            chunk = self.sock.recv(4096)
-            if not chunk:
-                raise RuntimeError("WebSocket handshake failed")
-            resp += chunk
-        if b"101 " not in resp.split(b"\r\n", 1)[0]:
-            raise RuntimeError(f"WebSocket upgrade rejected: {resp[:120]!r}")
-        self._buf = resp.split(b"\r\n\r\n", 1)[1]
-        self._id = 0
-
-    def _recv_exact(self, n: int) -> bytes:
-        while len(self._buf) < n:
-            chunk = self.sock.recv(65536)
-            if not chunk:
-                raise EOFError("WebSocket closed")
-            self._buf += chunk
-        out, self._buf = self._buf[:n], self._buf[n:]
-        return out
-
-    def _send_text(self, text: str) -> None:
-        payload = text.encode("utf-8")
-        mask = os.urandom(4)
-        length = len(payload)
-        header = bytearray([0x81])
-        if length < 126:
-            header.append(0x80 | length)
-        elif length < 65536:
-            header.append(0x80 | 126)
-            header.extend(struct.pack("!H", length))
-        else:
-            header.append(0x80 | 127)
-            header.extend(struct.pack("!Q", length))
-        header.extend(mask)
-        masked = bytes(b ^ mask[i % 4] for i, b in enumerate(payload))
-        self.sock.sendall(bytes(header) + masked)
-
-    def _recv_message(self) -> dict:
-        chunks = bytearray()
-        while True:
-            b1, b2 = self._recv_exact(2)
-            fin = (b1 & 0x80) != 0
-            opcode = b1 & 0x0F
-            masked = (b2 & 0x80) != 0
-            length = b2 & 0x7F
-            if length == 126:
-                length = struct.unpack("!H", self._recv_exact(2))[0]
-            elif length == 127:
-                length = struct.unpack("!Q", self._recv_exact(8))[0]
-            mask = self._recv_exact(4) if masked else b""
-            data = self._recv_exact(length)
-            if masked:
-                data = bytes(b ^ mask[i % 4] for i, b in enumerate(data))
-            if opcode == 0x8:
-                raise EOFError("WebSocket close frame")
-            if opcode == 0x9:
-                continue
-            chunks.extend(data)
-            if fin:
-                return json.loads(chunks.decode("utf-8"))
-
-    def call(self, method: str, params: dict | None = None) -> dict:
-        """Function `call`."""
-        self._id += 1
-        cid = self._id
-        self._send_text(json.dumps({"id": cid, "method": method, "params": params or {}}))
-        while True:
-            msg = self._recv_message()
-            if msg.get("id") == cid:
-                if "error" in msg:
-                    raise RuntimeError(f"CDP {method} error: {msg['error']}")
-                return msg.get("result", {})
-
-    def close(self) -> None:
-        """Function `close`."""
-        try:
-            self.sock.close()
-        except Exception:
-            pass
-
-
-def find_browser() -> str | None:
-    """Function `find_browser`."""
-    candidates = [
-        shutil.which("google-chrome-stable"),
-        shutil.which("google-chrome"),
-        shutil.which("chromium"),
-        shutil.which("chromium-browser"),
-        "/home/seb/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome",
-    ]
-    for c in candidates:
-        if c and Path(c).is_file():
-            return c
-    return None
-
-
 BROWSER_AUDIT_JS = r"""
 (() => {
   const mains = document.querySelectorAll('main');
@@ -396,101 +268,39 @@ BROWSER_AUDIT_JS = r"""
 """
 
 
+def inspect(cdp: CDPClient, url: str, width: int, height: int, js_enabled: bool) -> dict:
+    """Show a page one way, and measure it."""
+    cdp.call(
+        "Emulation.setDeviceMetricsOverride",
+        {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600},
+    )
+    cdp.call("Emulation.setScriptExecutionDisabled", {"value": not js_enabled})
+    cdp.call("Page.navigate", {"url": url})
+    wait_until_loaded(cdp, url)
+    time.sleep(0.22)
+    # Runtime.evaluate works even when page script execution is disabled.
+    res = cdp.call("Runtime.evaluate", {"expression": BROWSER_AUDIT_JS, "returnByValue": True})
+    return res["result"]["value"]
+
+
 def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
-    """Function `run_browser_checks`."""
+    """Measure every page on a phone, on a phone without scripts and on a desktop."""
     browser = find_browser()
     if not browser:
-        return {}
+        raise SystemExit("[layout] FAIL: no Chrome found, so no page was laid out")
 
-    # Serve public_dir on an ephemeral localhost port
-    class QuietHandler(http.server.SimpleHTTPRequestHandler):
-        """Class `QuietHandler`."""
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, directory=str(public_dir), **kwargs)
+    def measure(batch: list[str]) -> dict[str, dict]:
+        """Measure a few pages in a browser of their own: headless Chrome 159 on macOS stops after 31 seconds."""
+        with headless_page(browser) as cdp:
+            return {route: {
+                "mobile": inspect(cdp, origin + route, 390, 844, True),
+                "mobile_nojs": inspect(cdp, origin + route, 390, 844, False),
+                "desktop": inspect(cdp, origin + route, 1440, 900, True),
+            } for route in batch}
 
-        def log_message(self, format: str, *args) -> None:
-            """Function `log_message`."""
-            pass
-
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
-    port = server.server_address[1]
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-
-    # Find free debug port
-    s = socket.socket()
-    s.bind(("127.0.0.1", 0))
-    cdp_port = s.getsockname()[1]
-    s.close()
-
-    results: dict[str, dict] = {}
-    with tempfile.TemporaryDirectory() as profile_dir:
-        proc = subprocess.Popen(
-            [
-                browser,
-                "--headless=new",
-                "--no-sandbox",
-                "--disable-gpu",
-                "--disable-dev-shm-usage",
-                f"--remote-debugging-port={cdp_port}",
-                f"--user-data-dir={profile_dir}",
-                "about:blank",
-            ],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        try:
-            ws_url = None
-            for _ in range(50):
-                try:
-                    with urllib.request.urlopen(f"http://127.0.0.1:{cdp_port}/json/list", timeout=1) as resp:
-                        pages = json.loads(resp.read().decode("utf-8"))
-                    ws_url = next((p["webSocketDebuggerUrl"] for p in pages if p.get("type") == "page"), None)
-                    if ws_url:
-                        break
-                except Exception:
-                    pass  # The browser is still starting.
-                time.sleep(0.1)
-            if not ws_url:
-                raise RuntimeError("Could not connect to headless Chrome CDP")
-
-            cdp = CDPClient(ws_url)
-            cdp.call("Page.enable")
-            cdp.call("Runtime.enable")
-
-            def inspect(route: str, width: int, height: int, js_enabled: bool) -> dict:
-                """Function `inspect`."""
-                cdp.call(
-                    "Emulation.setDeviceMetricsOverride",
-                    {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": width < 600},
-                )
-                cdp.call("Emulation.setScriptExecutionDisabled", {"value": not js_enabled})
-                cdp.call("Page.navigate", {"url": f"http://127.0.0.1:{port}{route}"})
-                time.sleep(0.22)
-                # Note: Runtime.evaluate works even when page script execution is disabled!
-                res = cdp.call("Runtime.evaluate", {"expression": BROWSER_AUDIT_JS, "returnByValue": True})
-                return res.get("result", {}).get("value", {})
-
-            for route in routes:
-                mobile_js = inspect(route, 390, 844, True)
-                mobile_nojs = inspect(route, 390, 844, False)
-                desktop_js = inspect(route, 1440, 900, True)
-                results[route] = {
-                    "mobile": mobile_js,
-                    "mobile_nojs": mobile_nojs,
-                    "desktop": desktop_js,
-                }
-            cdp.close()
-        finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-            server.shutdown()
-            server.server_close()
-
-    return results
+    batches = [routes[start:start + ROUTE_BATCH] for start in range(0, len(routes), ROUTE_BATCH)]
+    with serve(public_dir) as origin, ThreadPoolExecutor(AT_ONCE) as pool:
+        return {route: seen for found in pool.map(measure, batches) for route, seen in found.items()}
 
 
 def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:

@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,15 +107,15 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Guide des testeurs | Beonux Press"
-description: "Parcours de test sous embargo et méthode de mesure pour Beonux OS 0.0.1."
-keywords: "guide testeur beonux, embargo, mesures boot"
+description: "Suivez un parcours court pour tester Beonux OS 0.0.1 sur votre ordinateur, et voyez quoi mesurer et noter avant de publier."
+keywords: "guide testeur beonux, brouillon, mesures boot"
 translation_key: "reviewers-guide"
 headline: "Guide des testeurs"
-lead: "Suivez notre parcours de test sous embargo pour évaluer Niri, les thèmes, AppImage et le boot."
+lead: "Quatre choses à essayer et trois démarrages à chronométrer. Publiez vos mesures, pas nos espoirs."
 crumb: "Guide des testeurs"
 group_label: "Testeurs & faits"
-toc_1: "Embargo et fichiers"
-toc_1_id: "embargo-et-fichiers"
+toc_1: "État et fichiers"
+toc_1_id: "etat-et-fichiers"
 toc_2: "Parcours pratique"
 toc_2_id: "parcours-pratique"
 toc_3: "Mesurer ce qui compte"
@@ -129,30 +129,30 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/reviewers-gu
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/press-release/"
-related_1_label: "Communiqué de presse"
-related_2_href: "/fr/fact-sheet/"
-related_2_label: "Fiche technique"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_1_href: "/fr/briefing-deck/"
+related_1_label: "Présentation presse"
+related_2_href: "/fr/press-release/"
+related_2_label: "Communiqué de presse"
+related_3_href: "/fr/fact-sheet/"
+related_3_label: "Fiche technique"
 ---
 
-## Embargo et fichiers
+## État et fichiers
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargo jusqu'à la sortie.</strong> Écrivez à press@beonux.com avant publication.</p>
+<p><strong class="callout-h">Brouillon.</strong> La version finale remplacera cette page au lancement. Écrivez à press@beonux.com avant publication.</p>
 </div>
 
-- [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (couverture Dusk, 2 pages)
+- [Guide des testeurs PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Parcours pratique
 
 Démarrez l'ISO Live dans une VM vierge ou un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
 
-1. Ouvrez Kitty avec **Super + Entrée** et Yazi avec **Super + E**.
-2. Ajoutez un navigateur, faites **Super + H** deux fois puis **Super + L** pour voir les largeurs stables.
-3. Faites **Super + A** et comparez Dusk et Porcelaine sur le même écran.
+1. Ouvrez Kitty avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
+2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.
+3. Faites **Super + Alt + Espace** et comparez Dusk et Porcelaine sur le même écran.
 4. Comparez une AppImage dans `~/Applications` avec un projet Distrobox.
 
 ## Mesurer ce qui compte

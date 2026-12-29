@@ -1,13 +1,13 @@
 # Présentation presse
 
-> Présentez Beonux OS en cinq écrans clairs, prêts en PDF paysage grand format.
+> Présentez Beonux OS en quelques écrans, prêts en PDF paysage grand format.
 
 ## Télécharger la présentation
 
-- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (thème Dusk, 6 slides)
+- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (A4 paysage, 6 pages)
 - [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
 
-## Plan en cinq slides
+## Le plan, écran par écran
 
 1. **Plus d'espace :** Posez un navigateur près d'un texte, ajoutez Kitty et revenez sans rétrécir vos fenêtres.
 2. **Un cœur stable :** Montrez EROFS fixe près de Btrfs, le noyau CachyOS et nos deux paliers CPU.

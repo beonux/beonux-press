@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,8 +107,8 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Fiche technique | Beonux Press"
-description: "Spécifications vérifiées de Beonux OS 0.0.1 : noyau, bureau, CPU et sécurité."
-keywords: "fiche technique beonux, erofs, dm-verity, niri, znver4"
+description: "Voyez sur quoi repose Beonux OS 0.0.1 : son bureau, son système en lecture seule, ses deux versions de processeur et les points à tester."
+keywords: "fiche technique beonux, erofs, dm-verity, scrolling windows, znver4"
 translation_key: "fact-sheet"
 headline: "Fiche technique"
 lead: "Vérifiez vite les faits clés de Beonux OS 0.0.1, ses profils CPU et sa sécurité."
@@ -131,17 +131,17 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/fact-sheet/b
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/faq/"
-related_1_label: "FAQ presse"
-related_2_href: "/fr/reviewers-guide/"
-related_2_label: "Guide des testeurs"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_1_href: "/fr/briefing-deck/"
+related_1_label: "Présentation presse"
+related_2_href: "/fr/faq/"
+related_2_label: "FAQ presse"
+related_3_href: "/fr/reviewers-guide/"
+related_3_label: "Guide des testeurs"
 ---
 
 ## Formats à télécharger
 
-- [Fiche technique PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) (couverture Porcelaine, 2 pages)
+- [Fiche technique PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) (A4, 1 page)
 - [Source LaTeX (.tex)](/downloads/files/beonux-v0.0.1-fact-sheet.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-fact-sheet.md)
 
 ## Le socle en bref
@@ -151,7 +151,7 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 | Domaine | Choix technique | Points à tester |
 | --- | --- | --- |
 | Cœur fixe | Arch, noyau CachyOS, EROFS + `dm-verity` `/usr`, Btrfs `/home` et `/var` | Montage verity actif, hash racine, LUKS2 |
-| Bureau fluide | Niri Wayland, Beonux Shell (Dusk & Porcelaine), Beonux Icons, Kitty, Yazi | Échelle écran, clavier, veille et reprise |
+| Bureau fluide | Notre gestionnaire de fenêtres sous Wayland, Beonux Shell (Dusk & Porcelaine), Beonux Icons, Kitty, Fichiers | Échelle écran, clavier, veille et reprise |
 | Vos apps | AppImages dans `~/Applications`, outils Arch dans Distrobox avec Podman | Chemins XDG et accès au dossier perso |
 
 ## Matériel et reprise
@@ -160,4 +160,4 @@ Nous livrons deux profils : `x86-64-v3` (PC Intel/AMD ; Mac Intel pas encore tes
 
 ## Vie privée et sécurité
 
-OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Le démarrage vise zéro port ouvert (`ss -tulnp`) sous pare-feu `nftables`. L'IA locale en option écoute juste sur `127.0.0.1:11434`.
+OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Le démarrage vise zéro port ouvert (`ss -tulnp`) sous pare-feu `nftables`. L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur.

@@ -1,6 +1,6 @@
 # Press FAQ
 
-> Direct answers to the five questions reporters and reviewers ask most about Beonux OS.
+> Direct answers to the questions reporters and reviewers ask most about Beonux OS.
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
 
@@ -14,11 +14,19 @@ Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store set
 
 ## Can I roll back an update?
 
-Beonux aims to boot your prior slot if a new update fails three times. `beonux-health.service` checks the greeter and core units before blessing the boot. Still keep separate backups of your own files.
+Yes. Beonux keeps the previous version beside the new one, and you can return to it. Keep a separate backup of your own files.
+
+## What is missing from 0.0.1?
+
+There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
+
+You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The installer and System Settings are in English only.
 
 ## Does Beonux phone home?
 
-First-login seeding runs offline with zero web calls. The optional local AI server binds strictly to loopback (`127.0.0.1:11434`). Always inspect both `ss -tulnp` and outbound traffic on your test host.
+First-login seeding runs offline. After that, the desktop asks time servers for the time, GitHub for updates and Open-Meteo for the weather. It can also contact Flathub for apps, location services, and music services for cover pictures.
+
+ The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 
 ## What does post-quantum mean here?
 

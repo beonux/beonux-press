@@ -1,14 +1,14 @@
 # Review Beonux OS 0.0.1
 
-**Embargoed until the release.** Contact press@beonux.com before publication.
+**Draft.** The final version replaces this one at launch. Contact press@beonux.com before publication.
 
 ## Start with the desktop
 
 Use the [live guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md) in a virtual machine without physical disks attached. Close the installer window. Confirming installation erases the selected disk.
 
-1. Start Kitty with **Super + Return**. Open Yazi with **Super + E**.
-2. Add a browser. Press **Super + H** twice, then **Super + L**. Point out which windows kept their width.
-3. Open the control centre with **Super + A**. Compare Dusk and Porcelain on the same display.
+1. Start Kitty with **Super + Enter**. Open Files with **Super + Alt + E**.
+2. Add a browser. Press **Super + Alt + Left** twice, then **Super + Alt + Right**. Check that each window kept its width.
+3. Open the control centre with **Super + Alt + Space**. Compare Dusk and Porcelain on the same display.
 4. On an installed test image, compare an AppImage with a project inside Distrobox. Record where each writes its settings.
 
 ## Measure what matters

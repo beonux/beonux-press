@@ -12,8 +12,6 @@
 
 \begin{document}
 \makebeonuxcover
-
-\beonuxsectiontag{BRAND \& LEGAL GUIDELINES}{IDENTITY}
 \section{Name \& Capitalization}
 \begin{itemize}
 \item \beonuxkey{Product / Organization:} \beonuxkey{Beonux} (or lowercase \beonuxcode{beonux} in CLI/repo identifiers such as \beonuxcode{beonux-core}, \beonuxcode{beonux-shell}).
@@ -27,28 +25,22 @@
 \end{itemize}
 \section{Official Colour Palette (Dusk \& Porcelain)}
 \vspace{4pt}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.34\linewidth}}
-\toprule
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.38\linewidth}}
 {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Token} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Hex} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Role} \\
 \midrule
-\beonuxkey{Dusk} & \beonuxcode{\#0D0D18} & Primary dark surface \& light-mode ink \\
-\beonuxkey{Porcelain} & \beonuxcode{\#F3F4F8} & Primary light surface \& dark-mode ink \\
-\beonuxkey{Periwinkle} & \beonuxcode{\#ACB2FF} & Dark-mode accent \\
-\beonuxkey{Indigo} & \beonuxcode{\#4349C8} & Light-mode accent \\
+\beonuxswatch{beonuxDusk}\beonuxkey{Dusk} & \beonuxcode{\#0D0D18} & Dark surface and light-mode ink \\
+\beonuxswatch{beonuxSurface}\beonuxkey{Porcelain} & \beonuxcode{\#F3F4F8} & Light surface and dark-mode ink \\
+\beonuxswatch{beonuxPeriwinkle}\beonuxkey{Periwinkle} & \beonuxcode{\#ACB2FF} & Dark-mode accent \\
+\beonuxswatch{beonuxIndigo}\beonuxkey{Indigo} & \beonuxcode{\#4349C8} & Light-mode accent \\
 \bottomrule
 \end{tabularx}
 \vspace{6pt}
 \section{Typography}
 Use Beonux Sans SemiBold for headlines. Use Beonux Sans Mono for commands and code. On the web, set titles at 40 px on desktop and 32 px on phones with −0.02 em tracking. Use Beonux Sans Regular for paragraphs and Medium for interface controls. The downloadable press kit includes the variable font and its SIL Open Font License.
 
-\section{Visual Specimens}
-\begin{beonuxrule}[COLOUR SWATCHES]
-\beonuxswatch{beonuxDusk}{Dusk}{\#0D0D18}\hspace{14pt}\beonuxswatch{beonuxSurface}{Porcelain}{\#F3F4F8}\hspace{14pt}\beonuxswatch{beonuxPeriwinkle}{Periwinkle}{\#ACB2FF}\hspace{14pt}\beonuxswatch{beonuxIndigo}{Indigo}{\#4349C8}
-\end{beonuxrule}
-\vspace{4pt}
 \begin{tabularx}{\linewidth}{XX}
-\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{../assets/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &
-\fcolorbox{beonuxHair}{white}{\parbox[c][24mm]{0.92\linewidth}{\centering\includegraphics[height=13mm]{../assets/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#FFFFFF)}}} \\
+\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{../assets/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &
+\fcolorbox{beonuxHair}{beonuxSurface}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{../assets/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F3F4F8)}}} \\
 \end{tabularx}
 
 \end{document}

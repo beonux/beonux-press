@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,7 +107,7 @@ cur_outreach: ""
 cur_downloads: " aria-current=\"page\""
 cur_contact: ""
 title: "Tous les fichiers (ZIP & PDF) | Beonux Press"
-description: "Archives ZIP du kit presse, PDF prêts à imprimer, sources TeX, beonux-press.cls et SHA256SUMS."
+description: "Prenez tout le dossier de presse Beonux en un ZIP, ou seulement les logos, les captures et les PDF. Vérifiez chaque fichier en SHA-256."
 keywords: "telecharger kit presse, zip, pdf, sha256sums"
 translation_key: "downloads"
 headline: "Tous les fichiers"
@@ -129,10 +129,10 @@ edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/scripts/pack
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/brand-assets/"
-related_1_label: "Logos & charte"
-related_2_href: "/fr/media-gallery/"
-related_2_label: "Captures & visuels"
+related_1_href: "/fr/media-gallery/"
+related_1_label: "Captures & visuels"
+related_2_href: "/fr/brand-assets/"
+related_2_label: "Logos & charte"
 related_3_href: "/fr/press-release/"
 related_3_label: "Communiqué de presse"
 ---
@@ -144,7 +144,7 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 | Archive | Contenu | Lien |
 | --- | --- | --- |
 | Kit presse complet | Logos, captures, fonds, 7 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
-| Pack logos | Symbole `b` pur et logotypes (Dusk + Porcelaine, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
+| Pack logos | Logo `b` et logotypes (Dusk + Porcelaine, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
 | Visuels et fonds | Captures bureau, boot Dusk/Porcelaine, fonds, GIF 4K | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
 | Pack documents | Les 7 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 

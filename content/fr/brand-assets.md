@@ -72,12 +72,12 @@ side_media: "Captures & visuels"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
-side_leadership: "À propos & direction"
+side_leadership: "Qui fait Beonux"
 side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,17 +107,17 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Logos & charte | Beonux Press"
-description: "Téléchargez le symbole b pur, le logotype Beonux et les couleurs Dusk et Porcelaine."
+description: "Téléchargez le symbole, les logotypes, les couleurs et la police de Beonux, avec des règles courtes pour écrire le nom et placer le logo."
 keywords: "logo beonux, charte, dusk porcelaine, symbole b"
 translation_key: "brand-assets"
 headline: "Logos & charte"
-lead: "Téléchargez les signes b purs, les logotypes et nos couleurs Dusk et Porcelaine pour vos articles."
+lead: "Téléchargez les logos b, les logotypes et nos couleurs Dusk et Porcelaine pour vos articles."
 crumb: "Logos & charte"
 group_label: "Visuels & marque"
 toc_1: "Modèles de logos"
 toc_1_id: "modeles-de-logos"
 toc_2: "Règles de nom et d'usage"
-toc_2_id: "regles-de-nom-et-dusage"
+toc_2_id: "regles-de-nom-et-d-usage"
 toc_3: "Palette officielle"
 toc_3_id: "palette-officielle"
 prev_href: "/fr/fact-sheet/"
@@ -143,13 +143,13 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
 
 <div class="press-grid">
   <div class="press-card">
-    <div class="press-specimen press-specimen-dusk"><img src="/images/beonux-symbol-white.svg" alt="Symbole b blanc pur sur fond Dusk" /></div>
-    <p class="press-cap"><strong>Symbole b pur (Dusk)</strong> — Sur fond sombre.</p>
+    <div class="press-specimen press-specimen-dusk"><img src="/images/beonux-symbol-white.svg" alt="Logo b blanc sur fond Dusk" /></div>
+    <p class="press-cap"><strong>Logo b (Dusk)</strong> — Sur fond sombre.</p>
     <p class="press-links"><a href="/images/beonux-symbol-white.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
-    <div class="press-specimen press-specimen-porcelain"><img src="/images/beonux-symbol-black.svg" alt="Symbole b sombre pur sur fond Porcelaine" /></div>
-    <p class="press-cap"><strong>Symbole b pur (Porcelaine)</strong> — Sur fond clair.</p>
+    <div class="press-specimen press-specimen-porcelain"><img src="/images/beonux-symbol-black.svg" alt="Logo b sombre sur fond Porcelaine" /></div>
+    <p class="press-cap"><strong>Logo b (Porcelaine)</strong> — Sur fond clair.</p>
     <p class="press-links"><a href="/images/beonux-symbol-black.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
@@ -168,7 +168,7 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
 
 Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N'écrivez jamais `BeoNux` ni `BEONUX`.
 
-Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
+Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
 
 ## Palette officielle
 
@@ -181,7 +181,7 @@ Utilisez toujours le **symbole b pur** sans cercle, sans badge et sans ombre. Ga
 
 ## Beonux Sans
 
-Beonux Sans habille les menus, les titres et les guides. Choisissez Regular (400) pour un paragraphe et SemiBold (600) pour un titre. La taille optique adapte le dessin à la taille du texte.
+Beonux Sans sert à la lecture et aux menus. Choisissez Regular (400) pour un paragraphe et SemiBold (600) pour un intertitre. Les grands titres utilisent Beonux Display. La taille optique adapte le dessin à la taille du texte.
 
 [Télécharger Beonux Sans](/fonts/beonux-sans.ttf) · [Italique](/fonts/beonux-sans-italic.ttf) · [Licence](/fonts/OFL-Beonux-Sans.txt)
 

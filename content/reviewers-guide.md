@@ -72,12 +72,12 @@ side_media: "Screenshots & b-roll"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
-side_leadership: "About & leadership"
+side_leadership: "Who makes Beonux"
 side_outreach: "Launch schedule"
 side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS Dusk desktop and launcher."
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
@@ -107,15 +107,15 @@ cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Reviewer's Guide | Beonux Press"
-description: "Embargoed hands-on testing route and benchmark checklist for Beonux OS 0.0.1."
-keywords: "beonux reviewers guide, embargo, linux review checklist"
+description: "Follow a short route to test Beonux OS 0.0.1 on your own computer, and see what to measure and write down before you publish."
+keywords: "beonux reviewers guide, draft, linux review checklist"
 translation_key: "reviewers-guide"
 headline: "Reviewer's guide"
-lead: "Follow our embargoed evaluation route to test Niri, themes, AppImages, Distrobox, and cold boot times."
+lead: "Four things to try and three starts to time. Publish what you measure, not what we hope for."
 crumb: "Reviewer's guide"
 group_label: "Reviewers & facts"
-toc_1: "Embargo and downloads"
-toc_1_id: "embargo-and-downloads"
+toc_1: "Status and downloads"
+toc_1_id: "status-and-downloads"
 toc_2: "Hands-on test route"
 toc_2_id: "hands-on-test-route"
 toc_3: "Measure what matters"
@@ -131,28 +131,28 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/press-release/"
 related_1_label: "Press release"
-related_2_href: "/outreach/"
-related_2_label: "Launch schedule"
-related_3_href: "/briefing-deck/"
-related_3_label: "Briefing deck"
+related_2_href: "/faq/"
+related_2_label: "Press FAQ"
+related_3_href: "/outreach/"
+related_3_label: "Launch schedule"
 ---
 
-## Embargo and downloads
+## Status and downloads
 
 <div class="callout callout-caution" role="note">
-<p><strong class="callout-h">Embargoed until the release.</strong> Email press@beonux.com before publication.</p>
+<p><strong class="callout-h">Draft.</strong> The final version replaces this page at launch. Email press@beonux.com before publication.</p>
 </div>
 
-- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (Dusk cover, 2 pages)
+- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Hands-on test route
 
 Boot the Live ISO in a clean VM or on spare bare metal. Close the installer unless you plan to wipe the chosen disk.
 
-1. Open Kitty with **Super + Return** and Yazi with **Super + E**.
-2. Add a browser, press **Super + H** twice, then **Super + L** to watch windows hold their width.
-3. Press **Super + A** and compare Dusk and Porcelain on the same screen.
+1. Open Kitty with **Super + Enter** and Files with **Super + Alt + E**.
+2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.
+3. Press **Super + Alt + Space** and compare Dusk and Porcelain on the same screen.
 4. Compare an AppImage in `~/Applications` with an Arch Distrobox project and check where each writes settings.
 
 ## Measure what matters

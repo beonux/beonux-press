@@ -3,7 +3,7 @@
 \documentclass[dusk,landscape]{beonux-press}
 
 \beonuxTitle{Beonux Briefing}
-\beonuxSubtitle{Five-part widescreen press walkthrough covering Niri, the read-only core, Dusk and Porcelain, AppImages, and verifiable evidence.}
+\beonuxSubtitle{Five-part widescreen press walkthrough covering scrolling windows, the read-only core, Dusk and Porcelain, AppImages, and verifiable evidence.}
 \beonuxVersion{0.0.1}
 \beonuxDate{December 2026}
 \beonuxKicker{GUIDED BRIEFING DECK}
@@ -13,21 +13,23 @@
 \begin{document}
 \makebeonuxcover
 \beonuxslide{GUIDED BRIEFING DECK}{SLIDE 01}{1. Leave a little more room}
-\begin{center}\includegraphics[width=0.56\linewidth]{../assets/screen-desktop.jpg}\end{center}
-Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Niri keeps each window's size.
+\beonuxslidepicture{../assets/screen-desktop.jpg}
+Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Beonux keeps each window's size.
 
 \beonuxslide{GUIDED BRIEFING DECK}{SLIDE 02}{2. Keep the core steady}
+\beonuxslidepicture{../assets/wallpaper-dark.jpg}
 Show the read-only system image beside a writable home folder. Explain the role of the CachyOS kernel and the two featured CPU profiles. Label A/B recovery as a design under test.
 
 \beonuxslide{GUIDED BRIEFING DECK}{SLIDE 03}{3. Work in your own light}
-\begin{center}\includegraphics[width=0.56\linewidth]{../assets/screen-launcher.jpg}\end{center}
+\beonuxslidepicture{../assets/screen-launcher.jpg}
 Open the launcher and control centre. Switch from Dusk to Porcelain. Show how the same icons guide you in both.
 
 \beonuxslide{GUIDED BRIEFING DECK}{SLIDE 04}{4. Bring your tools}
-\begin{center}\includegraphics[width=0.56\linewidth]{../assets/screen-files.jpg}\end{center}
+\beonuxslidepicture{../assets/screen-files.jpg}
 Show an AppImage in the home folder and an Arch project in Distrobox. Explain which files each can reach.
 
 \beonuxslide{GUIDED BRIEFING DECK}{SLIDE 05}{5. Show the evidence}
+\beonuxslidepicture{../assets/wallpaper-dark.jpg}
 Identify the negotiated SSH key exchange on a test connection. Share \beonuxkey{measured results} separately from targets.
 
 \end{document}

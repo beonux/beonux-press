@@ -130,7 +130,7 @@
     }
     var out = [];
     for (var key in score) {
-      var c = ex.typed.length ? (cover[key] || 0) / ex.typed.length : 0;
+      var c = (cover[key] || 0) / ex.typed.length;
       out.push({ s: +key, score: score[key] * (0.5 + 0.5 * c), cover: c });
     }
     out.sort(function (a, b) { return b.score - a.score; });
@@ -315,7 +315,7 @@
       if (target) { e.preventDefault(); window.location.href = target.href; }
       else if (input.value.trim()) { e.preventDefault(); ask = true; render(input.value); }
     } else if (e.key === "Escape") {
-      if (!panel.hidden) { close(); e.stopPropagation(); }
+      if (!panel.hidden) { close(); e.preventDefault(); e.stopPropagation(); }
       else { input.value = ""; ask = false; input.blur(); }
     }
   });
