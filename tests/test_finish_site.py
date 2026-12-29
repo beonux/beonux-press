@@ -19,7 +19,7 @@ SPEC.loader.exec_module(tool)
 class TestNameHeadings(unittest.TestCase):
     """How headings get their names."""
 
-    def test_names(self) -> None:
+    def test_each_heading_gets_one_name_of_its_own(self) -> None:
         """A heading gets the name that search uses. A name that is there stays, and none is given twice."""
         page = tool.name_headings(
             '<h2>Où démarrer ?</h2><h3 class="x">A <b>B</b></h3><h2 id="own">C</h2><h2>A B</h2><h2>?</h2>'
@@ -29,7 +29,7 @@ class TestNameHeadings(unittest.TestCase):
             '<h2 id="ou-demarrer">Où démarrer ?</h2><h3 class="x" id="a-b">A <b>B</b></h3><h2 id="own">C</h2><h2>A B</h2><h2>?</h2>',
         )
 
-    def test_addresses(self) -> None:
+    def test_translations_and_maps_give_the_short_address(self) -> None:
         """Translations and site maps give the short address, and the page for lost visitors is not listed."""
         self.assertEqual(
             tool.tidy_page(
@@ -66,7 +66,7 @@ class TestNameHeadings(unittest.TestCase):
             with self.assertRaises(AttributeError):
                 tool.size_pictures('<img src="/images/d.txt">', Path(folder))
 
-    def test_target(self) -> None:
+    def test_a_link_is_read_from_the_page_it_is_on(self) -> None:
         """A link is read from the page it is on."""
         self.assertEqual(tool.target("/fr/apps/", "#x"), ("/fr/apps", "x"))
         self.assertEqual(
@@ -95,7 +95,7 @@ class TestSite(unittest.TestCase):
             ):
                 return tool.main(), words.getvalue()
 
-    def test_good_links(self) -> None:
+    def test_links_that_lead_somewhere_pass(self) -> None:
         """Links to a page, a section, a file and another site pass."""
         links = '<a href="/a/#one"></a><a class="k" href="a/"></a><a href="llms.txt"></a><a href="https://x.org/#z"></a><a href="mailto:a@b.c"></a>'
         self.assertEqual(
@@ -103,14 +103,14 @@ class TestSite(unittest.TestCase):
             (0, "[links] 2 pages, 0 links inside the site lead nowhere\n"),
         )
 
-    def test_broken_links(self) -> None:
+    def test_a_link_that_leads_nowhere_fails_and_is_named(self) -> None:
         """A link to a missing section or page fails, and is named."""
         code, words = self.run_on('<a href="/a/#two"></a><a href="/b/"></a>')
         self.assertEqual(code, 1)
         self.assertIn("/: /a/#two leads to no section", words)
         self.assertIn("/: /b/ leads to no page", words)
 
-    def test_no_site(self) -> None:
+    def test_the_site_check_fails_on_an_empty_folder(self) -> None:
         """An empty folder is a fault, not a pass."""
         with (
             tempfile.TemporaryDirectory() as folder,
@@ -119,7 +119,7 @@ class TestSite(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(tool.main(), 1)
 
-    def test_as_a_program(self) -> None:
+    def test_the_finishing_program_started_by_name_fails_on_an_empty_folder(self) -> None:
         """Run by its name, it returns a fault for a folder without pages."""
         with tempfile.TemporaryDirectory() as folder:
             run = subprocess.run([sys.executable, PROGRAM, folder], capture_output=True, check=False)

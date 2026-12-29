@@ -68,7 +68,7 @@ class TestTouch(unittest.TestCase):
             code, report = self.run_check({"": GOOD})
         self.assertEqual((code, "was not found" in report), (1, True))
 
-    def test_the_command_ends_with_the_answer(self):
+    def test_the_touch_command_exits_with_its_result(self):
         """Started by name, as the Makefile does, an empty folder is its exit status."""
         run = subprocess.run([sys.executable, str(ROOT / "scripts/check_touch.py"), str(folder(self))],
                              capture_output=True, text=True, check=False)

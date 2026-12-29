@@ -13,7 +13,7 @@ SHEET = (210, 297)
 class TestPaper(unittest.TestCase):
     """The sheet, its margins and what stays off it."""
 
-    def test_golden_page(self) -> None:
+    def test_text_and_margins_follow_the_golden_ratio(self) -> None:
         """Text block and margins follow the golden ratio on an A4 sheet."""
         found = re.search(r"@page \{\s*size: A4 portrait;\s*margin: ([\d.]+)mm ([\d.]+)mm ([\d.]+)mm;", CSS)
         self.assertIsNotNone(found)
@@ -40,7 +40,7 @@ class TestDocuments(unittest.TestCase):
     """The PDF documents and what the pages say of them."""
 
     @unittest.skipUnless(shutil.which("pdfinfo"), "pdfinfo is not here")
-    def test_sheets(self) -> None:
+    def test_each_document_is_a4_with_the_pages_its_web_page_names(self) -> None:
         """Every document is A4, and has the pages its web page names."""
         said = {}
         for page in (ROOT / "content").rglob("*.md"):

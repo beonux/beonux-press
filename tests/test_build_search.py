@@ -29,7 +29,7 @@ locales = ["en", "fr"]
 class TestText(unittest.TestCase):
     """How words, prose and headings are taken from a page."""
 
-    def test_terms(self) -> None:
+    def test_accents_endings_and_stop_words_do_not_matter(self) -> None:
         """Accents, endings, stop words and single letters do not matter, and digits stay."""
         self.assertEqual(tool.terms("The Configurations, configured: a 7 b", "en"), ["configurat", "configur", "7"])
         self.assertEqual(tool.terms("Les mises à jour chiffrées", "fr"), ["mis", "jour", "chiffr"])
@@ -37,7 +37,7 @@ class TestText(unittest.TestCase):
         self.assertEqual(tool.stem("bed", "en"), "bed")
         self.assertEqual(tool.slugify("Où démarrer ?"), "ou-demarrer")
 
-    def test_plain(self) -> None:
+    def test_plain_text_keeps_what_a_person_reads(self) -> None:
         """Markup goes, and what a person reads stays."""
         self.assertEqual(
             tool.plain(
@@ -47,7 +47,7 @@ class TestText(unittest.TestCase):
             "Read this page.\none\ntwo\nKey: Use.\na: b.\nSize: Big.",
         )
 
-    def test_sections(self) -> None:
+    def test_a_page_is_cut_at_its_headings(self) -> None:
         """A page is cut at its headings, in Markdown and in HTML."""
         meta = {"headline": "Page", "lead": "Lead."}
         body = 'Start.\n## Set Up\nOne.\n<h3 id="api" class="x">The <b>API</b></h3>\nTwo.\n'
@@ -67,7 +67,7 @@ class TestText(unittest.TestCase):
         self.assertEqual([section["t"] for section in found], ["Page"])
         self.assertEqual(tool.plain(found[0]["md"]), "Run it.\nDone.")
 
-    def test_markdown_copy(self) -> None:
+    def test_the_copy_for_agents_has_markdown_for_html(self) -> None:
         """The copy for agents has Markdown where the page has HTML."""
         body = (
             '<div class="x"><h2 id="a">Keys</h2>\n<p class="code-cap">Shell</p>\n'
@@ -86,7 +86,7 @@ class TestText(unittest.TestCase):
 class TestWords(unittest.TestCase):
     """Words that a search also tries."""
 
-    def test_neighbours(self) -> None:
+    def test_words_that_keep_sharing_sections_are_near(self) -> None:
         """Words that keep sharing sections are near; a word seen once, or a number, is not."""
         parts = [Counter(words.split()) for words in
                  ("boot disk image 7", "boot disk image 7", "wine glass red", "wine glass red", "once")]
@@ -96,18 +96,18 @@ class TestWords(unittest.TestCase):
             "glass": ["red", "wine"], "red": ["glass", "wine"], "wine": ["glass", "red"],
         })
 
-    def test_uneven_neighbours(self) -> None:
+    def test_nearness_counts_the_same_from_both_sides(self) -> None:
         """Two words are near when they share a third one, and it counts the same from both sides."""
         parts = [Counter(words.split()) for words in ("a b c", "a b c", "a b", "a d", "a d", "e", "e", "f")]
         # b and c each share more with a than with each other. d is only ever beside a, and e is alone.
         self.assertEqual(tool.neighbours(parts), {"a": ["b", "c"], "b": ["a"], "c": ["a"]})
 
-    def test_words_together_once(self) -> None:
+    def test_words_that_share_one_section_are_not_near(self) -> None:
         """One shared section is too little to call two words near."""
         parts = [Counter(words.split()) for words in ("a b c", "a b", "c", "d", "d")]
         self.assertEqual(tool.neighbours(parts), {})
 
-    def test_synonyms(self) -> None:
+    def test_only_other_words_of_the_pages_are_offered_as_synonyms(self) -> None:
         """Only words that are on a page are offered, and never the word itself."""
         found = tool.synonyms("en", {"remov", "delet"})
         self.assertEqual(found, {"delet": ["remov"], "remov": ["delet"]})
@@ -154,7 +154,7 @@ class TestBuild(unittest.TestCase):
         """Read one file of the site."""
         return (self.home / name).read_text(encoding="utf-8")
 
-    def test_index(self) -> None:
+    def test_a_heading_weighs_more_than_text_and_code(self) -> None:
         """Each section has its words, and a heading weighs more than text and code."""
         self.assertEqual(self.run_main()[0], 0)
         index = json.loads(self.read("assets/search-en.json"))
@@ -167,7 +167,7 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(index["post"]["lsblk"], [1, 0.3])
         self.assertEqual(json.loads(self.read("assets/search-fr.json"))["lang"], "fr")
 
-    def test_related_pages(self) -> None:
+    def test_the_closest_page_is_related_first_and_once(self) -> None:
         """The closest page comes first, by its short name when it has one, and only once."""
         self.run_main()
         self.run_main()
@@ -177,7 +177,7 @@ class TestBuild(unittest.TestCase):
         self.assertIn('_label: "Glasses"', self.read("content/delta.md"))
         self.assertNotIn("related_", self.read("content/404.md"))
 
-    def test_copies(self) -> None:
+    def test_agents_get_a_list_of_pages_and_a_copy_of_each(self) -> None:
         """Agents get a list of pages by group, one file with all, and a copy of each page."""
         self.run_main()
         llms = self.read("assets/_root/llms.txt")
@@ -187,7 +187,7 @@ class TestBuild(unittest.TestCase):
         self.assertTrue(self.read("assets/_root/fr/alpha.md").startswith("# Installer le disque\n"))
         self.assertFalse((self.home / "assets/_root/404.md").exists())
 
-    def test_check(self) -> None:
+    def test_a_check_names_old_files_and_changes_nothing(self) -> None:
         """A check changes nothing, names what is old, and tells how to mend it."""
         status, _, said = self.run_main("--check")
         self.assertEqual(status, 1)
@@ -200,7 +200,7 @@ class TestBuild(unittest.TestCase):
         self.assertEqual((status, said), (0, ""))
         self.assertRegex(text, r"file\(s\) checked, 0 changed")
 
-    def test_order(self) -> None:
+    def test_pages_keep_the_reading_order_of_the_repository(self) -> None:
         """Pages keep the reading order of this repository, and others come last."""
         with mock.patch.object(tool, "CONTENT", ROOT / "content"):
             keys = [page[1]["translation_key"] for page in tool.pages_of("en", "en")]

@@ -164,15 +164,15 @@ def convert_inline(text: str) -> str:
         return f"@@TOK{idx}@@"
 
     # 1. Inline code
-    def repl_code(m: re.Match[str]) -> str:
-        """Function `repl_code`."""
+    def tex_code(m: re.Match[str]) -> str:
+        """Set a piece of code in LaTeX."""
         return stash(r"\beonuxcode{" + tex_escape(m.group(1)) + "}")
 
-    work = re.sub(r"`([^`]+)`", repl_code, text)
+    work = re.sub(r"`([^`]+)`", tex_code, text)
 
     # 2. Markdown links [label](url)
-    def repl_link(m: re.Match[str]) -> str:
-        """Function `repl_link`."""
+    def tex_link(m: re.Match[str]) -> str:
+        """Set a link in LaTeX."""
         label = tex_escape(m.group(1))
         url = m.group(2)
         if url.startswith(("http://", "https://", "mailto:")):
@@ -181,31 +181,31 @@ def convert_inline(text: str) -> str:
         # Relative repo link -> display cleanly as bold reference
         return stash(r"\beonuxkey{" + label + "}")
 
-    work = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, work)
+    work = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", tex_link, work)
 
     # 3. Bare emails like press@beonux.com
-    def repl_email(m: re.Match[str]) -> str:
-        """Function `repl_email`."""
+    def tex_email(m: re.Match[str]) -> str:
+        """Set an email address in LaTeX."""
         addr = m.group(0)
         return stash(r"\href{mailto:" + addr + "}{" + tex_escape(addr) + "}")
 
-    work = re.sub(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", repl_email, work)
+    work = re.sub(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", tex_email, work)
 
     # 4. Bold **...**
-    def repl_bold(m: re.Match[str]) -> str:
-        """Function `repl_bold`."""
+    def tex_bold(m: re.Match[str]) -> str:
+        """Set bold words in LaTeX."""
         inner = m.group(1)
         # Re-expand tokens inside bold if any
         return stash(r"\beonuxkey{" + tex_escape(inner) + "}")
 
-    work = re.sub(r"\*\*([^*]+)\*\*", repl_bold, work)
+    work = re.sub(r"\*\*([^*]+)\*\*", tex_bold, work)
 
     # 5. Italic *...*
-    def repl_italic(m: re.Match[str]) -> str:
-        """Function `repl_italic`."""
+    def tex_italic(m: re.Match[str]) -> str:
+        """Set italic words in LaTeX."""
         return stash(r"\emph{" + tex_escape(m.group(1)) + "}")
 
-    work = re.sub(r"\*([^*]+)\*", repl_italic, work)
+    work = re.sub(r"\*([^*]+)\*", tex_italic, work)
 
     # Escape remaining plain text
     work = tex_escape(work)

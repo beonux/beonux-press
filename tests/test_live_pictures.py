@@ -68,11 +68,11 @@ class TestLivePictures(unittest.TestCase):
                 status = tool.main(str(self.site))
         return status, said.getvalue()
 
-    def test_all_online(self) -> None:
+    def test_a_site_with_every_picture_online_passes(self) -> None:
         """A site whose pictures are online passes, and each is asked for once."""
         self.assertEqual(self.check("a.webp", "a.webp", "b.webp"), (0, "2 pictures and films, 0 not online\n"))
 
-    def test_missing(self) -> None:
+    def test_a_lost_picture_or_a_page_in_its_place_is_named(self) -> None:
         """A picture that is not there, or that is a page, stops the site and is named."""
         status, said = self.check("a.webp", "lost.webp", "page.webp")
         self.assertEqual(status, 1)
@@ -80,7 +80,7 @@ class TestLivePictures(unittest.TestCase):
         self.assertIn("page.webp: answers with text", said)
         self.assertIn("3 pictures and films, 2 not online", said)
 
-    def test_busy(self) -> None:
+    def test_a_busy_server_is_asked_again_but_not_for_ever(self) -> None:
         """A busy server is asked again after the time it names, and not for ever."""
         Server.busy = 2
         self.assertEqual(self.check("busy.webp")[0], 0)
@@ -88,17 +88,17 @@ class TestLivePictures(unittest.TestCase):
         Server.busy = 4
         self.assertIn("busy.webp: 429", self.check("busy.webp")[1])
 
-    def test_no_server(self) -> None:
+    def test_a_server_that_does_not_answer_is_a_fault(self) -> None:
         """A server that does not answer is a fault."""
         with mock.patch.object(tool.urllib.request, "urlopen", side_effect=OSError("no way there")):
             self.assertIn("no way there", self.check("a.webp")[1])
 
-    def test_empty(self) -> None:
+    def test_a_folder_without_pictures_fails(self) -> None:
         """A folder without pictures was not built, so nothing is proved."""
         done = subprocess.run([sys.executable, PROGRAM, self.site], capture_output=True, text=True, check=False)
         self.assertEqual((done.returncode, done.stdout), (1, "0 pictures and films, 0 not online\n"))
 
-    def test_addresses(self) -> None:
+    def test_picture_addresses_are_found_and_page_links_are_not(self) -> None:
         """Addresses are found in a list of sizes, in a style and in a script, and links to pages are not."""
         one = "https://cloudcdn.pro/a/x-800-0.0.1.webp"
         self.site.joinpath("a.html").write_text(f'srcset="{one} 800w, https://cloudcdn.pro/a/y.webp 1600w"')
