@@ -55,6 +55,11 @@ test: check
 	fi
 	@echo "[test] beonux-press tests passed."
 
+# Not part of check: the pictures go online with the release.
+.PHONY: live-pictures
+live-pictures: site
+	@python3 tools/live_pictures.py public
+
 clean:
 	@rm -rf public
 
