@@ -19,20 +19,20 @@ DIGEST = "a" * 64
 class TestFuzzTargets(unittest.TestCase):
     """Each target accepts good and bad input, and raises when a promise is broken."""
 
-    def test_saved_inputs(self) -> None:
+    def test_saved_and_broken_inputs_pass_the_telemetry_target(self) -> None:
         """Every saved input of the telemetry target passes, and so does a broken one."""
         seeds = sorted((ROOT / "fuzz/corpus/observability_and_config").iterdir())
         self.assertGreaterEqual(len(seeds), 2)
         for data in [*(seed.read_bytes() for seed in seeds), b"[1]", b"\xff{"]:
             telemetry.check(data)
 
-    def test_telemetry_alarm(self) -> None:
+    def test_a_reader_that_lets_another_format_through_is_caught(self) -> None:
         """A reader that lets another format through is caught."""
         with mock.patch.object(telemetry.observability, "parse_telemetry_json", return_value={"schema": "other"}):
             with self.assertRaisesRegex(ValueError, "schema invariant"):
                 telemetry.check(b"{}")
 
-    def test_words_alarms(self) -> None:
+    def test_broken_promises_about_languages_and_lists_are_caught(self) -> None:
         """Each broken promise about languages and file lists is caught."""
         for name, wrong, alarm in (
             ("resolve_locale", "xx", "unexpected locale: xx"),
@@ -44,7 +44,7 @@ class TestFuzzTargets(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, alarm):
                     words.check(b"fr")
 
-    def test_start(self) -> None:
+    def test_a_target_runs_only_with_the_fuzzer(self) -> None:
         """With the fuzzer there, a target hands it the check; without it, it ends quietly."""
         for target in (words, telemetry):
             fuzzer = types.ModuleType("atheris")
@@ -58,7 +58,7 @@ class TestFuzzTargets(unittest.TestCase):
                     importlib.reload(target).main()
                 fuzzer.Fuzz.assert_called_once_with()
 
-    def test_programs_start(self) -> None:
+    def test_a_target_without_the_fuzzer_ends_quietly(self) -> None:
         """Each target started by itself, without the fuzzer, ends well and says nothing."""
         for target in (words, telemetry):
             block = "import runpy, sys; sys.modules['atheris'] = None; runpy.run_path(sys.argv[1], run_name='__main__')"

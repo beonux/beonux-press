@@ -10,7 +10,7 @@ LAYOUTS = Path(__file__).resolve().parents[1] / "_layouts"
 class TestFolds(unittest.TestCase):
     """Both lists come open, and only a narrow screen with scripts hides them until main.js has set them."""
 
-    def test_both_lists_come_open(self) -> None:
+    def test_both_lists_are_open_without_scripts(self) -> None:
         """Without scripts nobody could open them on a wide screen, where their title is hidden."""
         folds = re.findall(r'<details class="[^"]*\bfold"[^>]*>', (LAYOUTS / "doc.html").read_text(encoding="utf-8"))
         self.assertEqual(len(folds), 2)

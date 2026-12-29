@@ -16,11 +16,11 @@ class NameTests(unittest.TestCase):
         """What the check says about a repository."""
         return subprocess.run([sys.executable, CHECK], cwd=folder, capture_output=True, text=True, check=False).stderr
 
-    def test_the_pages_here(self):
+    def test_every_page_here_writes_the_name_right(self):
         """Every page of this repository is right."""
         self.assertEqual(self.answer(CHECK.parents[1]), "")
 
-    def test_a_wrong_page(self):
+    def test_a_wrong_name_is_found_but_not_in_code_or_agent_rules(self):
         """Code and rules for agents are left alone."""
         with tempfile.TemporaryDirectory() as folder:
             page = "Beonux\n`beonux` is a command.\n\nStart beonux now.\n"

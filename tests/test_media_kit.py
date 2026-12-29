@@ -46,7 +46,7 @@ class TestMediaKit(unittest.TestCase):
         with zipfile.ZipFile(self.out / f"beonux-{name}-0.0.1.zip") as archive:
             return {entry: archive.read(entry).decode("utf-8") for entry in archive.namelist()}
 
-    def test_archives(self) -> None:
+    def test_each_archive_has_its_files_and_the_full_kit_has_all(self) -> None:
         """Each archive has its files, and the full kit has them all."""
         logos, pictures = self.contents("logos"), self.contents("screenshots")
         self.assertEqual(sorted(logos.values()), sorted(name for _, name in tool.LOGOS))
@@ -59,12 +59,12 @@ class TestMediaKit(unittest.TestCase):
         self.assertEqual(set(kit.values()), {*logos.values(), *pictures.values(), *documents.values(), *FONTS})
         self.assertEqual({name.split("/")[0] for name in kit}, {"Beonux media resources"})
 
-    def test_single_files(self) -> None:
+    def test_each_document_can_be_fetched_by_itself(self) -> None:
         """Each document can also be fetched by itself."""
         names = {path.name for path in (self.out / "files").iterdir()}
         self.assertEqual(names, {"beonux-press.cls", *(Path(name).name for name in DOCUMENTS)})
 
-    def test_checksums(self) -> None:
+    def test_every_archive_and_pdf_has_a_right_checksum(self) -> None:
         """Every archive and PDF has a checksum that is right."""
         lines = (self.out / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lines), 4 + len(tool.DOCS))

@@ -49,7 +49,7 @@ class TestLayout(unittest.TestCase):
                                          "desktop": (route, 1440, 900, False, True)} for route in routes})
         self.assertEqual(started, ["chrome"] * 2)
 
-    def test_no_browser_is_a_failure(self):
+    def test_a_layout_check_without_chrome_fails(self):
         """A layout that nobody looked at has not passed."""
         with mock.patch.object(tool, "find_browser", return_value=None), self.assertRaisesRegex(SystemExit, "no Chrome found"):
             tool.run_browser_checks(folder(self), ["/"])

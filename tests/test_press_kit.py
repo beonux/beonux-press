@@ -24,8 +24,8 @@ ARTIFACTS = [
 
 class TestBeonuxPressKit(unittest.TestCase):
     """Class `TestBeonuxPressKit`."""
-    def test_cls_defines_beonux_tokens_and_macros(self) -> None:
-        """Function `test_cls_defines_beonux_tokens_and_macros`."""
+    def test_the_latex_class_defines_the_beonux_colours_and_boxes(self) -> None:
+        """The documents rely on these names."""
         cls_text = (ROOT / "tex/beonux-press.cls").read_text(encoding="utf-8")
         for token in (
             r"\ProvidesClass{beonux-press}",
@@ -39,8 +39,8 @@ class TestBeonuxPressKit(unittest.TestCase):
         ):
             self.assertIn(token, cls_text)
 
-    def test_every_document_ships_md_tex_and_pdf(self) -> None:
-        """Function `test_every_document_ships_md_tex_and_pdf`."""
+    def test_every_document_ships_as_markdown_latex_and_pdf(self) -> None:
+        """Each has its three files, and the PDF is a real one."""
         for base in ARTIFACTS:
             for ext in (".md", ".tex", ".pdf"):
                 path = ROOT / f"{base}{ext}"
@@ -54,21 +54,21 @@ class TestBeonuxPressKit(unittest.TestCase):
                 self.assertIn("Pages:", info)
                 self.assertIn("Author:", info)
 
-    def test_no_stale_latex_auxiliary_files(self) -> None:
-        """Function `test_no_stale_latex_auxiliary_files`."""
+    def test_no_latex_working_files_are_left(self) -> None:
+        """A build cleans up after itself."""
         for ext in ("*.aux", "*.log", "*.out", "*.toc", "*.fls", "*.fdb_latexmk"):
             found = list(ROOT.rglob(ext))
             self.assertEqual(found, [], f"Found leftover TeX build files: {found}")
 
-    def test_canonical_plain_b_marks_have_no_circle(self) -> None:
-        """Function `test_canonical_plain_b_marks_have_no_circle`."""
+    def test_the_plain_b_marks_have_no_circle(self) -> None:
+        """The black and the white mark are a plain b."""
         for name in ("beonux-symbol-white.svg", "beonux-symbol-black.svg"):
             svg = (ROOT / "assets" / name).read_text(encoding="utf-8")
             self.assertNotIn("<circle", svg)
             self.assertIn("<path", svg)
 
-    def test_build_docs_check_passes(self) -> None:
-        """Function `test_build_docs_check_passes`."""
+    def test_the_documents_pass_their_own_check(self) -> None:
+        """The program started by itself accepts the documents here."""
         res = subprocess.run(
             ["python3", str(ROOT / "scripts/build-docs.py"), "--check"],
             cwd=str(ROOT),
@@ -78,8 +78,8 @@ class TestBeonuxPressKit(unittest.TestCase):
         )
         self.assertIn("[build-docs] OK:", res.stdout)
 
-    def test_media_site_config_and_bilingual_content(self) -> None:
-        """Function `test_media_site_config_and_bilingual_content`."""
+    def test_the_press_site_has_its_address_and_pages_in_both_languages(self) -> None:
+        """The address, the search index and the main pages, in English and French."""
         import json
         import tomllib
 

@@ -109,11 +109,11 @@ class TestGate(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("never run: [", said)
 
-    def test_no_browser_is_a_failure(self):
+    def test_coverage_without_chrome_fails(self):
         """Without Chrome nothing was measured, so nothing passes."""
         self.assertEqual(self.run_gate(1, browser=None), (1, "[browser coverage] FAIL: no Chrome found\n"))
 
-    def test_the_command_ends_with_the_answer(self):
+    def test_the_coverage_command_exits_with_its_result(self):
         """Started by name, as the Makefile does, a failure is its exit status."""
         with mock.patch("devtools.find_browser", return_value=None), contextlib.redirect_stdout(io.StringIO()), \
                 self.assertRaises(SystemExit) as end:

@@ -39,14 +39,14 @@ class TestLatex(unittest.TestCase):
         """The LaTeX for this text in a plain document."""
         return tool.markdown_to_tex_body(text, replace(PLAIN, **more))
 
-    def test_escape(self) -> None:
+    def test_latex_signs_print_as_themselves(self) -> None:
         """Every sign with a meaning in LaTeX is written so that it prints as itself."""
         self.assertEqual(tool.tex_escape("50% & $5 #1 a_b {c}"), r"50\% \& \$5 \#1 a\_b \{c\}")
         self.assertEqual(tool.tex_escape(r"C:\new ~^"), r"C:\textbackslash{}new \textasciitilde{}\textasciicircum{}")
         self.assertEqual(tool.tex_escape("a\N{EM DASH}b–c · “d” ‘e’ → 2×"),
                          r"a---b--c \beonuxdot{} ``d'' `e' \beonuxarrow{} 2\beonuxtimes{}")
 
-    def test_inline(self) -> None:
+    def test_inline_marks_become_latex_also_inside_each_other(self) -> None:
         """Code, links, addresses, bold and italic text, also inside each other."""
         for text, expected in (
             ("plain", "plain"),
@@ -59,7 +59,7 @@ class TestLatex(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(tool.convert_inline(text), expected)
 
-    def test_table(self) -> None:
+    def test_table_rows_keep_the_number_of_columns_of_the_first(self) -> None:
         """Rows keep the number of columns of the first one."""
         got = tool.render_table(["| Key | Use |", "| :-- | --- |", "| a | b | c |", "| d |"])
         self.assertIn(r"p{0.28\linewidth}", got)
@@ -68,7 +68,7 @@ class TestLatex(unittest.TestCase):
         self.assertEqual(tool.render_table(["| a | b | c | d |"]).count("arraybackslash}X"), 4)
         self.assertEqual(tool.render_table(["| --- | --- |"]), "")
 
-    def test_body(self) -> None:
+    def test_the_body_follows_in_order_without_the_first_title(self) -> None:
         """The first title goes to the cover, and the rest follows in order."""
         got = self.body(
             "# Title\n---\n**Draft until 1 January**\n\n## Part\n### Detail\nOne\ntwo.\n\n"
@@ -85,12 +85,12 @@ class TestLatex(unittest.TestCase):
         ):
             self.assertIn(part, got)
 
-    def test_draft_with_text_after_the_bold_part(self) -> None:
+    def test_a_draft_label_says_draft_once(self) -> None:
         """The label says draft once, and no star is printed."""
         got = self.body("**Draft.** Write first.\n")
         self.assertIn("[DRAFT]\nWrite first.\n", got)
 
-    def test_one_sheet(self) -> None:
+    def test_a_single_sheet_has_no_date_and_one_subtitle(self) -> None:
         """A single sheet has no date and no second subtitle. A French one names its language and keeps signs beside words."""
         english, french = (doc for doc in tool.DOCS if doc.one_sheet)
         for doc in (english, french):
@@ -102,14 +102,14 @@ class TestLatex(unittest.TestCase):
         self.assertEqual(tool.prepared("Quoi ? « Oui » : non", french), "Quoi\u00a0? «\u00a0Oui\u00a0»\u00a0: non")
         self.assertEqual(tool.prepared("What ?", english), "What ?")
 
-    def test_slides(self) -> None:
+    def test_slides_are_numbered_and_show_a_capture_or_the_wallpaper(self) -> None:
         """A deck numbers its slides, and a slide without a capture shows the wallpaper."""
         got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)
         self.assertIn(r"\beonuxslide{NOTE}{SLIDE 02}{B}", got)
         names = [line.partition("assetDir/")[2].split(".")[0] for line in got.splitlines() if "assetDir" in line]
         self.assertEqual(names, ["screen-desktop", "wallpaper-dark", "screen-launcher", "screen-files"])
 
-    def test_extras(self) -> None:
+    def test_contact_and_colours_appear_only_when_asked_for(self) -> None:
         """The contact card and the colours are there only when a document asks for them."""
         self.assertEqual(self.body("Text."), "Text.\n")
         self.assertIn("VERIFICATION CONTACT", self.body("Text.", add_desktop_figure=True))
@@ -152,7 +152,7 @@ class TestCommand(unittest.TestCase):
         self.assertEqual(status, 1, said)
         self.assertIn(words, said)
 
-    def test_build(self) -> None:
+    def test_each_document_is_set_twice_and_then_passes_the_check(self) -> None:
         """Every document is set twice with the class of this repository, and then passes the check."""
         self.add_tool("xelatex", ENGINE)
         status, said = self.run_program("--build")
@@ -166,7 +166,7 @@ class TestCommand(unittest.TestCase):
         self.assertEqual(self.run_program()[0], 0)
         self.assertIn("OK: verified", self.run_program("--check")[1])
 
-    def test_build_faults(self) -> None:
+    def test_each_reason_for_a_failed_build_is_named(self) -> None:
         """No class, no LaTeX, an error in LaTeX and a lost PDF are each named."""
         self.fails("No xelatex, pdflatex or lualatex", "--build")
         self.add_tool("lualatex", "print('! Undefined control sequence')\nraise SystemExit(1)")
@@ -176,7 +176,7 @@ class TestCommand(unittest.TestCase):
         (self.home / "tex/beonux-press.cls").unlink()
         self.fails("Missing tex/beonux-press.cls", "--build")
 
-    def test_check_faults(self) -> None:
+    def test_lost_old_and_broken_files_are_named(self) -> None:
         """Each file that is lost, old or broken is named."""
         self.fails(f"Missing TeX source: {self.page.relative_to(self.home).with_suffix('.tex')}", "--check")
         self.assertEqual(self.run_program("--render-tex")[0], 0)
@@ -189,13 +189,13 @@ class TestCommand(unittest.TestCase):
         self.page.unlink()
         self.fails("Missing Markdown source", "--check")
 
-    def test_line_that_cannot_be_set(self) -> None:
+    def test_a_line_that_cannot_be_set_is_shown(self) -> None:
         """A line the program does not know is an error that shows it, and does not run for ever."""
         for line in ("#### Too deep", "# Second title", "-----"):
             self.page.write_text(f"# Title\nText.\n{line}\n", encoding="utf-8")
             self.fails(f"Cannot turn this line into LaTeX: {line}", "--render-tex")
 
-    def test_previews(self) -> None:
+    def test_previews_show_each_document_in_a_new_folder(self) -> None:
         """A picture of each document is asked for, in a folder that is made first."""
         target = self.home / "new/previews"
         self.fails("pdftoppm is required", "--previews", str(target))

@@ -40,7 +40,7 @@ def read(html: str):
 class TestCounting(unittest.TestCase):
     """Syllables, sentences, words and the score."""
 
-    def test_syllables(self) -> None:
+    def test_silent_endings_add_no_syllable(self) -> None:
         """Silent endings do not count, and a word has at least one syllable."""
         for count, known in (
             (tool.count_syllables_en, {"42": 0, "the": 1, "make": 1, "window": 2, "yellow": 2, "computer": 3, "hmmm": 1}),
@@ -48,7 +48,7 @@ class TestCounting(unittest.TestCase):
         ):
             self.assertEqual({word: count(word) for word in known}, known)
 
-    def test_sentences(self) -> None:
+    def test_versions_addresses_and_lone_marks_end_no_sentence(self) -> None:
         """A version, an address or a lone mark does not end or make a sentence."""
         self.assertEqual(tool.split_sentences(" \n "), [])
         self.assertEqual(
@@ -58,7 +58,7 @@ class TestCounting(unittest.TestCase):
         self.assertEqual(tool.extract_words("A well-known cat's déjà vu, 2 times."),
                          ["A", "well-known", "cat's", "déjà", "vu", "2", "times"])
 
-    def test_score(self) -> None:
+    def test_reading_ease_matches_the_values_worked_out_by_hand(self) -> None:
         """The two formulas give the values worked out by hand."""
         self.assertEqual(tool.reading_ease([], "en"), (100.0, 0.0, 0, 0.0))
         self.assertEqual(tool.reading_ease(["..."], "en"), (100.0, 0.0, 0, 0.0))
@@ -66,7 +66,7 @@ class TestCounting(unittest.TestCase):
         self.assertEqual(tool.reading_ease(["The cat sat."], "en"), (119.2, 3.0, 3, 0.0))
         self.assertEqual(tool.reading_ease(["Le chat dort."], "fr"), (130.4, 3.0, 3, 0.0))
 
-    def test_passive_voice(self) -> None:
+    def test_passive_sentences_are_counted_in_both_languages(self) -> None:
         """Half of these sentences are passive, in each language."""
         self.assertEqual(tool.reading_ease(["The file was written.", "We wrote it."], "en")[3], 50.0)
         self.assertEqual(tool.reading_ease(["Le fichier est vérifié.", "Nous lisons."], "fr")[3], 50.0)
@@ -84,12 +84,12 @@ class TestReading(unittest.TestCase):
         self.assertEqual(got.headings, ["Cats", "Dogs"])
         self.assertEqual((got.lang, got.main_count, got.h1_count), ("fr", 1, 1))
 
-    def test_layouts(self) -> None:
+    def test_classes_tell_which_layout_made_a_page(self) -> None:
         """The layout that made a page is known by its classes."""
         for name, layout in (("hero", "index"), ("error-code", "404"), ("prose", "doc")):
             self.assertEqual(read(page(f'<div class="{name}"></div>')).layout_hint, f"_layouts/{layout}.html")
 
-    def test_tags_without_an_end(self) -> None:
+    def test_a_picture_in_a_skipped_part_does_not_hide_later_text(self) -> None:
         """A picture or a line break in a part that is left out does not hide the text after it."""
         for tag in ('<img src="a.png">', "<br>", "<br/>", "<input>"):
             with self.subTest(tag=tag):
@@ -128,7 +128,7 @@ class TestReport(unittest.TestCase):
         ):
             return tool.main(), out.getvalue()
 
-    def test_writing_faults(self) -> None:
+    def test_each_writing_fault_is_named_with_its_source(self) -> None:
         """Each rule for the text names what it found and who can mend it."""
         for body, fault in (
             (f"<p>{HARD}</p>", "reading-ease "),
@@ -144,7 +144,7 @@ class TestReport(unittest.TestCase):
                 self.assertTrue(any(said.startswith(fault) for said in row["failures"]), row["failures"])
                 self.assertEqual(row["responsible"], ["content (en)"])
 
-    def test_structure_faults(self) -> None:
+    def test_a_page_needs_one_main_part_and_one_title(self) -> None:
         """A page has one main part and one title. Hidden folders are not pages."""
         self.write("", page(f"<p>{EASY}</p>"))
         self.write("404", f"<main><p>{EASY}</p></main><main></main>")
@@ -155,7 +155,7 @@ class TestReport(unittest.TestCase):
         self.assertEqual(rows["/404/"]["failures"], ["main-count=2", "h1-count=0"])
         self.assertEqual(rows["/404/"]["responsible"], ["_layouts/404.html", "_layouts/base.html"])
 
-    def test_layout_faults(self) -> None:
+    def test_each_layout_fault_is_named_with_its_view(self) -> None:
         """Each rule for the layout is checked in each way to show the page."""
         self.write("", page(f"<p>{EASY}</p>"))
         for change, fault, phone_only in (
@@ -174,7 +174,7 @@ class TestReport(unittest.TestCase):
                     expected = [] if phone_only and mode == "desktop" else [f"{mode}: {fault}"]
                     self.assertEqual(self.audit({"/": shown})["/"]["failures"], expected)
 
-    def test_baseline(self) -> None:
+    def test_the_report_lists_each_page_and_details_those_that_fail(self) -> None:
         """The report has a line for each page, and the details of those that fail."""
         self.write("", page(f"<p>{EASY}</p>"))
         self.write("fr/long", page(f"<p>{LONG}</p>", "fr"))
@@ -189,7 +189,7 @@ class TestReport(unittest.TestCase):
         tool.write_baseline_markdown(rows[-1:], target)
         self.assertNotIn("Failing Pages Detail", target.read_text(encoding="utf-8"))
 
-    def test_command(self) -> None:
+    def test_a_fault_fails_the_command_unless_it_only_records(self) -> None:
         """A fault is an error, unless the run is only there to record it."""
         self.write("", page(f"<p>{EASY}</p>"))
         status, text = self.run_main()
@@ -203,7 +203,7 @@ class TestReport(unittest.TestCase):
         self.assertTrue(report.is_file())
         self.assertEqual(self.run_main("--no-fail")[0], 0)
 
-    def test_site_that_was_not_built(self) -> None:
+    def test_a_site_that_was_not_built_is_reported(self) -> None:
         """The program started by itself says that there is no site."""
         done = subprocess.run([sys.executable, str(PROGRAM), "--public", str(self.site / "none")],
                               capture_output=True, text=True)
