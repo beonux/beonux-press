@@ -39,6 +39,15 @@ recording:
 bill of materials with SHA-256 digests for every tracked source file and
 verifies double-run byte identity via `--verify`.
 
+## Publishing
+
+`.github/workflows/pages.yml` builds the press room, keeps the tested package and publishes that package. A pull request goes to a preview address that search engines are told to leave out. `main` goes to `media.beonux.com`.
+
+- `tools/prepare_publishing.py` runs last in `make build`. It removes empty generated files and writes the 404 page of each language, `_headers`, `.assetsignore` and `security.txt`.
+- The job needs the environments `preview` and `production`, each with the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Without a key, the preview step says so and stops without an error.
+- To try the result without publishing: `npm ci --prefix tools --ignore-scripts`, then `tools/node_modules/.bin/wrangler deploy --dry-run --env production`.
+- To undo a release: Cloudflare, Workers, `beonux-press`, Deployments, then roll back to the version before.
+
 ## Incident Response and Rollback
 
 1. **Failed CI or Regression:** Halt merge on `feat/v0.0.1`, inspect failing

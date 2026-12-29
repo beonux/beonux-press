@@ -1,0 +1,9 @@
+{
+  "name": "beonux-press-tools",
+  "private": true,
+  "description": "The tool that publishes media.beonux.com, locked with every package it brings. Nothing here ships to the site.",
+  "license": "MIT OR Apache-2.0",
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}
