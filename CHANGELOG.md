@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Call System Settings by one French name, the one that the system shows.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
 - Keep every word whole and every button in reach on a 320-pixel phone, and check it on each page.
 - Give the opening the header, sizes and places of beonux.com, so that nothing jumps between the sites. A check measures it.

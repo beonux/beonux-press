@@ -20,7 +20,7 @@ Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouv
 
 Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
 
-On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et les Réglages Système sont en anglais.
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et Paramètres système sont en anglais.
 
 ## Le bureau appelle-t-il le web ?
 
