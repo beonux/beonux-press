@@ -20,3 +20,4 @@ All notable changes to this project will be documented in this file.
 - Set the seven documents anew: a title band instead of a cover sheet, and a picture on each slide. They take 13 pages instead of 20.
 - Call the press release and the reviewer's guide drafts. They are public, so nothing is under embargo.
 - Write the press release for its readers, in English and French, with the quote its maker chose. Each is one A4 sheet, and text copied from the PDF keeps its hyphens.
+- Check with `make live-pictures` that every picture and film of the site is online.
