@@ -24,7 +24,6 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 | FAQ presse | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
 | Présentation presse | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Charte de marque | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| Plan de lancement | [PDF](/downloads/files/distro-launch-and-release-plan.pdf) | [TeX](/downloads/files/distro-launch-and-release-plan.tex) | [MD](/downloads/files/distro-launch-and-release-plan.md) |
 | Classe LaTeX | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
 
 ## Contrôler en SHA-256

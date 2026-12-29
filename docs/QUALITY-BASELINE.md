@@ -1,6 +1,6 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
+Measured **24** built pages (12 EN, 12 FR). Failing pages: **0**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
@@ -21,12 +21,10 @@ Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
 | `/fr/` | FR | 95.7 | 18w | 3 | 28w | 0.0% | y=205..408 | **PASS** | — |
 | `/fr/leadership/` | FR | 87.2 | 18w | 3 | 18w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/media-gallery/` | FR | 83.2 | 17w | 2 | 15w | 0.0% | y=203..369 | **PASS** | — |
-| `/fr/outreach/` | FR | 74.6 | 14w | 3 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/press-release/` | FR | 82.2 | 18w | 4 | 11w | 5.4% | y=203..336 | **PASS** | — |
 | `/fr/reviewers-guide/` | FR | 83.9 | 14w | 4 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/` | EN | 92.0 | 19w | 3 | 27w | 0.0% | y=205..408 | **PASS** | — |
 | `/leadership/` | EN | 79.2 | 14w | 4 | 19w | 9.1% | y=203..369 | **PASS** | — |
 | `/media-gallery/` | EN | 64.9 | 15w | 2 | 12w | 0.0% | y=203..401 | **PASS** | — |
-| `/outreach/` | EN | 71.0 | 14w | 3 | 14w | 0.0% | y=203..369 | **PASS** | — |
 | `/press-release/` | EN | 72.9 | 19w | 4 | 11w | 5.6% | y=203..336 | **PASS** | — |
 | `/reviewers-guide/` | EN | 84.4 | 13w | 4 | 18w | 0.0% | y=203..369 | **PASS** | — |

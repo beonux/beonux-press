@@ -46,11 +46,13 @@ class TestDocuments(unittest.TestCase):
         for page in (ROOT / "content").rglob("*.md"):
             for name, count in re.findall(r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")):
                 said.setdefault(name, set()).add(int(count))
-        self.assertEqual(len(said), 6)
+        self.assertEqual(len(said), 5)
         for path in ROOT.glob("*/*.pdf"):
             info = subprocess.check_output(["pdfinfo", str(path)], text=True)
             with self.subTest(document=path.name):
                 self.assertIn("(A4)", info)
+                if path.parent.name == "outreach":  # The launch plan is for us, so no page names it.
+                    continue
                 self.assertIn({int(re.search(r"Pages:\s+(\d+)", info).group(1))}, (said.get(path.name), {1}))
 
     @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext is not here")

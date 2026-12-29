@@ -247,7 +247,7 @@ def pages_of(locale: str, default: str) -> list[tuple[Path, dict, str, str]]:
         found.append((path, meta, head, body))
     order = {k: i for i, k in enumerate(
         ["press-release", "fact-sheet", "brand-assets", "media-gallery", "briefing-deck",
-         "reviewers-guide", "faq", "leadership", "outreach", "downloads", "contact"])}
+         "reviewers-guide", "faq", "leadership", "downloads", "contact"])}
     found.sort(key=lambda p: order.get(p[1].get("translation_key"), 99))
     return found
 

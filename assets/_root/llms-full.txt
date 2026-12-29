@@ -264,28 +264,6 @@ Beonux is for people who keep many windows open. The windows sit in one long row
 
 We keep Beonux in small repos at [github.com/beonux](https://github.com/beonux). Each repo handles one clear job, from disk builds to icons and press docs.
 
-# Launch schedule
-
-> Follow our launch phases, and press news steps. The date follows the signed image.
-
-## Download the launch plan
-
-- [Launch & Outreach Plan PDF](/downloads/files/distro-launch-and-release-plan.pdf) (A4, 2 pages)
-- [LaTeX source (.tex)](/downloads/files/distro-launch-and-release-plan.tex) · [Markdown (.md)](/downloads/files/distro-launch-and-release-plan.md)
-
-## Release phases
-
-| Phase | Starts when | Key deliverables |
-| --- | --- | --- |
-| Freeze | The image is final | Green CI across all repos, signed `x86-64-v3` and `znver4` ISOs, bare-metal Mac & Zen 4 tests |
-| Sites and press | Every check is green | Deploy `beonux.com`, `wiki.beonux.com`, and `media.beonux.com`; send review kits |
-| Final check | Press kits are out | Tag `v0.0.1`, upload final ISO + `SHA256SUMS`, stage directory notices |
-| Launch | The signed image is ready to publish | Publish GitHub Releases, notify press and distro trackers |
-
-## Distribution channels
-
-We send the launch note to DistroWatch and DistroWiz first. Next, we brief Linux news sites like 9to5Linux, It's FOSS, Linuxiac, Phoronix, and LWN. We also share early ISOs with video reviewers, podcasts, Hacker News, Lobsters, and Mastodon.
-
 # All downloads
 
 > Download the full press kit ZIP or grab individual PDFs, TeX files, logos, and SHA-256 sums.
@@ -312,7 +290,6 @@ Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one fu
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
 | Guided Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| Launch & Outreach Plan | [PDF](/downloads/files/distro-launch-and-release-plan.pdf) | [TeX](/downloads/files/distro-launch-and-release-plan.tex) | [MD](/downloads/files/distro-launch-and-release-plan.md) |
 | LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
 
 ## Verify downloads with SHA-256

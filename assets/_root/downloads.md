@@ -24,7 +24,6 @@ Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one fu
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
 | Guided Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| Launch & Outreach Plan | [PDF](/downloads/files/distro-launch-and-release-plan.pdf) | [TeX](/downloads/files/distro-launch-and-release-plan.tex) | [MD](/downloads/files/distro-launch-and-release-plan.md) |
 | LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
 
 ## Verify downloads with SHA-256
