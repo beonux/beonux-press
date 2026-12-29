@@ -15,10 +15,10 @@ url_prefix = "sub_path"
 
 [agents]
 agents_txt = true
-ai_plugin = true
+ai_plugin = false
 
 [agents.mcp]
-enabled = true
+enabled = false
 
 [edge_headers]
 targets = ["cloudflare"]

@@ -24,6 +24,7 @@ site: search
 	@python3 tools/finish_site.py public
 	@python3 tools/name_tables.py public
 	@python3 tools/french_spaces.py public
+	@python3 tools/prepare_publishing.py public
 
 previews:
 	@python3 scripts/build-docs.py --previews /tmp/beonux-press-previews
