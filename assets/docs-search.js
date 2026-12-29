@@ -59,7 +59,7 @@
     return out;
   }
 
-  function prep() {
+  function prepareIndex() {
     var i;
     for (i = 0; i < idx.stop.length; i++) stopSet[idx.stop[i]] = 1;
     N = idx.s.length;
@@ -72,7 +72,7 @@
       }
     }
   }
-  function idf(t) { return Math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5)); }
+  function rarity(t) { return Math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5)); }
 
   /* Closest known term by Dice over letter trigrams, for a word the
    * index has never seen. */
@@ -121,7 +121,7 @@
   function rank(ex) {
     var score = {}, cover = {};
     for (var t in ex.w) {
-      var p = idx.post[t], f = idf(t), typedTerm = ex.typed.indexOf(t) > -1;
+      var p = idx.post[t], f = rarity(t), typedTerm = ex.typed.indexOf(t) > -1;
       for (var i = 0; i < p.length; i += 2) {
         var s = p[i], tf = p[i + 1], len = idx.s[s].l;
         score[s] = (score[s] || 0) + ex.w[t] * f * (tf * (K1 + 1)) / (tf + K1 * (1 - B + B * len / idx.avg));
@@ -152,7 +152,7 @@
     var seen = {}, sc = 0, ws = words(s);
     for (var i = 0; i < ws.length; i++) {
       var t = ws[i];
-      if (ex.w[t] && !seen[t]) { seen[t] = 1; sc += ex.w[t] * idf(t); }
+      if (ex.w[t] && !seen[t]) { seen[t] = 1; sc += ex.w[t] * rarity(t); }
     }
     return sc / (1 + Math.max(0, ws.length - 30) / 30);
   }
@@ -181,7 +181,7 @@
   }
 
   /* ---- rendering: DOM nodes only, never markup from strings ---- */
-  function el(tag, cls, text) {
+  function makeElement(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
@@ -191,7 +191,7 @@
     var re = /[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu, m;
     while ((m = re.exec(text))) {
       var part = m[0], t = /[\p{L}\p{N}]/u.test(part) ? stem(fold(part)) : "";
-      if (t && ex.w[t] && !stopSet[fold(part)]) node.appendChild(el("mark", null, part));
+      if (t && ex.w[t] && !stopSet[fold(part)]) node.appendChild(makeElement("mark", null, part));
       else node.appendChild(document.createTextNode(part));
     }
   }
@@ -212,7 +212,7 @@
     options = [];
     active = -1;
     input.removeAttribute("aria-activedescendant");
-    var status = el("p", "find-status");
+    var status = makeElement("p", "find-status");
     status.setAttribute("role", "status");
     if (!q.trim()) { close(); return; }
     open();
@@ -221,33 +221,33 @@
     var asking = ask || /\?\s*$/.test(q) || ASK_WORDS.test(fold(q.trim())) || words(q).length >= 4;
 
     if (asking) {
-      var a = answer(hits, ex), card = el("div", "find-answer");
-      var head = el("p", "find-answer-h", L.answer);
+      var a = answer(hits, ex), card = makeElement("div", "find-answer");
+      var head = makeElement("p", "find-answer-h", L.answer);
       card.appendChild(head);
       if (a) {
-        var body = el("p", "find-answer-t"), cited = [];
+        var body = makeElement("p", "find-answer-t"), cited = [];
         for (var i = 0; i < a.length; i++) {
           var hit = hits[a[i].hit], n = cited.indexOf(hit.s);
           if (n < 0) { cited.push(hit.s); n = cited.length - 1; }
           highlight(body, a[i].text.replace(/[.:]?$/, ". "), ex);
-          var cite = el("a", "find-cite", "[" + (n + 1) + "]");
+          var cite = makeElement("a", "find-cite", "[" + (n + 1) + "]");
           cite.href = sectionUrl(idx.s[hit.s]);
           cite.setAttribute("aria-label", L.sources + " " + (n + 1) + ": " + idx.s[hit.s].t);
           body.appendChild(cite);
           body.appendChild(document.createTextNode(" "));
         }
         card.appendChild(body);
-        var src = el("ol", "find-sources");
+        var src = makeElement("ol", "find-sources");
         for (var c = 0; c < cited.length; c++) {
-          var s = idx.s[cited[c]], li = el("li"), link = el("a", null, idx.pages[s.p].t + (s.a ? " \u203a " + s.t : ""));
+          var s = idx.s[cited[c]], li = makeElement("li"), link = makeElement("a", null, idx.pages[s.p].t + (s.a ? " \u203a " + s.t : ""));
           link.href = sectionUrl(s);
           li.appendChild(link);
           src.appendChild(li);
         }
         card.appendChild(src);
-        card.appendChild(el("p", "find-answer-note", L.answerNote));
+        card.appendChild(makeElement("p", "find-answer-note", L.answerNote));
       } else {
-        card.appendChild(el("p", "find-answer-t", L.noAnswer));
+        card.appendChild(makeElement("p", "find-answer-t", L.noAnswer));
       }
       panel.appendChild(card);
     }
@@ -255,23 +255,23 @@
     status.textContent = hits.length ? L.count.replace("{n}", hits.length) : L.none;
     panel.appendChild(status);
     if (hits.length) {
-      var list = el("ul", "find-list");
+      var list = makeElement("ul", "find-list");
       list.id = "find-list";
       list.setAttribute("role", "listbox");
       list.setAttribute("aria-label", L.results);
       for (var h = 0; h < hits.length; h++) {
-        var sec = idx.s[hits[h].s], item = el("li");
+        var sec = idx.s[hits[h].s], item = makeElement("li");
         item.setAttribute("role", "presentation");
-        var opt = el("a", "find-opt");
+        var opt = makeElement("a", "find-opt");
         opt.id = "find-o-" + h;
         opt.href = sectionUrl(sec);
         opt.setAttribute("role", "option");
         opt.setAttribute("aria-selected", "false");
         opt.tabIndex = -1;
-        var where = el("span", "find-where", idx.pages[sec.p].g ? idx.pages[sec.p].g + " \u203a " + idx.pages[sec.p].t : idx.pages[sec.p].t);
-        var title = el("span", "find-title");
+        var where = makeElement("span", "find-where", idx.pages[sec.p].g ? idx.pages[sec.p].g + " \u203a " + idx.pages[sec.p].t : idx.pages[sec.p].t);
+        var title = makeElement("span", "find-title");
         highlight(title, sec.t, ex);
-        var snip = el("span", "find-snip");
+        var snip = makeElement("span", "find-snip");
         highlight(snip, snippet(sec, ex), ex);
         opt.appendChild(title);
         opt.appendChild(where);
@@ -283,7 +283,7 @@
       panel.appendChild(list);
       input.setAttribute("aria-controls", "find-list");
     }
-    panel.appendChild(el("p", "find-hint", L.hint));
+    panel.appendChild(makeElement("p", "find-hint", L.hint));
   }
 
   function open() { panel.hidden = false; input.setAttribute("aria-expanded", "true"); box.classList.add("is-open"); }
@@ -338,6 +338,6 @@
 
   fetch(L.index, { credentials: "same-origin" })
     .then(function (r) { return r.json(); })
-    .then(function (d) { idx = d; prep(); if (input.value.trim()) render(input.value); })
+    .then(function (d) { idx = d; prepareIndex(); if (input.value.trim()) render(input.value); })
     .catch(function () { idx = null; });
 })();
