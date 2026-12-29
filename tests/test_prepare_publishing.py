@@ -98,6 +98,14 @@ class HostingTests(unittest.TestCase):
         self.assertEqual(list(wanted), ["wrangler"])
         self.assertEqual(wanted["wrangler"], locked["node_modules/wrangler"]["version"])
 
+    def test_every_page_is_sent_with_the_agreed_security_headers(self):
+        """The first block of the header file covers every address and holds the eight agreed names."""
+        first, *lines = (ROOT / "assets/worker-headers").read_text(encoding="utf-8").split("\n\n")[0].splitlines()
+        self.assertEqual(first, "/*")
+        self.assertEqual(sorted(line.split(":")[0].strip() for line in lines), [
+            "Content-Security-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Resource-Policy", "Permissions-Policy",
+            "Referrer-Policy", "X-Content-Type-Options", "X-Frame-Options", "X-Permitted-Cross-Domain-Policies"])
+
     def test_the_generator_describes_no_service_that_is_not_there(self):
         """This site has pages, not an interface for programs."""
         agents = tomllib.loads((ROOT / "ssg.toml").read_text(encoding="utf-8"))["agents"]

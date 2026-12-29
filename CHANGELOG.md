@@ -24,3 +24,4 @@ All notable changes to this project will be documented in this file.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
 - Get ready to publish media.beonux.com on Cloudflare, with a preview for each pull request. An address that does not exist shows a page in its own language.
 - Take out files that the generator adds and that are empty or describe a service that does not exist, and name the security contact.
+- Send the three remaining security headers that the website standard asks for.
