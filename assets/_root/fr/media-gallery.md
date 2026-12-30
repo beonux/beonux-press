@@ -5,7 +5,7 @@
 ## À l’écran
 
   
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-1280-0.0.1.jpg" alt="Le bureau Beonux avec deux fenêtres côte à côte" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-1280-0.0.1.jpg" alt="Le bureau Beonux : une liste, une photo et un dossier de photos, côte à côte" width="1280" height="800" />
     **Le bureau.** Vos fenêtres sont côte à côte : aucune n’en cache une autre.
     [Sombre, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-0.0.1.jpg) [Clair, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/desktop-light-fr-0.0.1.jpg)
   

@@ -3,6 +3,7 @@
 
 import contextlib
 import io
+import runpy
 import struct
 import sys
 import tempfile
@@ -15,7 +16,7 @@ import check_pictures as tool
 
 ADDRESS = "https://cloudcdn.pro/beonux/v1/images/press/"
 PICTURES = {
-    "files-dark": {"run": 7, "languages": ["en", "fr"], "width": 3840, "height": 2400},
+    "files-dark": {"run": 7, "languages": ["en", "fr"], "width": 3456, "height": 2160},
     "start-dark": {"run": 7, "languages": ["en"], "width": 1280, "height": 800},
 }
 
@@ -37,7 +38,7 @@ class TestPictures(unittest.TestCase):
             self.write(
                 page, f'<img src="{ADDRESS}files-dark-{language}-1280-0.0.1.jpg"> <img src="{ADDRESS}start-dark-en-0.0.1.jpg">'.encode()
             )
-        for name, size in (("files-dark-en", (3840, 2400)), ("files-dark-fr", (3840, 2400)), ("start-dark-en", (1280, 800))):
+        for name, size in (("files-dark-en", (3456, 2160)), ("files-dark-fr", (3456, 2160)), ("start-dark-en", (1280, 800))):
             self.write(f"assets/pictures/{name}.jpg", jpeg(*size))
 
     def write(self, name: str, data: bytes) -> None:
@@ -88,6 +89,12 @@ class TestPictures(unittest.TestCase):
             files.return_value = ["a fault"]
             with self.assertRaisesRegex(SystemExit, "a fault"):
                 tool.main()
+
+    def test_the_press_room_itself_shows_and_packs_only_listed_pictures(self) -> None:
+        """The pages, the files and the list agree."""
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            runpy.run_path(str(tool.ROOT / "scripts/check_pictures.py"), run_name="__main__")
+        self.assertRegex(said.getvalue(), r"\[pictures\] \d+ pictures")
 
 
 if __name__ == "__main__":

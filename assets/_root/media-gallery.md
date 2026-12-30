@@ -5,7 +5,7 @@
 ## On the screen
 
   
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-1280-0.0.1.jpg" alt="The Beonux desktop with two windows side by side" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-1280-0.0.1.jpg" alt="The Beonux desktop: a list, a photo and a folder of photos, side by side" width="1280" height="800" />
     **The desktop.** Your windows stand side by side, so none hides another.
     [Dark, full size](https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-0.0.1.jpg) [Light, full size](https://cloudcdn.pro/beonux/v1/images/press/desktop-light-en-0.0.1.jpg)
   
