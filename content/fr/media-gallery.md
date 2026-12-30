@@ -69,7 +69,7 @@ grp_ref: "Fichiers & contact"
 side_release: "Communiqué de presse"
 side_facts: "Fiche technique"
 side_brand: "Logos & charte"
-side_media: "Captures & visuels"
+side_media: "Images"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
@@ -78,7 +78,7 @@ side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
 copyright: "Code sous licence MIT ou Apache-2.0."
-screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
+screenshot_alt: "Le bureau de Beonux, avec deux fenêtres côte à côte"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -104,20 +104,20 @@ cur_faq: ""
 cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
-title: "Captures & visuels | Beonux Press"
-description: "Téléchargez les captures du bureau Beonux, ses écrans de démarrage et ses fonds, en clair et en sombre, avec des légendes à imprimer."
-keywords: "captures beonux, fonds ecran, plymouth, visuels presse"
+title: "Images de Beonux | Beonux Press"
+description: "De vraies images du bureau Beonux, en sombre et en clair, l’écran de démarrage et six fonds d’écran libres, avec des légendes à imprimer."
+keywords: "captures beonux, bureau beonux, fonds d’écran beonux, images presse"
 translation_key: "media-gallery"
-headline: "Captures & visuels"
-lead: "Téléchargez les captures du bureau, les écrans de démarrage et nos fonds Dusk et Porcelaine."
-crumb: "Captures & visuels"
+headline: "Des images à publier"
+lead: "De vraies images de Beonux, en sombre et en clair. Chacune vient d’un système terminé, et aucune n’est dessinée."
+crumb: "Images"
 group_label: "Visuels & marque"
-toc_1: "Captures du bureau"
-toc_1_id: "captures-du-bureau"
-toc_2: "Écrans de boot et fonds"
-toc_2_id: "ecrans-de-boot-et-fonds"
-toc_3: "Légendes conseillées"
-toc_3_id: "legendes-conseillees"
+toc_1: "À l’écran"
+toc_1_id: "a-l-ecran"
+toc_2: "Fonds d’écran"
+toc_2_id: "fonds-d-ecran"
+toc_3: "Pour vos légendes"
+toc_3_id: "pour-vos-legendes"
 prev_href: "/fr/brand-assets/"
 prev_label: "Logos & charte"
 next_href: "/fr/briefing-deck/"
@@ -127,56 +127,51 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/downloads/"
-related_1_label: "Tous les fichiers (ZIP/PDF)"
-related_2_href: "/fr/brand-assets/"
-related_2_label: "Logos & charte"
-related_3_href: "/fr/fact-sheet/"
-related_3_label: "Fiche technique"
+related_1_href: "/fr/brand-assets/"
+related_1_label: "Logos & charte"
+related_2_href: "/fr/downloads/"
+related_2_label: "Tous les fichiers (ZIP/PDF)"
+related_3_href: "/fr/leadership/"
+related_3_label: "Qui fait Beonux"
 ---
 
-## Captures du bureau
-
-Prenez tous les visuels en un fichier : [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip).
+## À l’écran
 
 <div class="press-grid">
   <div class="press-card">
-    <img src="/images/screen-desktop.jpg" alt="Bureau Dusk Beonux OS avec barre et dock" />
-    <p class="press-cap"><strong>Bureau Dusk</strong> — Beonux Shell.</p>
-    <p class="press-links"><a href="/images/screen-desktop.jpg" download>Télécharger JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-1280-0.0.1.jpg" alt="Le bureau Beonux avec deux fenêtres côte à côte" width="1280" height="800" />
+    <p class="press-cap"><strong>Le bureau.</strong> Vos fenêtres sont côte à côte : aucune n’en cache une autre.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-launcher.jpg" alt="Fenêtre de recherche de Beonux" />
-    <p class="press-cap"><strong>Recherche</strong> — Applis, fichiers et assistant.</p>
-    <p class="press-links"><a href="/images/screen-launcher.jpg" download>Télécharger JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="La fenêtre de recherche de Beonux, avec une liste d’applis" width="1280" height="800" />
+    <p class="press-cap"><strong>La recherche.</strong> Tapez quelques lettres pour ouvrir une appli ou trouver un fichier.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/search-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-files.jpg" alt="Gestionnaire Yazi dans Kitty sous Beonux" />
-    <p class="press-cap"><strong>Fichiers dans Kitty</strong> — Flux clavier Yazi.</p>
-    <p class="press-links"><a href="/images/screen-files.jpg" download>Télécharger JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-fr-1280-0.0.1.jpg" alt="Fichiers, avec les dossiers d’une personne" width="1280" height="800" />
+    <p class="press-cap"><strong>Fichiers.</strong> Vos dossiers, vos photos et vos documents dans une seule fenêtre.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/files-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/files-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
+  </div>
+  <div class="press-card">
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg" alt="L’écran de démarrage : la lettre b et un champ pour la phrase secrète" width="1280" height="800" />
+    <p class="press-cap"><strong>L’écran de démarrage.</strong> Quand le disque est chiffré, Beonux demande d’abord votre phrase secrète.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg">Sombre, taille réelle</a></p>
   </div>
 </div>
 
-## Écrans de boot et fonds
+Vous les voulez toutes ? Prenez les [images en un seul fichier](/downloads/beonux-screenshots-0.0.1.zip). L’écran de démarrage fait 1280 pixels sur 800, avec un texte en anglais. C’est assez pour une page web, mais pas pour une pleine page imprimée.
+
+## Fonds d’écran
 
 <div class="press-grid">
   <div class="press-card">
-    <img src="/images/plymouth-dusk.png" alt="Écran de démarrage Dusk Beonux avec b centré" />
-    <p class="press-cap"><strong>Boot Dusk</strong> — Logo b et fine barre.</p>
-    <p class="press-links"><a href="/images/plymouth-dusk.png" download>Télécharger PNG</a></p>
-  </div>
-  <div class="press-card">
-    <img src="/images/plymouth-porcelain.png" alt="Écran de démarrage clair Porcelaine" />
-    <p class="press-cap"><strong>Boot Porcelaine</strong> — Variante claire de jour.</p>
-    <p class="press-links"><a href="/images/plymouth-porcelain.png" download>Télécharger PNG</a></p>
-  </div>
-  <div class="press-card">
-    <img src="/images/wallpaper-dark.jpg" alt="Fond officiel Dusk Beonux" />
-    <p class="press-cap"><strong>Fonds Dusk &amp; Porcelaine</strong> — Paire officielle.</p>
-    <p class="press-links"><a href="/images/wallpaper-dark.jpg" download>Dusk JPG</a> <a href="/images/wallpaper-light.jpg" download>Porcelaine JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six fonds d’écran, moitié en sombre et moitié en clair : ballon, sommet, lumière dorée, barque, ponton et paon" width="1280" height="800" />
   </div>
 </div>
 
-## Légendes conseillées
+Beonux offre six images, chacune en sombre et en clair. Elles sont libres pour tout usage, sans nous demander. La [page des fonds d’écran](https://github.com/beonux/beonux-wallpapers) contient chaque fichier en taille réelle et nomme chaque photographe.
 
-Restez précis dans vos légendes. Présentez le GIF comme un tour de Beonux Shell, non comme un test de vitesse de boot.
+## Pour vos légendes
+
+Écrivez « Beonux 0.0.1 » sous l’image. Vous pouvez la recadrer, mais gardez ce que montre l’écran. La [charte du logo](/fr/brand-assets/) vaut pour la lettre b.

@@ -69,7 +69,7 @@ grp_ref: "Downloads & contact"
 side_release: "Press release"
 side_facts: "Fact sheet"
 side_brand: "Logos & brand rules"
-side_media: "Screenshots & b-roll"
+side_media: "Pictures"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
@@ -78,7 +78,7 @@ side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
 copyright: "Code under MIT or Apache-2.0."
-screenshot_alt: "Beonux OS Dusk desktop and launcher."
+screenshot_alt: "The Beonux desktop with two windows side by side"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -104,20 +104,20 @@ cur_faq: ""
 cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
-title: "Screenshots & B-Roll | Beonux Press"
-description: "Download screenshots of the Beonux desktop, its boot screens and its wallpapers in light and dark, with captions you can print."
-keywords: "beonux screenshots, wallpapers, plymouth boot splash, press photos"
+title: "Pictures of Beonux | Beonux Press"
+description: "Real pictures of the Beonux desktop in dark and light, the start screen and six free wallpapers, with captions you can print."
+keywords: "beonux screenshots, beonux desktop, beonux wallpapers, press photos"
 translation_key: "media-gallery"
-headline: "Screenshots & b-roll"
-lead: "Download crisp desktop screenshots, boot screens, and official Dusk and Porcelain wallpapers."
-crumb: "Screenshots & b-roll"
+headline: "Pictures you can print"
+lead: "Real pictures of Beonux, in dark and light. We took each one from a finished system, and drew none of them."
+crumb: "Pictures"
 group_label: "Visuals & brand"
-toc_1: "Desktop and launcher captures"
-toc_1_id: "desktop-and-launcher-captures"
-toc_2: "Boot splash and wallpapers"
-toc_2_id: "boot-splash-and-wallpapers"
-toc_3: "Suggested captions"
-toc_3_id: "suggested-captions"
+toc_1: "On the screen"
+toc_1_id: "on-the-screen"
+toc_2: "Wallpapers"
+toc_2_id: "wallpapers"
+toc_3: "Words for your captions"
+toc_3_id: "words-for-your-captions"
 prev_href: "/brand-assets/"
 prev_label: "Logos & brand rules"
 next_href: "/briefing-deck/"
@@ -131,52 +131,47 @@ related_1_href: "/downloads/"
 related_1_label: "All downloads (ZIP/PDF)"
 related_2_href: "/brand-assets/"
 related_2_label: "Logos & brand rules"
-related_3_href: "/faq/"
-related_3_label: "Press FAQ"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
-## Desktop and launcher captures
-
-Download every visual in one archive: [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip).
+## On the screen
 
 <div class="press-grid">
   <div class="press-card">
-    <img src="/images/screen-desktop.jpg" alt="Beonux OS Dusk desktop with dock and top bar" />
-    <p class="press-cap"><strong>Dusk desktop</strong> — Beonux Shell.</p>
-    <p class="press-links"><a href="/images/screen-desktop.jpg" download>Download JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-1280-0.0.1.jpg" alt="The Beonux desktop with two windows side by side" width="1280" height="800" />
+    <p class="press-cap"><strong>The desktop.</strong> Your windows stand side by side, so none hides another.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-light-en-0.0.1.jpg">Light, full size</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-launcher.jpg" alt="Beonux search window above the dock" />
-    <p class="press-cap"><strong>Search</strong> — Apps, files and the assistant.</p>
-    <p class="press-links"><a href="/images/screen-launcher.jpg" download>Download JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-1280-0.0.1.jpg" alt="The search window of Beonux, with a list of apps" width="1280" height="800" />
+    <p class="press-cap"><strong>Search.</strong> Type a few letters to open an app or find a file.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/search-light-en-0.0.1.jpg">Light, full size</a></p>
   </div>
   <div class="press-card">
-    <img src="/images/screen-files.jpg" alt="Yazi file manager running inside Kitty on Beonux" />
-    <p class="press-cap"><strong>Files in Kitty</strong> — Keyboard-first Yazi workflow.</p>
-    <p class="press-links"><a href="/images/screen-files.jpg" download>Download JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-1280-0.0.1.jpg" alt="Files, showing the folders of a person" width="1280" height="800" />
+    <p class="press-cap"><strong>Files.</strong> Your folders, your photos and your documents in one window.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/files-light-en-0.0.1.jpg">Light, full size</a></p>
+  </div>
+  <div class="press-card">
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg" alt="The start screen: the letter b, and a field for the passphrase" width="1280" height="800" />
+    <p class="press-cap"><strong>The start screen.</strong> When the disk is encrypted, Beonux asks for your passphrase first.</p>
+    <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg">Dark, full size</a></p>
   </div>
 </div>
 
-## Boot splash and wallpapers
+Want them all? Take the [pictures in one file](/downloads/beonux-screenshots-0.0.1.zip). The start screen has 1280 by 800 pixels. That is enough for a web page, but not for a full page in print.
+
+## Wallpapers
 
 <div class="press-grid">
   <div class="press-card">
-    <img src="/images/plymouth-dusk.png" alt="Beonux Dusk Plymouth boot splash with centered plain b" />
-    <p class="press-cap"><strong>Boot splash (Dusk)</strong> — Centered plain b and hairline bar.</p>
-    <p class="press-links"><a href="/images/plymouth-dusk.png" download>Download PNG</a></p>
-  </div>
-  <div class="press-card">
-    <img src="/images/plymouth-porcelain.png" alt="Beonux Porcelain light Plymouth boot splash" />
-    <p class="press-cap"><strong>Boot splash (Porcelain)</strong> — Daylight startup screen.</p>
-    <p class="press-links"><a href="/images/plymouth-porcelain.png" download>Download PNG</a></p>
-  </div>
-  <div class="press-card">
-    <img src="/images/wallpaper-dark.jpg" alt="Official Beonux Dusk fold wallpaper" />
-    <p class="press-cap"><strong>Dusk &amp; Porcelain folds</strong> — Official backdrop pair.</p>
-    <p class="press-links"><a href="/images/wallpaper-dark.jpg" download>Dusk JPG</a> <a href="/images/wallpaper-light.jpg" download>Porcelain JPG</a></p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six wallpapers, each half in dark and half in light: balloon, peak, golden light, boat, jetty and peacock" width="1280" height="800" />
   </div>
 </div>
 
-## Suggested captions
+Six pictures come with Beonux, each for dark and light. They are free for any use, and you need not ask us. The [wallpapers page](https://github.com/beonux/beonux-wallpapers) has every full-size file and names each photographer.
 
-Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demonstration rather than an installer benchmark.
+## Words for your captions
+
+Please write “Beonux 0.0.1” under a picture. You may crop it, but please keep what the screen shows. The [logo rules](/brand-assets/) apply to the letter b.

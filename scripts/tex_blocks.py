@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import re
 
-SLIDE_PICTURES = {1: "screen-desktop.jpg", 3: "screen-launcher.jpg", 4: "screen-files.jpg"}
+SLIDE_PICTURES = {1: "pictures/desktop-dark-en.jpg", 3: "pictures/search-dark-en.jpg", 4: "pictures/files-dark-en.jpg"}
 
 CONTACT = [
     r"\vspace{8pt}",
@@ -173,7 +173,7 @@ class Body:
             return
         self.slide += 1
         self.out.append(r"\beonuxslide{" + tex_escape(self.doc.kicker) + f"}}{{SLIDE {self.slide:02d}}}{{" + heading + "}")
-        self.out.append(r"\beonuxslidepicture{\beonux@assetDir/" + SLIDE_PICTURES.get(self.slide, "wallpaper-dark.jpg") + "}")
+        self.out.append(r"\beonuxslidepicture{\beonux@assetDir/" + SLIDE_PICTURES.get(self.slide, "slide-peak-dark.jpg") + "}")
 
     def subsection(self, line: str) -> None:
         """A heading below a section."""

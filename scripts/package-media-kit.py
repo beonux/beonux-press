@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import hashlib
+import tomllib
 import zipfile
 from pathlib import Path
 
@@ -33,16 +34,9 @@ LOGOS = [
     ("2 Beonux symbol/PNG/beonux-symbol-black.png", "assets/beonux-symbol-black.png"),
 ]
 
-SCREENSHOTS = [
-    ("3 Desktop & boot visuals/screen-desktop.jpg", "assets/screen-desktop.jpg"),
-    ("3 Desktop & boot visuals/screen-launcher.jpg", "assets/screen-launcher.jpg"),
-    ("3 Desktop & boot visuals/screen-files.jpg", "assets/screen-files.jpg"),
-    ("3 Desktop & boot visuals/plymouth-dusk.png", "assets/plymouth-dusk.png"),
-    ("3 Desktop & boot visuals/plymouth-porcelain.png", "assets/plymouth-porcelain.png"),
-    ("3 Desktop & boot visuals/wallpaper-dark.jpg", "assets/wallpaper-dark.jpg"),
-    ("3 Desktop & boot visuals/wallpaper-light.jpg", "assets/wallpaper-light.jpg"),
-    ("3 Desktop & boot visuals/beonux-demo.gif", "assets/beonux-demo.gif"),
-]
+PICTURES = tomllib.loads((Path(__file__).resolve().parent.parent / "data/pictures.toml").read_text(encoding="utf-8"))["pictures"]
+SCREENSHOTS = [(f"3 Pictures/beonux-{name}-{language}-0.0.1.jpg", f"assets/pictures/{name}-{language}.jpg")
+               for name, facts in PICTURES.items() for language in facts["languages"]]
 
 
 def add_zip(zf: zipfile.ZipFile, arcname: str, src: Path) -> None:
@@ -84,7 +78,7 @@ def add_everything(zf: zipfile.ZipFile) -> None:
 
 BUNDLES = {
     "logos": lambda zf: add_assets(zf, "Beonux logos", LOGOS),
-    "screenshots": lambda zf: add_assets(zf, "Beonux visuals", SCREENSHOTS),
+    "screenshots": lambda zf: add_assets(zf, "Beonux pictures", SCREENSHOTS),
     "documents": lambda zf: add_documents(zf, "Beonux press documents"),
     "press-kit": add_everything,
 }

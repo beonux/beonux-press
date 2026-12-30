@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release.
+- Show pictures of a finished Beonux in place of drawings. One list names each picture and the run that took it, and the gallery, the press kit, the slides and the share picture follow it. The build stops at a picture that no run took.
+- Say that the press kit holds seven documents, not eight.
 - Cut the stylesheet of 1,800 lines into parts of at most 282, joined by the build. The pages get the same file as before.
 - Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.

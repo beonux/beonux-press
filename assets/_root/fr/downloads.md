@@ -8,10 +8,10 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 
 | Archive | Contenu | Lien |
 | --- | --- | --- |
-| Kit presse complet | Logos, captures, fonds, 8 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Kit presse complet | Logos et images, polices, 7 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Pack logos | Logo `b` et logotypes (Dusk + Porcelaine, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
-| Visuels et fonds | Captures bureau, boot Dusk/Porcelaine, fonds, GIF 4K | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Pack documents | Les 8 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Images | Le bureau, la recherche et Fichiers en sombre et en clair, et l’écran de démarrage | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
+| Pack documents | Les 7 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Documents imprimables (PDF, TeX, MD)
 

@@ -110,7 +110,7 @@ class TestLatex(unittest.TestCase):
         got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)
         self.assertIn(r"\beonuxslide{NOTE}{SLIDE 02}{B}", got)
         names = [line.partition("assetDir/")[2].split(".")[0] for line in got.splitlines() if "assetDir" in line]
-        self.assertEqual(names, ["screen-desktop", "wallpaper-dark", "screen-launcher", "screen-files"])
+        self.assertEqual(names, ["pictures/desktop-dark-en", "slide-peak-dark", "pictures/search-dark-en", "pictures/files-dark-en"])
 
     def test_contact_and_colours_appear_only_when_asked_for(self) -> None:
         """The contact card and the colours are there only when a document asks for them."""

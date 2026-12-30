@@ -69,7 +69,7 @@ grp_ref: "Downloads & contact"
 side_release: "Press release"
 side_facts: "Fact sheet"
 side_brand: "Logos & brand rules"
-side_media: "Screenshots & b-roll"
+side_media: "Pictures"
 side_deck: "Briefing deck"
 side_reviewer: "Reviewer's guide"
 side_faq: "Press FAQ"
@@ -78,7 +78,7 @@ side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
 copyright: "Code under MIT or Apache-2.0."
-screenshot_alt: "Beonux OS Dusk desktop and launcher."
+screenshot_alt: "The Beonux desktop with two windows side by side"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -130,21 +130,21 @@ layout: "doc"
 related_1_href: "/brand-assets/"
 related_1_label: "Logos & brand rules"
 related_2_href: "/media-gallery/"
-related_2_label: "Screenshots & b-roll"
+related_2_label: "Pictures"
 related_3_href: "/press-release/"
 related_3_label: "Press release"
 ---
 
 ## Media bundles (ZIP)
 
-Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one full pack or grab just what you need.
+Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one full pack or grab just what you need.
 
 | Bundle | Contents | Download |
 | --- | --- | --- |
-| Complete Press Kit | All logos, screenshots, wallpapers, 8 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Complete Press Kit | All logos and pictures, the fonts, 7 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Brand Logos Pack | Plain `b` symbol & wordmarks (Dusk + Porcelain, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
-| Visuals & Wallpapers | Desktop captures, Plymouth Dusk/Porcelain, folds, 4K tour GIF | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Documents Pack | All 8 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Pictures | The desktop, search and Files in dark and light, and the start screen | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
+| Documents Pack | All 7 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Print-ready documents (PDF, TeX, MD)
 

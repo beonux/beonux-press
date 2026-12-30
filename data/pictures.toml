@@ -1,0 +1,14 @@
+# Every picture of Beonux that the press room shows or packs. A picture is taken from a finished image, never drawn.
+# name = the file without its language, size and version. taken = the job of beonux-core that took it. run = its number.
+# scripts/check_pictures.py compares the gallery, the press kit and the slides with this list.
+version = "0.0.1"
+address = "https://cloudcdn.pro/beonux/v1/images/press/"
+
+[pictures]
+desktop-dark = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+desktop-light = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+search-dark = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+search-light = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+files-dark = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+files-light = { taken = "test-pictures", run = 0, languages = ["en", "fr"], width = 3840, height = 2400 }
+start-dark = { taken = "test-install", run = 52782015191, languages = ["en"], width = 1280, height = 800 }

@@ -366,7 +366,7 @@
     \begin{scope}
       \clip[rounded corners=6pt] ([xshift=-172.7mm, yshift=-44mm]current page.north east) rectangle ++(152.7mm,-94.3mm);
       \node[anchor=center, inner sep=0pt] at ([xshift=-96.35mm, yshift=-91.15mm]current page.north east)
-        {\includegraphics[height=94.6mm]{#1}};
+        {\includegraphics[width=152.9mm]{#1}};
     \end{scope}
   \end{tikzpicture}\ignorespaces
 }

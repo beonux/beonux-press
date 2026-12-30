@@ -32,6 +32,7 @@ previews:
 
 check:
 	@python3 scripts/check-diagrams.py
+	@python3 scripts/check_pictures.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
@@ -40,7 +41,6 @@ check:
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
 	@test "$$(cat CNAME)" = "media.beonux.com"
 	@test -f tex/beonux-press.cls
-	@test -f assets/beonux-demo.gif
 	@echo "[check] beonux-press checks passed."
 
 # The tests read the built pages, so the build comes first.

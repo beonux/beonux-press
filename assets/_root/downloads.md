@@ -4,14 +4,14 @@
 
 ## Media bundles (ZIP)
 
-Each ZIP puts our logos, shots, and PDFs in clean, numbered folders. Pick one full pack or grab just what you need.
+Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one full pack or grab just what you need.
 
 | Bundle | Contents | Download |
 | --- | --- | --- |
-| Complete Press Kit | All logos, screenshots, wallpapers, 8 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Complete Press Kit | All logos and pictures, the fonts, 7 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Brand Logos Pack | Plain `b` symbol & wordmarks (Dusk + Porcelain, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
-| Visuals & Wallpapers | Desktop captures, Plymouth Dusk/Porcelain, folds, 4K tour GIF | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Documents Pack | All 8 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Pictures | The desktop, search and Files in dark and light, and the start screen | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
+| Documents Pack | All 7 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Print-ready documents (PDF, TeX, MD)
 

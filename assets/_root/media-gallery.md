@@ -1,45 +1,40 @@
-# Screenshots & b-roll
+# Pictures you can print
 
-> Download crisp desktop screenshots, boot screens, and official Dusk and Porcelain wallpapers.
+> Real pictures of Beonux, in dark and light. We took each one from a finished system, and drew none of them.
 
-## Desktop and launcher captures
-
-Download every visual in one archive: [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip).
+## On the screen
 
   
-    <img src="/images/screen-desktop.jpg" alt="Beonux OS Dusk desktop with dock and top bar" />
-    **Dusk desktop** — Beonux Shell.
-    <a href="/images/screen-desktop.jpg" download>Download JPG</a>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-1280-0.0.1.jpg" alt="The Beonux desktop with two windows side by side" width="1280" height="800" />
+    **The desktop.** Your windows stand side by side, so none hides another.
+    [Dark, full size](https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-0.0.1.jpg) [Light, full size](https://cloudcdn.pro/beonux/v1/images/press/desktop-light-en-0.0.1.jpg)
   
   
-    <img src="/images/screen-launcher.jpg" alt="Beonux search window above the dock" />
-    **Search** — Apps, files and the assistant.
-    <a href="/images/screen-launcher.jpg" download>Download JPG</a>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-1280-0.0.1.jpg" alt="The search window of Beonux, with a list of apps" width="1280" height="800" />
+    **Search.** Type a few letters to open an app or find a file.
+    [Dark, full size](https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-0.0.1.jpg) [Light, full size](https://cloudcdn.pro/beonux/v1/images/press/search-light-en-0.0.1.jpg)
   
   
-    <img src="/images/screen-files.jpg" alt="Yazi file manager running inside Kitty on Beonux" />
-    **Files in Kitty** — Keyboard-first Yazi workflow.
-    <a href="/images/screen-files.jpg" download>Download JPG</a>
-  
-
-## Boot splash and wallpapers
-
-  
-    <img src="/images/plymouth-dusk.png" alt="Beonux Dusk Plymouth boot splash with centered plain b" />
-    **Boot splash (Dusk)** — Centered plain b and hairline bar.
-    <a href="/images/plymouth-dusk.png" download>Download PNG</a>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-1280-0.0.1.jpg" alt="Files, showing the folders of a person" width="1280" height="800" />
+    **Files.** Your folders, your photos and your documents in one window.
+    [Dark, full size](https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-0.0.1.jpg) [Light, full size](https://cloudcdn.pro/beonux/v1/images/press/files-light-en-0.0.1.jpg)
   
   
-    <img src="/images/plymouth-porcelain.png" alt="Beonux Porcelain light Plymouth boot splash" />
-    **Boot splash (Porcelain)** — Daylight startup screen.
-    <a href="/images/plymouth-porcelain.png" download>Download PNG</a>
-  
-  
-    <img src="/images/wallpaper-dark.jpg" alt="Official Beonux Dusk fold wallpaper" />
-    **Dusk &amp; Porcelain folds** — Official backdrop pair.
-    <a href="/images/wallpaper-dark.jpg" download>Dusk JPG</a> <a href="/images/wallpaper-light.jpg" download>Porcelain JPG</a>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg" alt="The start screen: the letter b, and a field for the passphrase" width="1280" height="800" />
+    **The start screen.** When the disk is encrypted, Beonux asks for your passphrase first.
+    [Dark, full size](https://cloudcdn.pro/beonux/v1/images/press/start-dark-en-0.0.1.jpg)
   
 
-## Suggested captions
+Want them all? Take the [pictures in one file](/downloads/beonux-screenshots-0.0.1.zip). The start screen has 1280 by 800 pixels. That is enough for a web page, but not for a full page in print.
 
-Use clear, factual captions. Label the desktop tour GIF as a Beonux Shell demonstration rather than an installer benchmark.
+## Wallpapers
+
+  
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six wallpapers, each half in dark and half in light: balloon, peak, golden light, boat, jetty and peacock" width="1280" height="800" />
+  
+
+Six pictures come with Beonux, each for dark and light. They are free for any use, and you need not ask us. The [wallpapers page](https://github.com/beonux/beonux-wallpapers) has every full-size file and names each photographer.
+
+## Words for your captions
+
+Please write “Beonux 0.0.1” under a picture. You may crop it, but please keep what the screen shows. The [logo rules](/brand-assets/) apply to the letter b.

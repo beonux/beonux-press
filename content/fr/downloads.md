@@ -69,7 +69,7 @@ grp_ref: "Fichiers & contact"
 side_release: "Communiqué de presse"
 side_facts: "Fiche technique"
 side_brand: "Logos & charte"
-side_media: "Captures & visuels"
+side_media: "Images"
 side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
@@ -78,7 +78,7 @@ side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
 copyright: "Code sous licence MIT ou Apache-2.0."
-screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
+screenshot_alt: "Le bureau de Beonux, avec deux fenêtres côte à côte"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -127,10 +127,10 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/scripts/package-med
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/media-gallery/"
-related_1_label: "Captures & visuels"
-related_2_href: "/fr/brand-assets/"
-related_2_label: "Logos & charte"
+related_1_href: "/fr/brand-assets/"
+related_1_label: "Logos & charte"
+related_2_href: "/fr/media-gallery/"
+related_2_label: "Images"
 related_3_href: "/fr/press-release/"
 related_3_label: "Communiqué de presse"
 ---
@@ -141,10 +141,10 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 
 | Archive | Contenu | Lien |
 | --- | --- | --- |
-| Kit presse complet | Logos, captures, fonds, 8 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Kit presse complet | Logos et images, polices, 7 PDF, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Pack logos | Logo `b` et logotypes (Dusk + Porcelaine, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
-| Visuels et fonds | Captures bureau, boot Dusk/Porcelaine, fonds, GIF 4K | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Pack documents | Les 8 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Images | Le bureau, la recherche et Fichiers en sombre et en clair, et l’écran de démarrage | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
+| Pack documents | Les 7 PDF + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Documents imprimables (PDF, TeX, MD)
 
