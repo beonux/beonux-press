@@ -22,7 +22,7 @@ from devtools import CDPClient, find_browser, headless_page, serve, wait_until_l
 
 ROOT = Path(__file__).resolve().parent.parent
 ROUTE_BATCH, AT_ONCE = 3, 4
-BASE, STYLES = "_layouts/base.html", "_layouts/styles.css"
+BASE, STYLES = "_layouts/base.html", "styles/"
 PHONE_HEIGHT = 844
 
 # ---------------------------------------------------------------------------

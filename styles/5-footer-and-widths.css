@@ -1,0 +1,179 @@
+/* ---------- footer ---------- */
+.footer { background: var(--surface); padding: var(--space-l) 0 var(--space-m); font-size: var(--step--1); }
+.footer-in { display: grid; gap: var(--space-m) var(--space-l); grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); align-items: start; }
+.footer-name { display: inline-flex; align-items: center; gap: var(--space-2xs); font-weight: 600; font-size: var(--step-0); color: var(--ink); }
+.footer-name .theme-mark { width: 24px; height: 24px; }
+.footer-note { margin-top: var(--space-2xs); max-width: var(--measure); color: var(--ink-muted); }
+.footer-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-m); list-style: none; padding: 0; margin: 0; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--ink-soft); text-decoration: none; }
+.footer-nav a:hover { color: var(--accent-hover); text-decoration: underline; }
+.footer-legal { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-m); margin-top: var(--space-m); padding-top: var(--space-s); }
+/* The rule sits inside the shell padding, on the same edges as the text. */
+.footer-legal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: var(--gutter);
+  height: 1px;
+  background: var(--hair);
+}
+.footer-legal p { color: var(--ink-muted); }
+.footer-credit a { color: var(--ink-soft); }
+.footer-credit a:hover { color: var(--accent-hover); }
+
+/* ---------- motion ---------- *
+ * Tiles rise a few pixels as they scroll into view. Transform only, so no
+ * layout shift and no change to painted contrast; off for anyone who asks
+ * for reduced motion, and absent where scroll timelines are unsupported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .topics li, .answer-demo {
+      animation: lu-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+  .topic, .btn, .tasks a, .pager-link, .chip, .find-opt, .side-list a { transition: background-color 0.2s, color 0.2s; }
+}
+@keyframes lu-rise { from { transform: translateY(1rem); } to { transform: none; } }
+
+/* ---------- widths ---------- */
+@media (max-width: 80rem) {
+  .doc-main { grid-template-columns: minmax(0, 1fr); }
+  .doc-main > .doc-toc { grid-column: 1; grid-row: auto; position: static; margin-top: var(--space-s); padding: var(--space-3xs) 0; border-radius: var(--space-s); background: var(--surface); }
+  .doc-toc .fold-h { padding: 0 var(--space-s); }
+  .doc-toc .toc-list { border: 0; padding: 0 var(--space-3xs) var(--space-2xs); }
+  .doc-toc .toc-list a { border-radius: var(--r); }
+}
+@media (max-width: 68rem) {
+  .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+/* Below this the search field steps into its own row, opened by the
+ * search button, so the nav labels keep one line in any language. */
+@media (max-width: 68rem) {
+  .masthead-in { flex-wrap: wrap; }
+  /* On a phone the name and the four controls share one row. */
+  @media (max-width: 30rem) { .masthead-in { column-gap: 0; padding-inline: .75rem; } .masthead-tools { gap: 0; } .brand { gap: .35rem; font-size: 1rem; } }
+  .masthead-tools { margin-inline-start: auto; }
+  :root:not(.no-js) #find-toggle { display: inline-flex; }
+  .find { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--space-2xs); }
+  :root:not(.no-js) .find:not(.is-shown) { display: none; }
+  .find-panel { left: 0; right: 0; width: auto; }
+}
+@media (max-width: 60rem) {
+  .brand { margin-inline-end: auto; }
+  :root:not(.no-js) .nav-btn { display: inline-flex; }
+  .masthead-tools { order: 2; }
+  .site-nav { order: 4; width: 100%; }
+  :root:not(.no-js) .site-nav:not(.is-open) { display: none; }
+  .nav-list { flex-direction: column; padding-bottom: var(--space-2xs); }
+  .no-js .nav-list { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+  .nav-list a { font-size: var(--step-0); padding-inline: 0; }
+}
+@media (max-width: 56rem) {
+  .doc-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .doc-main { grid-column: 1; grid-row: 1; padding-top: var(--space-m); }
+  .doc-side { grid-column: 1; grid-row: 2; position: static; max-height: none; margin-top: var(--space-l); padding: var(--space-3xs) 0; border: 0; border-radius: var(--space-s); background: var(--surface); }
+  .doc-side .fold-h { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-s); font-weight: 600; cursor: pointer; }
+  .doc-side nav { padding: 0 var(--space-3xs) var(--space-2xs); }
+  .doc-side .side-list a[aria-current] { background: var(--bg); }
+  .footer-in { grid-template-columns: minmax(0, 1fr); }
+  .footer-nav ul { justify-content: flex-start; }
+}
+@media (max-width: 40rem) {
+  .hero { padding: var(--space-xl) 0 var(--space-l); }
+  .band { padding: var(--space-l) 0; }
+  .topics { grid-template-columns: minmax(0, 1fr); }
+  .topic { padding: var(--space-s) var(--space-m); }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager-next { grid-column: 1; }
+  .answer-demo { padding: var(--space-s); }
+  .doc-main { padding-top: var(--space-m); }
+}
+
+/* The page comes with its folds open, for a reader without scripts. On a narrow
+ * screen main.js closes them: show them closed from the start, or all below jumps. */
+@media (max-width: 80rem) { html:not(.no-js) .doc-toc.fold:not(.is-set) > :not(summary) { display: none; } }
+@media (max-width: 56rem) { html:not(.no-js) .doc-side.fold:not(.is-set) > :not(summary) { display: none; } }
+.fold-h { list-style: none; }
+.fold-h::-webkit-details-marker { display: none; }
+.fold-h::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: auto var(--space-3xs);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+details[open] > .fold-h::after { transform: rotate(-135deg); }
+.no-js .find, .no-js #find-toggle, .no-js [data-ask], .no-js [data-copy-md] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Increase Contrast: soft inks collapse onto full ink, hairlines become
+ * the gated control border. */
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    --ink-soft: var(--ink);
+    --ink-muted: var(--ink);
+    --hair: var(--line);
+  }
+}
+
+/* Forced colours: nothing carried by colour alone may disappear. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  a { color: LinkText; }
+  a:visited { color: VisitedText; }
+  .btn, .btn-primary, .copy-btn, .chip, .find {
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .topic, .callout, .tabs, .code-wrap, .term, .find-panel, .pager-link, .answer-demo { border: 1px solid CanvasText; }
+  .side-list a[aria-current], .toc-list a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .tab-list button[aria-selected="true"], .find-opt[aria-selected="true"] { outline: 2px solid Highlight; }
+  .skip-link { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+}
+
+/* Wide colour (Display P3): only the accent tokens are restated, at the
+ * same luminance with an eighth more chroma. contrast.py holds these to the
+ * same thresholds as the sRGB values. */
+@media (color-gamut: p3) {
+  :root,
+  :root[data-theme="light"] {
+    --accent: color(display-p3 0.2719 0.1700 0.7457);
+    --accent-hover: color(display-p3 0.1924 0.1274 0.6314);
+    --focus: color(display-p3 0.2719 0.1700 0.7457);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: color(display-p3 0.7333 0.6875 1.0000);
+      --accent-hover: color(display-p3 0.8265 0.7985 1.0000);
+      --focus: color(display-p3 0.7333 0.6875 1.0000);
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: color(display-p3 0.7333 0.6875 1.0000);
+    --accent-hover: color(display-p3 0.8265 0.7985 1.0000);
+    --focus: color(display-p3 0.7333 0.6875 1.0000);
+  }
+}
+
+/* Bilingual safety net: a heading that cannot break pushes its grid past
+ * the viewport once the translation is longer. */
+h1, h2, h3, h4, p, li, dd, dt, figcaption { overflow-wrap: break-word; }
+
