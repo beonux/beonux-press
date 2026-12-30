@@ -113,7 +113,7 @@ lead: "Beonux is a free Linux desktop whose windows sit in one long row. It isn�
 cta_primary: "Get the press kit"
 cta_secondary: "Read the release"
 row_suffix: ""
-machines_label: "Illustration: a laptop plugged into a larger display on its right, both running Beonux. Each screen has its own row of windows. Option, Command and right arrow go along the laptop’s row to Audio Player. Pressed again, they go on to the display, past a terminal and photos to a web page, which scrolls, beside a holiday film of hot-air balloons."
+machines_label: "Illustration: a laptop plugged into a larger display on its right, both running Beonux. Each screen has its own row of windows. Option, Command and right arrow go along the laptop’s row: a plan for the weekend, System Settings, Audio Player. Pressed again, they go on to the display: a folder of photos, one of them large, and a film of a lake."
 pause_motion: "Pause the moving pictures"
 apps_note: "The apps shown are examples. Audio Player isn’t out yet."
 hero_meta: "Draft until launch · press@beonux.com"
