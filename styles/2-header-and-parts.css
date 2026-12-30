@@ -223,7 +223,6 @@ kbd {
   text-decoration: none;
   cursor: pointer;
 }
-.chip:first-child { margin-inline-start: calc(-1 * var(--space-2xs)); }
 .chip:hover { background: var(--surface); color: var(--accent-hover); }
 .method {
   display: inline-flex;

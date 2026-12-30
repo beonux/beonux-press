@@ -26,7 +26,7 @@ body:has(.machines) .masthead { background: var(--stage); border-color: transpar
 .opening :is(.btn, .more) { font-weight: 550; font-size: calc(.9375 * var(--unit)); }
 @container (max-height: 18rem) { .machines .press { display: none; } }
 /* The narrowest phones keep one row: the sign stands for the name. */
-@media (max-width: 23.5rem) { .masthead .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .masthead .brand { min-width: 44px; } }
+@media (max-width: 26rem) { .masthead .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .masthead .brand { min-width: 44px; } }
 @media (max-width: 60rem) { .no-js .nav-list { column-gap: .6rem; } .no-js .nav-list a { font-size: 1rem; } }
 @media (max-width: 34.99rem) { #main .opening .hero-h { max-width: 7ch; } }
 .machines img, .machines video { display: block; max-width: none; border-radius: 0; }
