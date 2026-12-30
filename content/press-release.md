@@ -135,8 +135,8 @@ related_1_href: "/leadership/"
 related_1_label: "Who makes Beonux"
 related_2_href: "/faq/"
 related_2_label: "Press FAQ"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_3_href: "/briefing-deck/"
+related_3_label: "Briefing deck"
 ---
 
 ## Status and formats
@@ -171,7 +171,9 @@ Free, open, and built without accounts or noise, Beonux does not ask for your at
 
 ## Availability
 
-Beonux is free and open source. You can try it from a USB stick before you install anything. This first version has only been tested in virtual machines. There is no guaranteed support yet, so keep a second computer.
+Beonux is free, and our software is open source. The icons, the logo and the name are protected.
+
+You can try it from a USB stick before you install anything. This first version has only been tested in virtual machines. There is no guaranteed support yet, so keep a second computer.
 
 ## About Beonux
 
