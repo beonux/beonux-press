@@ -131,7 +131,7 @@
 \def\beonux@docTitle{Beonux OS Press Kit}
 \def\beonux@docSubtitle{}
 \def\beonux@docVersion{0.0.1}
-\def\beonux@docDate{December 2026}
+\def\beonux@docDate{}
 \def\beonux@docKicker{PRESS KIT}
 \def\beonux@docBadge{PREVIEW}
 \def\beonux@assetDir{assets}
@@ -339,7 +339,7 @@
         at ([xshift=22mm, yshift=16mm]current page.south west) {beonux};
       \node[anchor=south east, inner sep=0pt, text=beonuxCoverFoot, font=\fontsize{8.5}{10}\selectfont]
         at ([xshift=-22mm, yshift=16.5mm]current page.south east)
-        {Version \beonux@docVersion\ \beonuxdot{} \beonux@docDate\ \beonuxdot{} Beonux Press Kit};
+        {Version \beonux@docVersion\ifx\beonux@docDate\@empty\else\ \beonuxdot{} \beonux@docDate\fi\ \beonuxdot{} Beonux Press};
     \end{tikzpicture}%
     \null\par\vspace*{0.27\textheight}%
     {\fontsize{9}{11}\selectfont\bfseries\color{beonuxPeriwinkle}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxIndigo]{\beonux@docBadge}\par}

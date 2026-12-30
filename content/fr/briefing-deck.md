@@ -78,7 +78,7 @@ side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
 copyright: "Code sous licence MIT ou Apache-2.0."
-screenshot_alt: "Le bureau de Beonux, avec deux fenêtres côte à côte"
+screenshot_alt: "Le bureau Beonux : une liste, une photo et un dossier de photos, côte à côte"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -109,7 +109,7 @@ description: "Montrez Beonux OS 0.0.1 en cinq grandes images : les fenêtres cô
 keywords: "presentation beonux, slides presse, briefing"
 translation_key: "briefing-deck"
 headline: "Présentation presse"
-lead: "Six diapositives pour montrer Beonux à un journaliste. Leurs textes sont en anglais."
+lead: "Six diapositives pour montrer Beonux à un journaliste."
 crumb: "Présentation presse"
 group_label: "Visuels & marque"
 toc_1: "Télécharger la présentation"
@@ -121,7 +121,7 @@ prev_label: "Images"
 next_href: "/fr/reviewers-guide/"
 next_label: "Guide des testeurs"
 md_url: "/fr/briefing-deck.md"
-edit_href: "https://github.com/beonux/beonux-press/blob/main/briefing-deck/beonux-briefing-deck.md"
+edit_href: "https://github.com/beonux/beonux-press/blob/main/briefing-deck/beonux-briefing-deck-fr.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
@@ -129,14 +129,14 @@ related_1_href: "/fr/media-gallery/"
 related_1_label: "Images"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
-related_3_href: "/fr/press-release/"
-related_3_label: "Communiqué de presse"
+related_3_href: "/fr/downloads/"
+related_3_label: "Tous les fichiers (ZIP/PDF)"
 ---
 
 ## Télécharger la présentation
 
-- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (A4 paysage, 6 pages)
-- [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
+- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck-fr.pdf) (A4 paysage, 6 pages)
+- [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck-fr.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck-fr.md)
 
 ## Le plan, écran par écran
 

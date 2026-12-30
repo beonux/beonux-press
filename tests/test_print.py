@@ -49,7 +49,7 @@ class TestDocuments(unittest.TestCase):
                 r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")
             ):
                 said.setdefault(name, set()).add(int(count))
-        self.assertEqual(len(said), 5)
+        self.assertEqual(len(said), 6)
         for path in ROOT.glob("*/*.pdf"):
             info = subprocess.check_output(["pdfinfo", str(path)], text=True)
             with self.subTest(document=path.name):

@@ -78,7 +78,7 @@ side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
 copyright: "Code under MIT or Apache-2.0."
-screenshot_alt: "The Beonux desktop with two windows side by side"
+screenshot_alt: "The Beonux desktop: a list, a photo and a folder of photos, side by side"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -144,12 +144,12 @@ related_3_label: "Logos & brand rules"
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-light-en-0.0.1.jpg">Light, full size</a></p>
   </div>
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-1280-0.0.1.jpg" alt="The search window of Beonux, with a list of apps" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-1280-0.0.1.jpg" alt="The launcher: “system settings” typed, and System Settings found" width="1280" height="800" />
     <p class="press-cap"><strong>Search.</strong> Type a few letters to open an app or find a file.</p>
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/search-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/search-light-en-0.0.1.jpg">Light, full size</a></p>
   </div>
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-1280-0.0.1.jpg" alt="Files, showing the folders of a person" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-1280-0.0.1.jpg" alt="A folder with six photos in Files" width="1280" height="800" />
     <p class="press-cap"><strong>Files.</strong> Your folders, your photos and your documents in one window.</p>
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/files-dark-en-0.0.1.jpg">Dark, full size</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/files-light-en-0.0.1.jpg">Light, full size</a></p>
   </div>

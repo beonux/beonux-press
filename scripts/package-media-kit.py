@@ -20,6 +20,7 @@ DOCS = [
     "reviewers-guide/beonux-v0.0.1-reviewers-guide",
     "faq/beonux-faq",
     "briefing-deck/beonux-briefing-deck",
+    "briefing-deck/beonux-briefing-deck-fr",
     "brand-guidelines/trademark-and-asset-usage",
 ]
 

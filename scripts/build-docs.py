@@ -109,6 +109,17 @@ DOCS: list[PressDoc] = [
         is_deck=True,
     ),
     PressDoc(
+        md_rel="briefing-deck/beonux-briefing-deck-fr.md",
+        theme="dusk",
+        orientation="landscape",
+        kicker="PRÉSENTATION",
+        badge="DIAPOSITIVES",
+        cover_title="Voici Beonux",
+        cover_subtitle="Cinq images de ce qui change avec Beonux.",
+        is_deck=True,
+        lang="fr",
+    ),
+    PressDoc(
         md_rel="brand-guidelines/trademark-and-asset-usage.md",
         theme="porcelain",
         orientation="portrait",
@@ -129,8 +140,6 @@ DOCS: list[PressDoc] = [
     ),
 ]
 
-
-# A slide without a capture of its own shows the wallpaper, so nothing untested looks shown.
 
 # A French page says its language to a screen reader, and is not cut by the rules for English words.
 FRENCH = ["\\hypersetup{pdflang={fr}}", "\\hyphenpenalty=10000"]
@@ -161,7 +170,7 @@ def generate_tex(doc: PressDoc) -> str:
         f"\\beonuxTitle{{{tex_escape(doc.cover_title)}}}",
         f"\\beonuxSubtitle{{{tex_escape(doc.cover_subtitle)}}}",
         "\\beonuxVersion{0.0.1}",
-        f"\\beonuxDate{{{'' if doc.one_sheet else 'December 2026'}}}",
+        "\\beonuxDate{}",
         *(FRENCH if doc.lang == "fr" else []),
         f"\\beonuxKicker{{{tex_escape(doc.kicker)}}}",
         f"\\beonuxBadge{{{tex_escape(doc.badge)}}}",

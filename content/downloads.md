@@ -78,7 +78,7 @@ side_downloads: "All downloads (ZIP/PDF)"
 side_contact: "Press contacts"
 footer_note: "Official Beonux OS press room. Download verified PDFs, TeX sources, logos, and screenshots."
 copyright: "Code under MIT or Apache-2.0."
-screenshot_alt: "The Beonux desktop with two windows side by side"
+screenshot_alt: "The Beonux desktop: a list, a photo and a folder of photos, side by side"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -131,8 +131,8 @@ related_1_href: "/brand-assets/"
 related_1_label: "Logos & brand rules"
 related_2_href: "/media-gallery/"
 related_2_label: "Pictures"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_3_href: "/briefing-deck/"
+related_3_label: "Briefing deck"
 ---
 
 ## Media bundles (ZIP)
@@ -141,10 +141,10 @@ Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one
 
 | Bundle | Contents | Download |
 | --- | --- | --- |
-| Complete Press Kit | All logos and pictures, the fonts, 7 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
+| Complete Press Kit | All logos and pictures, the fonts, 8 PDFs, TeX, CLS, Markdown | [beonux-press-kit-0.0.1.zip](/downloads/beonux-press-kit-0.0.1.zip) |
 | Brand Logos Pack | Plain `b` symbol & wordmarks (Dusk + Porcelain, SVG + PNG) | [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) |
 | Pictures | The desktop, search and Files in dark and light, and the start screen | [beonux-screenshots-0.0.1.zip](/downloads/beonux-screenshots-0.0.1.zip) |
-| Documents Pack | All 7 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
+| Documents Pack | All 8 press PDFs + `.tex` + `beonux-press.cls` + `.md` | [beonux-documents-0.0.1.zip](/downloads/beonux-documents-0.0.1.zip) |
 
 ## Print-ready documents (PDF, TeX, MD)
 
@@ -156,6 +156,7 @@ Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one
 | Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
 | Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
+| Briefing Deck (French) | [PDF](/downloads/files/beonux-briefing-deck-fr.pdf) | [TeX](/downloads/files/beonux-briefing-deck-fr.tex) | [MD](/downloads/files/beonux-briefing-deck-fr.md) |
 | Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
 | LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
 

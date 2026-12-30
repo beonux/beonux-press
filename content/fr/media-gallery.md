@@ -78,7 +78,7 @@ side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
 copyright: "Code sous licence MIT ou Apache-2.0."
-screenshot_alt: "Le bureau de Beonux, avec deux fenêtres côte à côte"
+screenshot_alt: "Le bureau Beonux : une liste, une photo et un dossier de photos, côte à côte"
 issues_href: "https://github.com/beonux/beonux-press/issues"
 licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
 security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
@@ -127,10 +127,10 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/briefing-deck/"
-related_1_label: "Présentation presse"
-related_2_href: "/fr/brand-assets/"
-related_2_label: "Logos & charte"
+related_1_href: "/fr/brand-assets/"
+related_1_label: "Logos & charte"
+related_2_href: "/fr/briefing-deck/"
+related_2_label: "Présentation presse"
 related_3_href: "/fr/downloads/"
 related_3_label: "Tous les fichiers (ZIP/PDF)"
 ---
@@ -144,12 +144,12 @@ related_3_label: "Tous les fichiers (ZIP/PDF)"
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="La fenêtre de recherche de Beonux, avec une liste d’applis" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="Le lanceur : « paramètres système » tapé, et l’appli trouvée" width="1280" height="800" />
     <p class="press-cap"><strong>La recherche.</strong> Tapez quelques lettres pour ouvrir une appli ou trouver un fichier.</p>
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/search-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-fr-1280-0.0.1.jpg" alt="Fichiers, avec les dossiers d’une personne" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/files-dark-fr-1280-0.0.1.jpg" alt="Un dossier de six photos dans Fichiers" width="1280" height="800" />
     <p class="press-cap"><strong>Fichiers.</strong> Vos dossiers, vos photos et vos documents dans une seule fenêtre.</p>
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/files-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/files-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>

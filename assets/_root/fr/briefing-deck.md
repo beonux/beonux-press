@@ -1,11 +1,11 @@
 # Présentation presse
 
-> Six diapositives pour montrer Beonux à un journaliste. Leurs textes sont en anglais.
+> Six diapositives pour montrer Beonux à un journaliste.
 
 ## Télécharger la présentation
 
-- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck.pdf) (A4 paysage, 6 pages)
-- [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
+- [Présentation PDF paysage](/downloads/files/beonux-briefing-deck-fr.pdf) (A4 paysage, 6 pages)
+- [Source LaTeX (.tex)](/downloads/files/beonux-briefing-deck-fr.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck-fr.md)
 
 ## Le plan, écran par écran
 
