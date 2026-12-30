@@ -4,7 +4,7 @@
 
 ## Start with the desktop
 
-Use the [live guide](https://github.com/beonux/beonux-iso/blob/feat/v0.0.1/docs/LIVE-ISO.md) in a virtual machine without physical disks attached. Close the installer window. Confirming installation erases the selected disk.
+Use the [live guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) in a virtual machine without physical disks attached. Close the installer window. Confirming installation erases the selected disk.
 
 1. Start Kitty with **Super + Enter**. Open Files with **Super + Alt + E**.
 2. Add a browser. Press **Super + Alt + Left** twice, then **Super + Alt + Right**. Check that each window kept its width.

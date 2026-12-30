@@ -3,24 +3,24 @@
 ## Part 1: Release Phases
 
 ### Phase 1: Freeze & Green CI
-- [ ] Verify all 16 `beonux` PRs (`beonux-core`, `beonux-iso`, `beonux-calamares`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
-- [ ] Build signed `x86-64-v3` and `znver4` OS images + Live ISOs (`SHA256SUMS` + GPG signatures).
+- [ ] Verify all 14 `beonux` PRs (`beonux-core`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
+- [ ] Build signed `x86-64-v3` and `znver4` OS images (`SHA256SUMS` + GPG signatures).
 - [ ] Test Live USB boot + install on bare metal (AMD `znver4` desktop + an Intel Mac).
 
 ### Phase 2: Cloudflare, Email & Press
 - [ ] Deploy `beonux.github.io` (`beonux.com`) and `beonux-wiki` (`wiki.beonux.com`) to Cloudflare.
 - [ ] Configure Cloudflare Email Routing (`contact@beonux.com`, `security@beonux.com`, `press@beonux.com`, `hello@beonux.com`, `support@beonux.com` → Gmail) + Gmail "Send mail as" SMTP.
 - [ ] Verify Google Search Console, Bing Webmaster Tools, and `sitemap.xml` indexing.
-- [ ] Send the Reviewer's Guide + ISO link to early Linux YouTubers and press.
+- [ ] Send the Reviewer's Guide + download link to early Linux YouTubers and press.
 
 ### Phase 3: Final Pre-Flight
-- [ ] Tag `v0.0.1` across `beonux-core`, `beonux-iso`, `beonux-settings`, `beonux-upgrade`.
-- [ ] Upload final ISO artifacts + `SHA256SUMS` to GitHub Releases (`beonux/beonux-iso`).
+- [ ] Tag `v0.0.1` across `beonux-core`, `beonux-settings`, `beonux-upgrade`.
+- [ ] Upload the final images + `SHA256SUMS` to GitHub Releases (`beonux/beonux-core`).
 - [ ] Pre-stage release announcement posts and DistroWatch email (`distro@distrowatch.com`).
 
 ### Phase 4: Launch
 - [ ] Publish GitHub Releases (`v0.0.1`).
-- [ ] Send DistroWatch (`distro@distrowatch.com`) + DistroWiz submissions with direct ISO URL and `SHA256SUMS`.
+- [ ] Send DistroWatch (`distro@distrowatch.com`) + DistroWiz submissions with the direct download URL and `SHA256SUMS`.
 - [ ] Publish launch announcement to Hacker News (`Show HN`), Reddit (`r/Linux`, `r/DistroHopping`), Mastodon/Fosstodon (`#Linux`), and Lobsters.
 - [ ] Send press release to 9to5Linux, It's FOSS, Linuxiac, Phoronix, LWN.net, LXer, Linux Today, and Linux podcasts.
 

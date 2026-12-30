@@ -131,8 +131,8 @@ related_1_href: "/brand-assets/"
 related_1_label: "Logos & brand rules"
 related_2_href: "/media-gallery/"
 related_2_label: "Screenshots & b-roll"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 ## Media bundles (ZIP)

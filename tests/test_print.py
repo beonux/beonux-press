@@ -57,9 +57,10 @@ class TestDocuments(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext is not here")
     def test_words_can_be_copied(self) -> None:
-        """A hyphen between capitals stays when somebody copies the text, as in ROYAUME-UNI."""
+        """Hyphens, brackets and minus signs stay when somebody copies the text, as in ROYAUME-UNI or (Dusk."""
         for path in ROOT.glob("*/*.pdf"):
-            wanted = set(re.findall(r"\b[A-Z]{2,}-[A-Z0-9]{2,}\b", re.sub(r"`[^`]*`|\([^)]*\)", "", path.with_suffix(".md").read_text(encoding="utf-8"))))
+            source = re.sub(r"\]\([^)]*\)|<[^>]*>|https?://\S+|[`*]", " ", path.with_suffix(".md").read_text(encoding="utf-8"))
+            wanted = set(re.findall(r"(?<![\w/.-])(?:\w+(?:-\w+)+|[(\u2212]\w+)", source))
             text = re.sub(r"\s", "", subprocess.check_output(["pdftotext", str(path), "-"], text=True))
             with self.subTest(document=path.name):
                 self.assertEqual({word for word in wanted if word not in text}, set())

@@ -11,7 +11,7 @@
 
 ## Hands-on test route
 
-Boot the Live ISO in a clean VM or on spare bare metal. Close the installer unless you plan to wipe the chosen disk.
+Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Close the installer unless you plan to wipe the chosen disk.
 
 1. Open Kitty with **Super + Enter** and Files with **Super + Alt + E**.
 2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.

@@ -129,10 +129,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/faq/"
 related_1_label: "Press FAQ"
-related_2_href: "/briefing-deck/"
-related_2_label: "Briefing deck"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_2_href: "/press-release/"
+related_2_label: "Press release"
+related_3_href: "/briefing-deck/"
+related_3_label: "Briefing deck"
 ---
 
 ## Status and downloads
@@ -146,7 +146,7 @@ related_3_label: "Press release"
 
 ## Hands-on test route
 
-Boot the Live ISO in a clean VM or on spare bare metal. Close the installer unless you plan to wipe the chosen disk.
+Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Close the installer unless you plan to wipe the chosen disk.
 
 1. Open Kitty with **Super + Enter** and Files with **Super + Alt + E**.
 2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.

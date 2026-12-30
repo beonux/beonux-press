@@ -186,9 +186,11 @@ window.visits = (() => {
     await until(() => one('.find-answer', panel()), 'the question on the front page gets no answer');
     must(field().value === question, 'the question is not shown');
     must(one('.find-cite', panel()), 'the answer does not name its source');
-    const copy = one('.term .copy-btn');
-    copy.click();
-    await until(() => window.copied === one('.term pre').textContent.trim(), 'the commands are not copied');
+  }
+
+  async function commands() {
+    one('.code-wrap .copy-btn').click();
+    await until(() => window.copied === one('.code-wrap pre').textContent.trim(), 'the commands are not copied');
   }
 
   async function tabs() {
@@ -311,6 +313,6 @@ window.visits = (() => {
     must(one('.motion-toggle').hidden, 'there is a pause button with nothing to pause');
   }
 
-  return {opening, noFilm, still, guide, folds, shortcuts, header, copyFails, theme, savedTheme, noStorage, language, search, searchFails, front,
+  return {opening, noFilm, still, guide, folds, shortcuts, header, copyFails, theme, savedTheme, noStorage, language, search, searchFails, front, commands,
     tabs, noCopies, answers, bare, empty};
 })();

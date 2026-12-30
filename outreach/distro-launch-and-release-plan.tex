@@ -15,8 +15,8 @@
 \section{Part 1: Release Phases}
 \subsection{Phase 1: Freeze \& Green CI}
 \begin{itemize}
-\item[\beonuxbox] Verify all 16 \beonuxcode{beonux} PRs (\beonuxcode{beonux-core}, \beonuxcode{beonux-iso}, \beonuxcode{beonux-calamares}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-ai}, \beonuxcode{beonux-plymouth}, \beonuxcode{beonux-upgrade}, \beonuxcode{beonux-recovery}, \beonuxcode{beonux-decisions}, \beonuxcode{beonux-shell}, \beonuxcode{beonux-icons}, \beonuxcode{beonux-fonts}, \beonuxcode{beonux-wiki}, \beonuxcode{beonux-press}, \beonuxcode{beonux.github.io}, \beonuxcode{.github}) are 100\% green and merged to \beonuxcode{main}.
-\item[\beonuxbox] Build signed \beonuxcode{x86-64-v3} and \beonuxcode{znver4} OS images + Live ISOs (\beonuxcode{SHA256SUMS} + GPG signatures).
+\item[\beonuxbox] Verify all 14 \beonuxcode{beonux} PRs (\beonuxcode{beonux-core}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-ai}, \beonuxcode{beonux-plymouth}, \beonuxcode{beonux-upgrade}, \beonuxcode{beonux-recovery}, \beonuxcode{beonux-decisions}, \beonuxcode{beonux-shell}, \beonuxcode{beonux-icons}, \beonuxcode{beonux-fonts}, \beonuxcode{beonux-wiki}, \beonuxcode{beonux-press}, \beonuxcode{beonux.github.io}, \beonuxcode{.github}) are 100\% green and merged to \beonuxcode{main}.
+\item[\beonuxbox] Build signed \beonuxcode{x86-64-v3} and \beonuxcode{znver4} OS images (\beonuxcode{SHA256SUMS} + GPG signatures).
 \item[\beonuxbox] Test Live USB boot + install on bare metal (AMD \beonuxcode{znver4} desktop + an Intel Mac).
 \end{itemize}
 \subsection{Phase 2: Cloudflare, Email \& Press}
@@ -24,18 +24,18 @@
 \item[\beonuxbox] Deploy \beonuxcode{beonux.github.io} (\beonuxcode{beonux.com}) and \beonuxcode{beonux-wiki} (\beonuxcode{wiki.beonux.com}) to Cloudflare.
 \item[\beonuxbox] Configure Cloudflare Email Routing (\beonuxcode{contact@beonux.com}, \beonuxcode{security@beonux.com}, \beonuxcode{press@beonux.com}, \beonuxcode{hello@beonux.com}, \beonuxcode{support@beonux.com} \beonuxarrow{} Gmail) + Gmail "Send mail as" SMTP.
 \item[\beonuxbox] Verify Google Search Console, Bing Webmaster Tools, and \beonuxcode{sitemap.xml} indexing.
-\item[\beonuxbox] Send the Reviewer's Guide + ISO link to early Linux YouTubers and press.
+\item[\beonuxbox] Send the Reviewer's Guide + download link to early Linux YouTubers and press.
 \end{itemize}
 \subsection{Phase 3: Final Pre-Flight}
 \begin{itemize}
-\item[\beonuxbox] Tag \beonuxcode{v0.0.1} across \beonuxcode{beonux-core}, \beonuxcode{beonux-iso}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-upgrade}.
-\item[\beonuxbox] Upload final ISO artifacts + \beonuxcode{SHA256SUMS} to GitHub Releases (\beonuxcode{beonux/beonux-iso}).
+\item[\beonuxbox] Tag \beonuxcode{v0.0.1} across \beonuxcode{beonux-core}, \beonuxcode{beonux-settings}, \beonuxcode{beonux-upgrade}.
+\item[\beonuxbox] Upload the final images + \beonuxcode{SHA256SUMS} to GitHub Releases (\beonuxcode{beonux/beonux-core}).
 \item[\beonuxbox] Pre-stage release announcement posts and DistroWatch email (\beonuxcode{distro@distrowatch.com}).
 \end{itemize}
 \subsection{Phase 4: Launch}
 \begin{itemize}
 \item[\beonuxbox] Publish GitHub Releases (\beonuxcode{v0.0.1}).
-\item[\beonuxbox] Send DistroWatch (\beonuxcode{distro@distrowatch.com}) + DistroWiz submissions with direct ISO URL and \beonuxcode{SHA256SUMS}.
+\item[\beonuxbox] Send DistroWatch (\beonuxcode{distro@distrowatch.com}) + DistroWiz submissions with the direct download URL and \beonuxcode{SHA256SUMS}.
 \item[\beonuxbox] Publish launch announcement to Hacker News (\beonuxcode{Show HN}), Reddit (\beonuxcode{r/Linux}, \beonuxcode{r/DistroHopping}), Mastodon/Fosstodon (\beonuxcode{\#Linux}), and Lobsters.
 \item[\beonuxbox] Send press release to 9to5Linux, It's FOSS, Linuxiac, Phoronix, LWN.net, LXer, Linux Today, and Linux podcasts.
 \end{itemize}

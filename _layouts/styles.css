@@ -547,7 +547,6 @@ kbd {
 }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-m); margin-top: var(--space-m); }
 .hero .hero-actions { justify-content: center; }
-.hero-term { max-width: var(--measure); margin-top: var(--space-xl); text-align: start; }
 .hero-meta { margin-top: var(--space-s); font-size: var(--step--1); color: var(--ink-muted); }
 
 .band { padding: var(--space-xl) 0; }
