@@ -82,7 +82,7 @@
   --warn-soft: #fbf1dc;
   --warn-ink: #6b4500;
   --nav-glass: rgb(247 246 242 / 0.86);
-  --beonux-wall: url('/images/wallpaper-light.jpg');
+  --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp');
   /* Code listings: crisp porcelain panel in light, Dusk card in dark. */
   --code-bg: #ffffff;
   --code-ink: #0d0d18;
@@ -117,7 +117,7 @@
   --warn-soft: #2e2410;
   --warn-ink: #ffd27a;
   --nav-glass: rgb(13 13 24 / 0.86);
-  --beonux-wall: url('/images/wallpaper-dark.jpg');
+  --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');
   --code-bg: #161626;
   --code-ink: #f3f4f8;
   --code-muted: #a4a6be;
@@ -152,7 +152,7 @@
     --warn-soft: #2e2410;
     --warn-ink: #ffd27a;
     --nav-glass: rgb(13 13 24 / 0.86);
-    --beonux-wall: url('/images/wallpaper-dark.jpg');
+    --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');
     --code-bg: #161626;
     --code-ink: #f3f4f8;
     --code-muted: #a4a6be;

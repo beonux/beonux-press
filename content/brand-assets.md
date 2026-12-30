@@ -141,22 +141,22 @@ Grab the complete logo pack in [beonux-logos-0.0.1.zip](/downloads/beonux-logos-
 
 <div class="press-grid">
   <div class="press-card">
-    <div class="press-specimen press-specimen-dusk"><img src="/images/beonux-symbol-white.svg" alt="White plain b symbol on Dusk surface" /></div>
+    <div class="press-specimen press-specimen-dusk"><img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-white-0.0.1.svg" alt="White plain b symbol on Dusk surface" /></div>
     <p class="press-cap"><strong>Plain b symbol (Dusk)</strong> — Use on dark surfaces.</p>
     <p class="press-links"><a href="/images/beonux-symbol-white.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP (SVG+PNG)</a></p>
   </div>
   <div class="press-card">
-    <div class="press-specimen press-specimen-porcelain"><img src="/images/beonux-symbol-black.svg" alt="Dark plain b symbol on Porcelain surface" /></div>
+    <div class="press-specimen press-specimen-porcelain"><img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-black-0.0.1.svg" alt="Dark plain b symbol on Porcelain surface" /></div>
     <p class="press-cap"><strong>Plain b symbol (Porcelain)</strong> — Use on light surfaces.</p>
     <p class="press-links"><a href="/images/beonux-symbol-black.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP (SVG+PNG)</a></p>
   </div>
   <div class="press-card">
-    <div class="press-specimen press-specimen-dusk"><img src="/images/beonux-wordmark-white.svg" alt="White Beonux wordmark on Dusk surface" /></div>
+    <div class="press-specimen press-specimen-dusk"><img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-white-0.0.1.svg" alt="White Beonux wordmark on Dusk surface" /></div>
     <p class="press-cap"><strong>Beonux wordmark (Dusk)</strong> — Full lockup for dark headers.</p>
     <p class="press-links"><a href="/images/beonux-wordmark-white.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
-    <div class="press-specimen press-specimen-porcelain"><img src="/images/beonux-wordmark-black.svg" alt="Dark Beonux wordmark on Porcelain surface" /></div>
+    <div class="press-specimen press-specimen-porcelain"><img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg" alt="Dark Beonux wordmark on Porcelain surface" /></div>
     <p class="press-cap"><strong>Beonux wordmark (Porcelain)</strong> — Full lockup for light print.</p>
     <p class="press-links"><a href="/images/beonux-wordmark-black.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>

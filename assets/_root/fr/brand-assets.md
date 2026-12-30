@@ -7,22 +7,22 @@
 Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) (SVG + PNG 300 DPI) ou la [Charte PDF](/downloads/files/trademark-and-asset-usage.pdf).
 
   
-    <img src="/images/beonux-symbol-white.svg" alt="Logo b blanc sur fond Dusk" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-white-0.0.1.svg" alt="Logo b blanc sur fond Dusk" />
     **Logo b (Dusk)** — Sur fond sombre.
     <a href="/images/beonux-symbol-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-symbol-black.svg" alt="Logo b sombre sur fond Porcelaine" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-black-0.0.1.svg" alt="Logo b sombre sur fond Porcelaine" />
     **Logo b (Porcelaine)** — Sur fond clair.
     <a href="/images/beonux-symbol-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-wordmark-white.svg" alt="Logotype blanc Beonux sur fond Dusk" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-white-0.0.1.svg" alt="Logotype blanc Beonux sur fond Dusk" />
     **Logotype Beonux (Dusk)** — Pour en-têtes sombres.
     <a href="/images/beonux-wordmark-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-wordmark-black.svg" alt="Logotype sombre Beonux sur fond Porcelaine" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg" alt="Logotype sombre Beonux sur fond Porcelaine" />
     **Logotype Beonux (Porcelaine)** — Pour fond clair.
     <a href="/images/beonux-wordmark-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   

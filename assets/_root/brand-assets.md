@@ -7,22 +7,22 @@
 Grab the complete logo pack in [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0.0.1.zip) (SVG + 300-DPI PNG) or read the [Brand Guidelines PDF](/downloads/files/trademark-and-asset-usage.pdf).
 
   
-    <img src="/images/beonux-symbol-white.svg" alt="White plain b symbol on Dusk surface" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-white-0.0.1.svg" alt="White plain b symbol on Dusk surface" />
     **Plain b symbol (Dusk)** — Use on dark surfaces.
     <a href="/images/beonux-symbol-white.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-symbol-black.svg" alt="Dark plain b symbol on Porcelain surface" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-black-0.0.1.svg" alt="Dark plain b symbol on Porcelain surface" />
     **Plain b symbol (Porcelain)** — Use on light surfaces.
     <a href="/images/beonux-symbol-black.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-wordmark-white.svg" alt="White Beonux wordmark on Dusk surface" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-white-0.0.1.svg" alt="White Beonux wordmark on Dusk surface" />
     **Beonux wordmark (Dusk)** — Full lockup for dark headers.
     <a href="/images/beonux-wordmark-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
-    <img src="/images/beonux-wordmark-black.svg" alt="Dark Beonux wordmark on Porcelain surface" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg" alt="Dark Beonux wordmark on Porcelain surface" />
     **Beonux wordmark (Porcelain)** — Full lockup for light print.
     <a href="/images/beonux-wordmark-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
