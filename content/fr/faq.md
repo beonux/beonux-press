@@ -163,7 +163,7 @@ On ne peut pas encore partager son écran en visio, ni taper en chinois, en japo
 
 ## Le bureau appelle-t-il le web ?
 
-La première session s'ouvre hors ligne. Ensuite, le bureau règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+La première session s'ouvre hors ligne. S'il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
 
 L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 

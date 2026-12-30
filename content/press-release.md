@@ -135,8 +135,8 @@ related_1_href: "/leadership/"
 related_1_label: "Who makes Beonux"
 related_2_href: "/faq/"
 related_2_label: "Press FAQ"
-related_3_href: "/briefing-deck/"
-related_3_label: "Briefing deck"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer's guide"
 ---
 
 ## Status and formats
