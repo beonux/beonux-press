@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "downloads"
+FONTS, CLASS = ROOT / "assets/_root/fonts", ROOT / "tex/beonux-press.cls"
 
 DOCS = [
     "press-release/beonux-v0.0.1-launch",
@@ -50,73 +51,58 @@ def add_zip(zf: zipfile.ZipFile, arcname: str, src: Path) -> None:
         zf.write(src, arcname)
 
 
+def documents() -> list[Path]:
+    """Every document in its three forms."""
+    return [ROOT / f"{base}{kind}" for base in DOCS for kind in (".pdf", ".tex", ".md")]
+
+
+def add_assets(zf: zipfile.ZipFile, folder: str, assets: list[tuple[str, str]]) -> None:
+    """Logos or pictures, under the names of the kit."""
+    for name, source in assets:
+        add_zip(zf, f"{folder}/{name}", ROOT / source)
+
+
+def add_documents(zf: zipfile.ZipFile, folder: str) -> None:
+    """The documents, with the class and the fonts that LaTeX needs for them."""
+    add_zip(zf, f"{folder}/tex/{CLASS.name}", CLASS)
+    for font in sorted((ROOT / "tex/fonts").glob("BeonuxSans*.ttf")):
+        zf.write(font, f"{folder}/tex/fonts/{font.name}")
+    zf.write(FONTS / "OFL-Beonux-Sans.txt", f"{folder}/tex/fonts/OFL.txt")
+    for path in documents():
+        add_zip(zf, f"{folder}/{path.parent.name}/{path.name}", path)
+
+
+def add_everything(zf: zipfile.ZipFile) -> None:
+    """The whole press kit in one file."""
+    folder = "Beonux media resources"
+    for face in sorted((*FONTS.glob("beonux-*.ttf"), *FONTS.glob("beonux-*.woff2"), *FONTS.glob("OFL-Beonux-*.txt"))):
+        if not face.stem.endswith("-latin"):  # cut down to the letters of this website
+            zf.write(face, f"{folder}/Typography/{face.name}")
+    add_assets(zf, folder, LOGOS + SCREENSHOTS)
+    add_documents(zf, f"{folder}/4 Press documents")
+
+
+BUNDLES = {
+    "logos": lambda zf: add_assets(zf, "Beonux logos", LOGOS),
+    "screenshots": lambda zf: add_assets(zf, "Beonux visuals", SCREENSHOTS),
+    "documents": lambda zf: add_documents(zf, "Beonux press documents"),
+    "press-kit": add_everything,
+}
+
+
 def build_bundles() -> None:
-    """Function `build_bundles`."""
-    OUT.mkdir(parents=True, exist_ok=True)
-
-    # Copy individual PDFs, TeX, CLS, and Markdown into public/downloads/files/
-    files_dir = OUT / "files"
-    files_dir.mkdir(parents=True, exist_ok=True)
-    for base in DOCS:
-        for ext in (".pdf", ".tex", ".md"):
-            src = ROOT / f"{base}{ext}"
-            if src.is_file():
-                (files_dir / src.name).write_bytes(src.read_bytes())
-    cls_src = ROOT / "tex/beonux-press.cls"
-    (files_dir / cls_src.name).write_bytes(cls_src.read_bytes())
-
-    # 1. Logos ZIP
-    logos_zip = OUT / "beonux-logos-0.0.1.zip"
-    with zipfile.ZipFile(logos_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for arc, rel in LOGOS:
-            add_zip(zf, f"Beonux logos/{arc}", ROOT / rel)
-
-    # 2. Screenshots & Wallpapers ZIP
-    screens_zip = OUT / "beonux-screenshots-0.0.1.zip"
-    with zipfile.ZipFile(screens_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for arc, rel in SCREENSHOTS:
-            add_zip(zf, f"Beonux visuals/{arc}", ROOT / rel)
-
-    # 3. Documents ZIP (PDF + TeX + CLS + Markdown)
-    docs_zip = OUT / "beonux-documents-0.0.1.zip"
-    with zipfile.ZipFile(docs_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        add_zip(zf, "Beonux press documents/tex/beonux-press.cls", cls_src)
-        for font in sorted((ROOT / "tex/fonts").glob("BeonuxSans*.ttf")):
-            zf.write(font, f"Beonux press documents/tex/fonts/{font.name}")
-        zf.write(ROOT / "assets/_root/fonts/OFL-Beonux-Sans.txt", "Beonux press documents/tex/fonts/OFL.txt")
-        for base in DOCS:
-            for ext in (".pdf", ".tex", ".md"):
-                src = ROOT / f"{base}{ext}"
-                add_zip(zf, f"Beonux press documents/{src.parent.name}/{src.name}", src)
-
-    # 4. Complete All-in-One Press Kit ZIP (Anthropic media resources structure)
-    full_zip = OUT / "beonux-press-kit-0.0.1.zip"
-    with zipfile.ZipFile(full_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        fonts = ROOT / "assets/_root/fonts"
-        for face in sorted((*fonts.glob("beonux-*.ttf"), *fonts.glob("beonux-*.woff2"), *fonts.glob("OFL-Beonux-*.txt"))):
-            if face.stem.endswith("-latin"):
-                continue  # cut down to the letters of this website
-            zf.write(face, f"Beonux media resources/Typography/{face.name}")
-        for arc, rel in LOGOS:
-            add_zip(zf, f"Beonux media resources/{arc}", ROOT / rel)
-        for arc, rel in SCREENSHOTS:
-            add_zip(zf, f"Beonux media resources/{arc}", ROOT / rel)
-        add_zip(zf, "Beonux media resources/4 Press documents/tex/beonux-press.cls", cls_src)
-        for font in sorted((ROOT / "tex/fonts").glob("BeonuxSans*.ttf")):
-            zf.write(font, f"Beonux media resources/4 Press documents/tex/fonts/{font.name}")
-        zf.write(ROOT / "assets/_root/fonts/OFL-Beonux-Sans.txt", "Beonux media resources/4 Press documents/tex/fonts/OFL.txt")
-        for base in DOCS:
-            for ext in (".pdf", ".tex", ".md"):
-                src = ROOT / f"{base}{ext}"
-                add_zip(zf, f"Beonux media resources/4 Press documents/{src.parent.name}/{src.name}", src)
-
-    # Generate SHA256SUMS for every bundle and PDF
-    checksum_lines: list[str] = []
-    for path in sorted(list(OUT.glob("*.zip")) + list(files_dir.glob("*.pdf"))):
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        checksum_lines.append(f"{digest}  {path.relative_to(OUT)}")
-    (OUT / "SHA256SUMS").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
-    print(f"[package-media-kit] Built 4 ZIP bundles + {len(checksum_lines)} SHA-256 entries in {OUT}")
+    """The single files, four bundles, and the checksum of each bundle and PDF."""
+    files = OUT / "files"
+    files.mkdir(parents=True, exist_ok=True)
+    for path in (*filter(Path.is_file, documents()), CLASS):
+        (files / path.name).write_bytes(path.read_bytes())
+    for name, fill in BUNDLES.items():
+        with zipfile.ZipFile(OUT / f"beonux-{name}-0.0.1.zip", "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            fill(zf)
+    sums = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(OUT)}"
+            for path in sorted((*OUT.glob("*.zip"), *files.glob("*.pdf")))]
+    (OUT / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    print(f"[package-media-kit] Built {len(BUNDLES)} ZIP bundles + {len(sums)} SHA-256 entries in {OUT}")
 
 
 if __name__ == "__main__":

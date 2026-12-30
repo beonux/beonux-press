@@ -22,6 +22,8 @@ from devtools import CDPClient, find_browser, headless_page, serve, wait_until_l
 
 ROOT = Path(__file__).resolve().parent.parent
 ROUTE_BATCH, AT_ONCE = 3, 4
+BASE, STYLES = "_layouts/base.html", "_layouts/styles.css"
+PHONE_HEIGHT = 844
 
 # ---------------------------------------------------------------------------
 # Syllable counters & Reading Ease formulas (English Flesch & French Kandel-Moles)
@@ -136,6 +138,10 @@ def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, fl
 
 # Tags that never have an end tag, so they must not count as a part that is open.
 VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
+# Code, menus, lists of pages, buttons and lines that are no prose.
+SKIPPED_TAGS = frozenset("pre code nav script style table svg button kbd".split())
+SKIPPED_CLASSES = frozenset("doc-side doc-toc doc-actions doc-foot pager related term doc-kind eyebrow hero-meta hero-actions "
+                            "find-answer-note".split())
 
 
 class PageTextExtractor(HTMLParser):
@@ -156,40 +162,38 @@ class PageTextExtractor(HTMLParser):
         self.layout_hint = "_layouts/doc.html"
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        """Function `handle_starttag`."""
+        """Track the page language, the main landmark and the prose inside it."""
         attr = dict(attrs)
-        cls = attr.get("class") or ""
         if tag == "html" and attr.get("lang"):
             self.lang = "fr" if attr["lang"].lower().startswith("fr") else "en"
         if tag == "main":
             self.in_main = True
             self.main_count += 1
-            return
-        if not self.in_main or tag in VOID_TAGS:
-            return
-        if "hero" in cls.split():
-            self.layout_hint = "_layouts/index.html"
-        elif "error-code" in cls or "page-404" in cls:
-            self.layout_hint = "_layouts/404.html"
+        elif self.in_main and tag not in VOID_TAGS:
+            self._open_element(tag, attr.get("class") or "")
+
+    def _open_element(self, tag: str, cls: str) -> None:
+        """Start a paragraph or heading, or skip an element that holds no prose."""
+        classes = cls.split()
+        self._hint_layout(cls, classes)
         if tag == "h1":
             self.h1_count += 1
-        # Skip code blocks, nav, sidebars, toc, buttons, footer-like metadata
-        if tag in {"pre", "code", "nav", "script", "style", "table", "svg", "button", "kbd"}:
+        if self.skip_depth > 0 or tag in SKIPPED_TAGS or SKIPPED_CLASSES.intersection(classes):
             self.skip_depth += 1
-            return
-        if any(c in cls.split() for c in ("doc-side", "doc-toc", "doc-actions", "doc-foot", "pager", "related", "term", "doc-kind", "eyebrow", "hero-meta", "hero-actions", "find-answer-note")):
-            self.skip_depth += 1
-            return
-        if self.skip_depth > 0:
-            self.skip_depth += 1
-            return
-        if tag == "p":
+        elif tag == "p":
             self.in_p = True
             self.p_class = cls
             self.buf = []
         elif tag in {"h1", "h2", "h3"}:
             self.in_heading = True
             self.buf = []
+
+    def _hint_layout(self, cls: str, classes: list[str]) -> None:
+        """Name the template to blame when a structural check fails."""
+        if "hero" in classes:
+            self.layout_hint = "_layouts/index.html"
+        elif "error-code" in cls or "page-404" in cls:
+            self.layout_hint = "_layouts/404.html"
 
     def handle_endtag(self, tag: str) -> None:
         """Function `handle_endtag`."""
@@ -318,116 +322,103 @@ def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:
     return pages
 
 
+def measure_copy(parser: PageTextExtractor) -> dict:
+    """Score the prose of one page."""
+    paragraphs = [split_sentences(text) for _cls, text in parser.paragraphs]
+    sentences = [sentence for paragraph in paragraphs for sentence in paragraph]
+    counted = [(len(extract_words(sentence)), sentence) for sentence in sentences]
+    score, average, longest, passive = reading_ease(sentences, parser.lang)
+    return {
+        "reading_ease": score,
+        "avg_sentence": average,
+        "max_sentence": longest,
+        "max_para_sents": max(map(len, paragraphs), default=0),
+        "opening_words": len(extract_words(parser.paragraphs[0][1])) if parser.paragraphs else 0,
+        "passive_pct": passive,
+        "long_sents": [(words, sentence) for words, sentence in counted if words >= 20],
+    }
+
+
+def copy_failures(copy: dict, lang: str) -> list[tuple[str, str]]:
+    """Compare the prose scores with the writing budget."""
+    checks = (
+        (copy["reading_ease"] < 60.0, f"reading-ease {copy['reading_ease']} < 60 ({lang.upper()})"),
+        (copy["max_sentence"] >= 20, f"max-sentence {copy['max_sentence']}w >= 20w ({len(copy['long_sents'])} long)"),
+        (copy["max_para_sents"] > 4, f"paragraph {copy['max_para_sents']} sents > 4"),
+        (not 1 <= copy["opening_words"] <= 50, f"opening-answer {copy['opening_words']}w (must be 1..50w)"),
+        (copy["passive_pct"] > 15.0, f"passive-voice {copy['passive_pct']}% > 15%"),
+    )
+    return [(message, f"content ({lang})") for failed, message in checks if failed]
+
+
+def structure_failures(parser: PageTextExtractor) -> list[tuple[str, str]]:
+    """Require one main landmark and one main heading in the static HTML."""
+    checks = (
+        (parser.main_count != 1, f"main-count={parser.main_count}", BASE),
+        (parser.h1_count != 1, f"h1-count={parser.h1_count}", parser.layout_hint),
+    )
+    return [(message, source) for failed, message, source in checks if failed]
+
+
+def view_failures(mode: str, m: dict, layout: str) -> list[tuple[str, str]]:
+    """Check the measurements shared by every viewport."""
+    unreadable = not m.get("h1Visible") or not m.get("leadVisible") or m.get("mainTextLen", 0) < 40
+    checks = (
+        (m.get("mainCount") != 1, f"main={m.get('mainCount')}", BASE),
+        (m.get("h1Count") != 1, f"h1={m.get('h1Count')}", layout),
+        (m.get("bodyFontPx", 0) < 16.0, f"font={m.get('bodyFontPx')}px < 16px", STYLES),
+        (m.get("lineHeightRatio", 0) < 1.45, f"lh={m.get('lineHeightRatio')} < 1.45", STYLES),
+        (m.get("secondaryBeforeMainCopy"), "secondary-before-copy", layout),
+        (unreadable, "unreadable", layout),
+    )
+    return [(f"{mode}: {message}", source) for failed, message, source in checks if failed]
+
+
+def fold_failures(mode: str, m: dict, layout: str) -> list[tuple[str, str]]:
+    """Require the title and lead inside the first phone screen."""
+    return [
+        (f"{mode}: {name}-below-fold (y={m.get(name + 'Top')}..{m.get(name + 'Bottom')})", layout)
+        for name in ("h1", "lead")
+        if m.get(name + "Top", -1) < 0 or m.get(name + "Bottom", 9999) > PHONE_HEIGHT
+    ]
+
+
+def browser_failures(views: dict, layout: str) -> list[tuple[str, str]]:
+    """Check each measured viewport of one page."""
+    failures: list[tuple[str, str]] = []
+    for mode in ("mobile", "mobile_nojs", "desktop") if views else ():
+        failures += view_failures(mode, views[mode], layout)
+        if mode != "desktop":
+            failures += fold_failures(mode, views[mode], layout)
+    return failures
+
+
+def audit_page(route: str, path: Path, views: dict) -> dict:
+    """Combine the prose, structure and browser findings for one page."""
+    parser = PageTextExtractor()
+    parser.feed(path.read_text(encoding="utf-8", errors="ignore"))
+    if route.endswith("/404/"):
+        parser.layout_hint = "_layouts/404.html"
+    copy = measure_copy(parser)
+    findings = (copy_failures(copy, parser.lang) + structure_failures(parser)
+                + browser_failures(views, parser.layout_hint))
+    return {
+        "route": route,
+        "lang": parser.lang,
+        "layout": parser.layout_hint,
+        **copy,
+        "long_sents": copy["long_sents"][:3],
+        "browser": views,
+        "failures": [message for message, _source in findings],
+        "responsible": sorted({source for _message, source in findings}),
+    }
+
+
 def audit_pages(public_dir: Path) -> list[dict]:
-    """Function `audit_pages`."""
+    """Audit every built page."""
     pages = discover_html_pages(public_dir)
-    routes = [r for r, _ in pages]
-    browser_data = run_browser_checks(public_dir, routes)
-
-    rows: list[dict] = []
-    for route, path in pages:
-        html = path.read_text(encoding="utf-8", errors="ignore")
-        parser = PageTextExtractor()
-        parser.feed(html)
-        if route.endswith("/404/") or route == "/404/":
-            parser.layout_hint = "_layouts/404.html"
-
-        all_sents: list[str] = []
-        max_para_sents = 0
-        long_sents: list[tuple[int, str]] = []
-        first_para_words = 0
-
-        for idx, (_cls, text) in enumerate(parser.paragraphs):
-            sents = split_sentences(text)
-            if idx == 0:
-                first_para_words = len(extract_words(text))
-            if len(sents) > max_para_sents:
-                max_para_sents = len(sents)
-            for s in sents:
-                wc = len(extract_words(s))
-                if wc >= 20:
-                    long_sents.append((wc, s))
-            all_sents.extend(sents)
-
-        score, asl, max_sw, passive_pct = reading_ease(all_sents, parser.lang)
-
-        failures: list[str] = []
-        responsible: set[str] = set()
-
-        # Writing checks
-        if score < 60.0:
-            failures.append(f"reading-ease {score} < 60 ({parser.lang.upper()})")
-            responsible.add(f"content ({parser.lang})")
-        if max_sw >= 20:
-            failures.append(f"max-sentence {max_sw}w >= 20w ({len(long_sents)} long)")
-            responsible.add(f"content ({parser.lang})")
-        if max_para_sents > 4:
-            failures.append(f"paragraph {max_para_sents} sents > 4")
-            responsible.add(f"content ({parser.lang})")
-        if first_para_words == 0 or first_para_words > 50:
-            failures.append(f"opening-answer {first_para_words}w (must be 1..50w)")
-            responsible.add(f"content ({parser.lang})")
-        if passive_pct > 15.0:
-            failures.append(f"passive-voice {passive_pct}% > 15%")
-            responsible.add(f"content ({parser.lang})")
-
-        # Static HTML structural checks
-        if parser.main_count != 1:
-            failures.append(f"main-count={parser.main_count}")
-            responsible.add("_layouts/base.html")
-        if parser.h1_count != 1:
-            failures.append(f"h1-count={parser.h1_count}")
-            responsible.add(parser.layout_hint)
-
-        # Real-browser layout checks (phone + desktop + no-JS)
-        b = browser_data.get(route)
-        if b:
-            for mode in ("mobile", "mobile_nojs", "desktop"):
-                m = b[mode]
-                if m.get("mainCount") != 1:
-                    failures.append(f"{mode}: main={m.get('mainCount')}")
-                    responsible.add("_layouts/base.html")
-                if m.get("h1Count") != 1:
-                    failures.append(f"{mode}: h1={m.get('h1Count')}")
-                    responsible.add(parser.layout_hint)
-                if m.get("bodyFontPx", 0) < 16.0:
-                    failures.append(f"{mode}: font={m.get('bodyFontPx')}px < 16px")
-                    responsible.add("_layouts/styles.css")
-                if m.get("lineHeightRatio", 0) < 1.45:
-                    failures.append(f"{mode}: lh={m.get('lineHeightRatio')} < 1.45")
-                    responsible.add("_layouts/styles.css")
-                if m.get("secondaryBeforeMainCopy"):
-                    failures.append(f"{mode}: secondary-before-copy")
-                    responsible.add(parser.layout_hint)
-                if not m.get("h1Visible") or not m.get("leadVisible") or m.get("mainTextLen", 0) < 40:
-                    failures.append(f"{mode}: unreadable")
-                    responsible.add(parser.layout_hint)
-                if mode in ("mobile", "mobile_nojs"):
-                    if m.get("h1Top", -1) < 0 or m.get("h1Bottom", 9999) > 844:
-                        failures.append(f"{mode}: h1-below-fold (y={m.get('h1Top')}..{m.get('h1Bottom')})")
-                        responsible.add(parser.layout_hint)
-                    if m.get("leadTop", -1) < 0 or m.get("leadBottom", 9999) > 844:
-                        failures.append(f"{mode}: lead-below-fold (y={m.get('leadTop')}..{m.get('leadBottom')})")
-                        responsible.add(parser.layout_hint)
-
-        rows.append(
-            {
-                "route": route,
-                "lang": parser.lang,
-                "layout": parser.layout_hint,
-                "reading_ease": score,
-                "avg_sentence": asl,
-                "max_sentence": max_sw,
-                "max_para_sents": max_para_sents,
-                "opening_words": first_para_words,
-                "passive_pct": passive_pct,
-                "long_sents": long_sents[:3],
-                "browser": b or {},
-                "failures": failures,
-                "responsible": sorted(responsible),
-            }
-        )
-    return rows
+    browser_data = run_browser_checks(public_dir, [route for route, _path in pages])
+    return [audit_page(route, path, browser_data.get(route) or {}) for route, path in pages]
 
 
 def pixel_coordinate(metrics: dict, name: str) -> str:

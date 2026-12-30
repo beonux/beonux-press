@@ -11,14 +11,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = ROOT / "scripts/build-docs.py"
+sys.path.insert(0, str(PROGRAM.parent))
 SPEC = importlib.util.spec_from_file_location("build_docs", PROGRAM)
 tool = importlib.util.module_from_spec(SPEC)
 sys.modules["build_docs"] = tool
 SPEC.loader.exec_module(tool)
+blocks = sys.modules["tex_blocks"]
 
 # Run the real program as if it was in another repository, so it writes there.
-ELSEWHERE = """import sys
+ELSEWHERE = """import pathlib, sys
 program, home = sys.argv[1:3]
+sys.path.insert(0, str(pathlib.Path(program).parent))
 del sys.argv[1:3]
 code = compile(open(program, encoding="utf-8").read(), program, "exec")
 exec(code, {"__name__": "__main__", "__file__": home + "/scripts/program.py"})
@@ -57,16 +60,16 @@ class TestLatex(unittest.TestCase):
             ("**run `ls` now** and *rest*", r"\beonuxkey{run \beonuxcode{ls} now} and \emph{rest}"),
         ):
             with self.subTest(text=text):
-                self.assertEqual(tool.convert_inline(text), expected)
+                self.assertEqual(blocks.convert_inline(text), expected)
 
     def test_table_rows_keep_the_number_of_columns_of_the_first(self) -> None:
         """Rows keep the number of columns of the first one."""
-        got = tool.render_table(["| Key | Use |", "| :-- | --- |", "| a | b | c |", "| d |"])
+        got = blocks.render_table(["| Key | Use |", "| :-- | --- |", "| a | b | c |", "| d |"])
         self.assertIn(r"p{0.28\linewidth}", got)
         self.assertIn("\\midrule\na & b \\\\\nd &  \\\\\n\\bottomrule", got)
-        self.assertIn(r"p{0.38\linewidth}", tool.render_table(["| a | b | c |"]))
-        self.assertEqual(tool.render_table(["| a | b | c | d |"]).count("arraybackslash}X"), 4)
-        self.assertEqual(tool.render_table(["| --- | --- |"]), "")
+        self.assertIn(r"p{0.38\linewidth}", blocks.render_table(["| a | b | c |"]))
+        self.assertEqual(blocks.render_table(["| a | b | c | d |"]).count("arraybackslash}X"), 4)
+        self.assertEqual(blocks.render_table(["| --- | --- |"]), "")
 
     def test_the_body_follows_in_order_without_the_first_title(self) -> None:
         """The first title goes to the cover, and the rest follows in order."""

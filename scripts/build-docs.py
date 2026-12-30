@@ -25,6 +25,8 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from tex_blocks import markdown_to_tex_body, tex_escape
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -128,284 +130,6 @@ DOCS: list[PressDoc] = [
 
 
 # A slide without a capture of its own shows the wallpaper, so nothing untested looks shown.
-SLIDE_PICTURES = {1: "screen-desktop.jpg", 3: "screen-launcher.jpg", 4: "screen-files.jpg"}
-
-
-def tex_escape(text: str) -> str:
-    """Escape plain text for LaTeX while keeping clean typography."""
-    repl = [
-        ("\\", r"\textbackslash{}"),
-        ("&", r"\&"),
-        ("%", r"\%"),
-        ("$", r"\$"),
-        ("#", r"\#"),
-        ("_", r"\_"),
-        ("{", r"\{"),
-        ("}", r"\}"),
-        ("~", r"\textasciitilde{}"),
-        ("^", r"\textasciicircum{}"),
-    ]
-    # All at once, so the braces of one replacement are not escaped by the next.
-    out = text.translate(str.maketrans(dict(repl)))
-    out = out.replace("—", "---").replace("–", "--").replace("·", r"\beonuxdot{}")
-    out = out.replace("→", r"\beonuxarrow{}").replace("×", r"\beonuxtimes{}")
-    out = out.replace("’", "'").replace("‘", "`").replace("“", "``").replace("”", "''")
-    return out
-
-
-def convert_inline(text: str) -> str:
-    """Convert inline Markdown (code, links, bold, italic) to semantic Beonux LaTeX macros."""
-    tokens: list[str] = []
-
-    def stash(val: str) -> str:
-        """Function `stash`."""
-        idx = len(tokens)
-        tokens.append(val)
-        return f"@@TOK{idx}@@"
-
-    # 1. Inline code
-    def tex_code(m: re.Match[str]) -> str:
-        """Set a piece of code in LaTeX."""
-        return stash(r"\beonuxcode{" + tex_escape(m.group(1)) + "}")
-
-    work = re.sub(r"`([^`]+)`", tex_code, text)
-
-    # 2. Markdown links [label](url)
-    def tex_link(m: re.Match[str]) -> str:
-        """Set a link in LaTeX."""
-        label = tex_escape(m.group(1))
-        url = m.group(2)
-        if url.startswith(("http://", "https://", "mailto:")):
-            safe_url = url.replace("%", r"\%").replace("#", r"\#")
-            return stash(r"\href{" + safe_url + "}{" + label + "}")
-        # Relative repo link -> display cleanly as bold reference
-        return stash(r"\beonuxkey{" + label + "}")
-
-    work = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", tex_link, work)
-
-    # 3. Bare emails like press@beonux.com
-    def tex_email(m: re.Match[str]) -> str:
-        """Set an email address in LaTeX."""
-        addr = m.group(0)
-        return stash(r"\href{mailto:" + addr + "}{" + tex_escape(addr) + "}")
-
-    work = re.sub(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", tex_email, work)
-
-    # 4. Bold **...**
-    def tex_bold(m: re.Match[str]) -> str:
-        """Set bold words in LaTeX."""
-        inner = m.group(1)
-        # Re-expand tokens inside bold if any
-        return stash(r"\beonuxkey{" + tex_escape(inner) + "}")
-
-    work = re.sub(r"\*\*([^*]+)\*\*", tex_bold, work)
-
-    # 5. Italic *...*
-    def tex_italic(m: re.Match[str]) -> str:
-        """Set italic words in LaTeX."""
-        return stash(r"\emph{" + tex_escape(m.group(1)) + "}")
-
-    work = re.sub(r"\*([^*]+)\*", tex_italic, work)
-
-    # Escape remaining plain text
-    work = tex_escape(work)
-
-    # Restore tokens (handles nested tokens if any)
-    for _ in range(3):
-        if "@@TOK" not in work:
-            break
-        for idx, val in enumerate(tokens):
-            work = work.replace(f"@@TOK{idx}@@", val)
-    return work
-
-
-def render_table(lines: list[str]) -> str:
-    """Function `render_table`."""
-    rows: list[list[str]] = []
-    for raw in lines:
-        stripped = raw.strip().strip("|")
-        cells = [c.strip() for c in stripped.split("|")]
-        if all(re.fullmatch(r"[:\- ]+", c) for c in cells):
-            continue
-        rows.append(cells)
-    if not rows:
-        return ""
-    ncols = len(rows[0])
-    if ncols == 2:
-        colspec = r">{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}X"
-    elif ncols == 3:
-        colspec = r">{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.38\linewidth}"
-    else:
-        colspec = " ".join([r">{\raggedright\arraybackslash}X"] * ncols)
-
-    out = [
-        r"\vspace{4pt}",
-        r"\begin{tabularx}{\linewidth}{" + colspec + "}",
-    ]
-    header = " & ".join(
-        r"{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}" + convert_inline(c) + "}"
-        for c in rows[0]
-    )
-    out.append(header + r" \\")
-    out.append(r"\midrule")
-    for row in rows[1:]:
-        padded = row + [""] * (ncols - len(row))
-        out.append(" & ".join(convert_inline(c) for c in padded[:ncols]) + r" \\")
-    out.append(r"\bottomrule")
-    out.append(r"\end{tabularx}")
-    out.append(r"\vspace{6pt}")
-    return "\n".join(out)
-
-
-def read_paragraph(lines: list[str]) -> list[str]:
-    """The lines up to the next block. A line that starts no known block is an error."""
-    para: list[str] = []
-    for line in map(str.strip, lines):
-        if not line or line.startswith(("#", "|", "- ", "```", "---")) or re.match(r"\d+\.\s+", line):
-            break
-        para.append(line)
-    if not para:
-        raise SystemExit(f"Cannot turn this line into LaTeX: {lines[0].strip()}")
-    return para
-
-
-def markdown_to_tex_body(md_text: str, doc: PressDoc) -> str:
-    """Function `markdown_to_tex_body`."""
-    lines = md_text.splitlines()
-    out: list[str] = []
-    i = 0
-    slide_num = 0
-    skipped_h1 = False
-
-    while i < len(lines):
-        line = lines[i]
-        stripped = line.strip()
-
-        if not stripped or stripped == "---":
-            i += 1
-            continue
-
-        # Top-level H1 is already rendered on the Beonux cover page
-        if stripped.startswith("# ") and not skipped_h1:
-            skipped_h1 = True
-            i += 1
-            continue
-
-        # Draft notice -> prominent IMPORTANT card (Build Workbook style)
-        if stripped.startswith("**Draft"):
-            clean = stripped.replace("**", "").removeprefix("Draft. ")
-            out.append(r"\begin{beonuximportant}[DRAFT]")
-            out.append(convert_inline(clean))
-            out.append(r"\end{beonuximportant}")
-            i += 1
-            continue
-
-        # H2 section (or Slide in Briefing Deck)
-        if stripped.startswith("## "):
-            heading = stripped[3:].strip()
-            if doc.is_deck:
-                slide_num += 1
-                badge = f"SLIDE {slide_num:02d}"
-                out.append(
-                    r"\beonuxslide{" + tex_escape(doc.kicker) + "}{" + badge + "}{" + convert_inline(heading) + "}"
-                )
-                picture = SLIDE_PICTURES.get(slide_num, "wallpaper-dark.jpg")
-                out.append(r"\beonuxslidepicture{\beonux@assetDir/" + picture + "}")
-            else:
-                out.append(r"\section{" + convert_inline(heading) + "}")
-            i += 1
-            continue
-
-        # H3 subsection
-        if stripped.startswith("### "):
-            heading = stripped[4:].strip()
-            out.append(r"\subsection{" + convert_inline(heading) + "}")
-            i += 1
-            continue
-
-        # Fenced code block
-        if stripped.startswith("```"):
-            code_lines: list[str] = []
-            i += 1
-            while i < len(lines) and not lines[i].strip().startswith("```"):
-                code_lines.append(tex_escape(lines[i]))
-                i += 1
-            i += 1
-            out.append(r"\begin{beonuxcodeblock}")
-            out.append(r"\\".join(code_lines))
-            out.append(r"\end{beonuxcodeblock}")
-            continue
-
-        # Markdown table
-        if stripped.startswith("|"):
-            tbl_lines: list[str] = []
-            while i < len(lines) and lines[i].strip().startswith("|"):
-                tbl_lines.append(lines[i])
-                i += 1
-            out.append(render_table(tbl_lines))
-            continue
-
-        # Unordered list / checklist
-        if stripped.startswith("- "):
-            items: list[str] = []
-            while i < len(lines) and lines[i].strip().startswith("- "):
-                raw_item = lines[i].strip()[2:].strip()
-                if raw_item.startswith("[ ] "):
-                    items.append(r"\item[\beonuxbox] " + convert_inline(raw_item[4:]))
-                elif raw_item.startswith(("[x] ", "[X] ")):
-                    items.append(r"\item[\beonuxboxdone] " + convert_inline(raw_item[4:]))
-                else:
-                    items.append(r"\item " + convert_inline(raw_item))
-                i += 1
-            out.append(r"\begin{itemize}")
-            out.extend(items)
-            out.append(r"\end{itemize}")
-            continue
-
-        # Ordered list
-        if re.match(r"^\d+\.\s+", stripped):
-            items = []
-            while i < len(lines) and re.match(r"^\d+\.\s+", lines[i].strip()):
-                raw_item = re.sub(r"^\d+\.\s+", "", lines[i].strip())
-                items.append(r"\item " + convert_inline(raw_item))
-                i += 1
-            out.append(r"\begin{enumerate}")
-            out.extend(items)
-            out.append(r"\end{enumerate}")
-            continue
-
-        para = read_paragraph(lines[i:])
-        i += len(para)
-        out.append(convert_inline(" ".join(para)) + "\n")
-
-    # Optional visual enrichments grounded in official press assets
-    if doc.add_desktop_figure:
-        out.extend(
-            [
-                r"\vspace{8pt}",
-                r"\begin{beonuxrule}[MEDIA \& VERIFICATION CONTACT]",
-                r"High-resolution Dusk and Porcelain screenshots, canonical plain \beonuxcode{b} vector marks, and SHA-256 checksums are bundled in \href{https://github.com/beonux/beonux-press}{github.com/beonux/beonux-press}. Press and review enquiries: \href{mailto:press@beonux.com}{press@beonux.com}.",
-                r"\end{beonuxrule}",
-            ]
-        )
-
-    if doc.add_brand_swatches:
-        out.extend(
-            [
-                r"\begin{tabularx}{\linewidth}{XX}",
-                r"\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &",
-                r"\fcolorbox{beonuxHair}{beonuxSurface}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F3F4F8)}}} \\",
-                r"\end{tabularx}",
-            ]
-        )
-
-    body = "\n".join(out).strip() + "\n"
-    if doc.add_brand_swatches:
-        for name in ("Dusk", "Porcelain", "Periwinkle", "Indigo"):
-            colour = "beonuxSurface" if name == "Porcelain" else f"beonux{name}"
-            body = body.replace(rf"\beonuxkey{{{name}}} &", rf"\beonuxswatch{{{colour}}}\beonuxkey{{{name}}} &")
-    return body
-
 
 # A French page says its language to a screen reader, and is not cut by the rules for English words.
 FRENCH = ["\\hypersetup{pdflang={fr}}", "\\hyphenpenalty=10000"]
@@ -511,8 +235,41 @@ def render_previews(out_dir: Path) -> None:
     print(f"[build-docs] Rendered PNG previews into {out_dir}")
 
 
+def write_tex() -> None:
+    """Write the LaTeX of every document."""
+    for doc in DOCS:
+        (ROOT / doc.md_rel).with_suffix(".tex").write_text(generate_tex(doc), encoding="utf-8")
+    print(f"[build-docs] Rendered {len(DOCS)} semantic .tex files from Markdown.")
+
+
+def write_pdfs() -> None:
+    """Set every document, up to four at the same time."""
+    engine = shutil.which("xelatex") or shutil.which("pdflatex") or shutil.which("lualatex")
+    if not engine:
+        raise SystemExit("No xelatex, pdflatex or lualatex engine found on PATH")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(DOCS), 4)) as pool:
+        for rel, pages, size in pool.map(lambda doc: compile_one(doc, engine), DOCS):
+            print(f"  [PDF] {rel:<52} {pages} page(s)  ({size})")
+
+
+def check_document(doc: PressDoc) -> None:
+    """The three forms of a document are there and belong together."""
+    source = ROOT / doc.md_rel
+    tex, pdf = source.with_suffix(".tex"), source.with_suffix(".pdf")
+    for path, what in ((source, "Markdown source"), (tex, "TeX source")):
+        if not path.is_file():
+            raise SystemExit(f"Missing {what}: {path.relative_to(ROOT)}")
+    if tex.read_text(encoding="utf-8") != generate_tex(doc):
+        raise SystemExit(f"Stale TeX file (run make build): {tex.relative_to(ROOT)}")
+    if not pdf.is_file():
+        raise SystemExit(f"Missing rendered PDF: {pdf.relative_to(ROOT)}")
+    raw = pdf.read_bytes()
+    if not raw.startswith(b"%PDF-") or len(raw) < 4096:
+        raise SystemExit(f"Invalid PDF file: {pdf.relative_to(ROOT)}")
+
+
 def main() -> int:
-    """Function `main`."""
+    """Do what was asked for, or check when nothing was."""
     parser = argparse.ArgumentParser(description="Build and verify Beonux Press MD/TeX/CLS/PDF kit.")
     parser.add_argument("--render-tex", action="store_true", help="Generate .tex files from .md sources")
     parser.add_argument("--build", action="store_true", help="Generate .tex and compile all .pdf files")
@@ -520,50 +277,18 @@ def main() -> int:
     parser.add_argument("--previews", help="Render PNG previews of all PDFs into directory")
     args = parser.parse_args()
 
-    if not any((args.render_tex, args.build, args.check, args.previews)):
-        args.check = True
-
     if not (ROOT / "tex/beonux-press.cls").is_file():
         raise SystemExit("Missing tex/beonux-press.cls")
-
     if args.render_tex or args.build:
-        for doc in DOCS:
-            tex_path = (ROOT / doc.md_rel).with_suffix(".tex")
-            tex_path.write_text(generate_tex(doc), encoding="utf-8")
-        print(f"[build-docs] Rendered {len(DOCS)} semantic .tex files from Markdown.")
-
+        write_tex()
     if args.build:
-        engine = shutil.which("xelatex") or shutil.which("pdflatex") or shutil.which("lualatex")
-        if not engine:
-            raise SystemExit("No xelatex, pdflatex or lualatex engine found on PATH")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(DOCS), 4)) as pool:
-            futs = [pool.submit(compile_one, d, engine) for d in DOCS]
-            for fut in futs:
-                rel, pages, size = fut.result()
-                print(f"  [PDF] {rel:<52} {pages} page(s)  ({size})")
-
-    if args.check:
+        write_pdfs()
+    if args.check or not any((args.render_tex, args.build, args.previews)):
         for doc in DOCS:
-            md_path = ROOT / doc.md_rel
-            tex_path = md_path.with_suffix(".tex")
-            pdf_path = md_path.with_suffix(".pdf")
-            if not md_path.is_file():
-                raise SystemExit(f"Missing Markdown source: {md_path.relative_to(ROOT)}")
-            if not tex_path.is_file():
-                raise SystemExit(f"Missing TeX source: {tex_path.relative_to(ROOT)}")
-            expected_tex = generate_tex(doc)
-            if tex_path.read_text(encoding="utf-8") != expected_tex:
-                raise SystemExit(f"Stale TeX file (run make build): {tex_path.relative_to(ROOT)}")
-            if not pdf_path.is_file():
-                raise SystemExit(f"Missing rendered PDF: {pdf_path.relative_to(ROOT)}")
-            raw = pdf_path.read_bytes()
-            if not raw.startswith(b"%PDF-") or len(raw) < 4096:
-                raise SystemExit(f"Invalid PDF file: {pdf_path.relative_to(ROOT)}")
+            check_document(doc)
         print(f"[build-docs] OK: verified tex/beonux-press.cls + {len(DOCS)} MD/TeX/PDF press artefacts.")
-
     if args.previews:
         render_previews(Path(args.previews))
-
     return 0
 
 

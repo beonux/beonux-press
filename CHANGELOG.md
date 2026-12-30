@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release.
+- Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.
 - Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Stop saying that Beonux goes online only after the first sign-in.
