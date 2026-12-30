@@ -252,45 +252,46 @@ def pages_of(locale: str, default: str) -> list[tuple[Path, dict, str, str]]:
     return found
 
 
+def together(sec_terms: list[Counter], keep: set[str]) -> dict[str, Counter]:
+    """How often two terms stand in the same section."""
+    co: dict[str, Counter] = defaultdict(Counter)
+    for c in sec_terms:
+        here = [t for t in c if t in keep]
+        for t in here:
+            co[t].update(u for u in here if u != t)
+    return co
+
+
+def unit(row: dict[str, float]) -> dict[str, float]:
+    """The same direction with a length of one."""
+    norm = math.sqrt(sum(v * v for v in row.values())) or 1.0
+    return {u: v / norm for u, v in row.items()}
+
+
+def cosine(a: dict[str, float], b: dict[str, float]) -> float:
+    """How alike two rows of length one are. The shorter one is read."""
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(v * b.get(k, 0.0) for k, v in a.items())
+
+
 def neighbours(sec_terms: list[Counter]) -> dict[str, list[str]]:
     """Nearest terms by cosine over PPMI vectors built from section co-occurrence."""
     df = Counter()
     for c in sec_terms:
         df.update(c.keys())
     vocab = [t for t, n in df.items() if n >= 2 and not t.isdigit()]
-    keep = set(vocab)
-    co: dict[str, Counter] = defaultdict(Counter)
-    for c in sec_terms:
-        ts = [t for t in c if t in keep]
-        for t in ts:
-            for u in ts:
-                if u != t:
-                    co[t][u] += 1
-    total = len(sec_terms)
-    vec: dict[str, dict[str, float]] = {}
+    co, total = together(sec_terms, set(vocab)), len(sec_terms)
+    vec = {}
     for t in vocab:
-        row = {}
-        for u, n in co[t].items():
-            pmi = math.log(n * total / (df[t] * df[u]))
-            if pmi > 0:
-                row[u] = pmi
-        norm = math.sqrt(sum(v * v for v in row.values())) or 1.0
-        vec[t] = {u: v / norm for u, v in row.items()}
+        pmi = {u: math.log(n * total / (df[t] * df[u])) for u, n in co[t].items()}
+        vec[t] = unit({u: value for u, value in pmi.items() if value > 0})
     near = {}
     for t in sorted(vocab):
-        scored = []
-        for u, together in co[t].items():
-            if u not in vec or u == t or together < 2:
-                continue
-            a, b = vec[t], vec[u]
-            if len(a) > len(b):
-                a, b = b, a
-            cos = sum(v * b.get(k, 0.0) for k, v in a.items())
-            if cos >= NEIGHBOUR_MIN:
-                scored.append((-cos, u))
-        scored.sort()
-        if scored:
-            near[t] = [u for _, u in scored[:NEIGHBOURS]]
+        scored = sorted((-cosine(vec[t], vec[u]), u) for u, n in co[t].items() if n >= 2)
+        found = [u for minus, u in scored if -minus >= NEIGHBOUR_MIN][:NEIGHBOURS]
+        if found:
+            near[t] = found
     return near
 
 
@@ -303,73 +304,80 @@ def synonyms(lang: str, vocab: set[str]) -> dict[str, list[str]]:
     return {k: sorted(v) for k, v in sorted(out.items()) if v}
 
 
-def build_locale(locale: str, default: str, prefix: str):
-    pages = pages_of(locale, default)
-    idx_pages, secs, sec_terms, page_vecs = [], [], [], []
-    for pi, (path, meta, _head, body) in enumerate(pages):
-        url = f"{meta['locale_path']}{path.stem}/"
-        idx_pages.append({"u": url, "t": meta["headline"], "g": meta.get("group_label", "")})
-        title_terms = terms(meta["headline"], locale)
-        page_counter = Counter()
+def weights(sec: dict, text: str, title_terms: list[str], locale: str) -> Counter:
+    """What each term counts in one section: in its text, its code, its heading and the title of the page."""
+    c = Counter()
+    code = " ".join(FENCE_RE.findall(sec["md"]))
+    for found, weight in ((terms(text, locale), 1.0), (terms(code, locale), CODE_WEIGHT),
+                          (terms(sec["t"], locale), HEADING_WEIGHT), (title_terms, TITLE_WEIGHT)):
+        for t in found:
+            c[t] += weight
+    return c
+
+
+def read_sections(pages: list, locale: str) -> tuple[list[dict], list[Counter], list[Counter]]:
+    """Every section, what its terms count, and the terms of each page."""
+    secs, sec_terms, page_vecs = [], [], []
+    for pi, (_path, meta, _head, body) in enumerate(pages):
+        title_terms, page_counter = terms(meta["headline"], locale), Counter()
         for sec in sections(meta, body):
             text = plain(sec["md"])
-            code = " ".join(FENCE_RE.findall(sec["md"]))
-            c = Counter()
-            for t in terms(text, locale):
-                c[t] += 1.0
-            for t in terms(code, locale):
-                c[t] += CODE_WEIGHT
-            for t in terms(sec["t"], locale):
-                c[t] += HEADING_WEIGHT
-            for t in title_terms:
-                c[t] += TITLE_WEIGHT
+            c = weights(sec, text, title_terms, locale)
             if not text and not c:
                 continue
             secs.append({"p": pi, "a": sec["a"], "t": sec["t"], "x": text, "l": round(sum(c.values()), 2)})
             sec_terms.append(c)
             page_counter.update(terms(text, locale))
         page_vecs.append(page_counter)
+    return secs, sec_terms, page_vecs
 
+
+def related_pages(page_vecs: list[Counter]) -> list[list[int]]:
+    """The three nearest pages of each one, by TF-IDF cosine over their text."""
+    n, pdf = len(page_vecs), Counter()
+    for c in page_vecs:
+        pdf.update(c.keys())
+    tfidf = [unit({t: (1 + math.log(k)) * math.log(n / pdf[t]) for t, k in c.items()}) for c in page_vecs]
+    related = []
+    for i, own in enumerate(tfidf):
+        scores = sorted((-sum(w * other.get(t, 0.0) for t, w in own.items()), j) for j, other in enumerate(tfidf) if j != i)
+        related.append([j for _, j in scores[:3]])
+    return related
+
+
+def with_related(head: str, body: str, targets: list[tuple[str, str]]) -> str:
+    """The page again, with links to its related pages in the front matter."""
+    lines = [line for line in head.splitlines() if not line.startswith("related_")]
+    for k, (address, label) in enumerate(targets, 1):
+        lines.append(f"related_{k}_href: {json.dumps(address, ensure_ascii=False)}")
+        lines.append(f"related_{k}_label: {json.dumps(label, ensure_ascii=False)}")
+    return "---\n" + "\n".join(lines) + "\n---\n" + body
+
+
+def build_locale(locale: str, default: str, prefix: str):
+    """The pages of one language, and every file that is made from them."""
+    pages = pages_of(locale, default)
+    idx_pages = [{"u": f"{meta['locale_path']}{path.stem}/", "t": meta["headline"], "g": meta.get("group_label", "")}
+                 for path, meta, _head, _body in pages]
+    secs, sec_terms, page_vecs = read_sections(pages, locale)
     post: dict[str, list] = defaultdict(list)
     for i, c in enumerate(sec_terms):
         for t, w in sorted(c.items()):
             post[t] += [i, round(w, 2)]
-    vocab = set(post)
     index = {
         "v": 1, "lang": locale, "min": MIN_STEM, "stem": STEM[locale], "stop": STOP[locale],
         "pages": idx_pages, "s": secs,
         "avg": round(sum(s["l"] for s in secs) / max(len(secs), 1), 3),
         "post": dict(sorted(post.items())),
-        "syn": synonyms(locale, vocab),
+        "syn": synonyms(locale, set(post)),
         "near": neighbours(sec_terms),
     }
-
-    # Related pages by TF-IDF cosine over page bodies.
-    n = len(page_vecs)
-    pdf = Counter()
-    for c in page_vecs:
-        pdf.update(c.keys())
-    tfidf = []
-    for c in page_vecs:
-        v = {t: (1 + math.log(k)) * math.log(n / pdf[t]) for t, k in c.items()}
-        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
-        tfidf.append({t: x / norm for t, x in v.items()})
-    related = []
-    for i in range(n):
-        scores = sorted(
-            (-sum(w * tfidf[j].get(t, 0.0) for t, w in tfidf[i].items()), j) for j in range(n) if j != i)
-        related.append([j for _, j in scores[:3]])
-
-    files: dict[Path, str] = {}
-    files[ASSETS / f"search-{locale}.json"] = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
-    for i, (path, meta, head, body) in enumerate(pages):
+    files: dict[Path, str] = {
+        ASSETS / f"search-{locale}.json": json.dumps(index, ensure_ascii=False, separators=(",", ":"))}
+    names = [(page["u"], meta.get("crumb", meta["headline"])) for page, (_path, meta, _head, _body) in zip(idx_pages, pages)]
+    for (path, meta, head, body), nearest in zip(pages, related_pages(page_vecs)):
         files[ROOT / prefix / f"{path.stem}.md"] = markdown_copy(meta, body)
-        lines = [lang for lang in head.splitlines() if not lang.startswith("related_")]
-        for k, j in enumerate(related[i], 1):
-            target = pages[j]
-            lines.append(f'related_{k}_href: {json.dumps(idx_pages[j]["u"], ensure_ascii=False)}')
-            lines.append(f'related_{k}_label: {json.dumps(target[1].get("crumb", target[1]["headline"]), ensure_ascii=False)}')
-        files[path] = "---\n" + "\n".join(lines) + "\n---\n" + body
+        files[path] = with_related(head, body, [names[j] for j in nearest])
     return pages, files
 
 

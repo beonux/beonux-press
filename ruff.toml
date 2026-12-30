@@ -12,10 +12,3 @@ ignore = ["E501", "E731", "B905"]
 
 [lint.mccabe]
 max-complexity = 10
-
-[lint.per-file-ignores]
-# Functions that are still too complex. This list may only get shorter.
-"scripts/build-docs.py" = ["C901"]
-"scripts/check-readability-and-layout.py" = ["C901"]
-"scripts/package-media-kit.py" = ["C901"]
-"tools/build_search.py" = ["C901"]
