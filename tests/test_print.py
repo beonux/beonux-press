@@ -1,4 +1,5 @@
 """Keep printed pages on A4, in the golden ratio, without the parts that only work on a screen."""
+
 import re
 import shutil
 import subprocess
@@ -20,7 +21,7 @@ class TestPaper(unittest.TestCase):
         top, side, bottom = map(float, found.groups())
         width, height = SHEET[0] - 2 * side, SHEET[1] - top - bottom
         self.assertAlmostEqual(height / width, 1.618, places=2)
-        self.assertAlmostEqual(bottom / top, 1.618, delta=.01)
+        self.assertAlmostEqual(bottom / top, 1.618, delta=0.01)
 
     def test_screen_parts_stay_off_the_paper(self) -> None:
         """Menus, buttons, forms and demonstrations are not printed."""
@@ -44,7 +45,9 @@ class TestDocuments(unittest.TestCase):
         """Every document is A4, and has the pages its web page names."""
         said = {}
         for page in (ROOT / "content").rglob("*.md"):
-            for name, count in re.findall(r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")):
+            for name, count in re.findall(
+                r"/downloads/files/([\w.-]+\.pdf)\) \(A4[^,)]*, (\d+) pages?\)", page.read_text(encoding="utf-8")
+            ):
                 said.setdefault(name, set()).add(int(count))
         self.assertEqual(len(said), 5)
         for path in ROOT.glob("*/*.pdf"):

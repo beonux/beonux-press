@@ -20,8 +20,7 @@ from devtools import find_browser, headless_page, serve, wait_until_loaded
 
 ROOT = Path(__file__).resolve().parents[1]
 VISITS = ROOT / "tests/browser"
-SOURCES = {"main.js": "_layouts/main.js", "theme-init.js": "_layouts/theme-init.js",
-           "docs-search.js": "assets/docs-search.js"}
+SOURCES = {"main.js": "_layouts/main.js", "theme-init.js": "_layouts/theme-init.js", "docs-search.js": "assets/docs-search.js"}
 AT_ONCE = 4
 # An ordinary page with headings, a contents list and commands to copy.
 DOC = "/reviewers-guide/"
@@ -115,8 +114,10 @@ def visit(cdp, origin: str, name: str, page: str, width: int, traits: str) -> li
     """Make one visit, and return what the browser counted during it."""
     cdp.call("Emulation.setDeviceMetricsOverride", {"width": width, "height": 900, "deviceScaleFactor": 1, "mobile": False})
     motion = "no-preference" if "motion" in traits.split() else "reduce"
-    cdp.call("Emulation.setEmulatedMedia", {"features": [
-        {"name": "prefers-reduced-motion", "value": motion}, {"name": "prefers-color-scheme", "value": "light"}]})
+    cdp.call(
+        "Emulation.setEmulatedMedia",
+        {"features": [{"name": "prefers-reduced-motion", "value": motion}, {"name": "prefers-color-scheme", "value": "light"}]},
+    )
     prelude = "".join(PRELUDES[trait] for trait in traits.split() if trait in PRELUDES)
     added = cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": f"{{{prelude}}}"})
     cdp.call("Page.navigate", {"url": origin + page})
@@ -126,7 +127,10 @@ def visit(cdp, origin: str, name: str, page: str, width: int, traits: str) -> li
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
     if name == "theme":
         cdp.call("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-color-scheme", "value": "dark"}]})
-    seen = cdp.call("Runtime.evaluate", {"expression": f"visits.{name}().then(() => '', fault => fault.message)", "awaitPromise": True, "returnByValue": True})
+    seen = cdp.call(
+        "Runtime.evaluate",
+        {"expression": f"visits.{name}().then(() => '', fault => fault.message)", "awaitPromise": True, "returnByValue": True},
+    )
     fault = seen["result"].get("value", seen["result"].get("description"))
     if fault:
         raise RuntimeError(f"visit {name} on {page}: {fault}")

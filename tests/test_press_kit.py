@@ -23,7 +23,8 @@ ARTIFACTS = [
 
 
 class TestBeonuxPressKit(unittest.TestCase):
-    """Class `TestBeonuxPressKit`."""
+    """The press documents have their colours, their pages and their files."""
+
     def test_the_latex_class_defines_the_beonux_colours_and_boxes(self) -> None:
         """The documents rely on these names."""
         cls_text = (ROOT / "tex/beonux-press.cls").read_text(encoding="utf-8")

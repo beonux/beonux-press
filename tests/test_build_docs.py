@@ -46,8 +46,9 @@ class TestLatex(unittest.TestCase):
         """Every sign with a meaning in LaTeX is written so that it prints as itself."""
         self.assertEqual(tool.tex_escape("50% & $5 #1 a_b {c}"), r"50\% \& \$5 \#1 a\_b \{c\}")
         self.assertEqual(tool.tex_escape(r"C:\new ~^"), r"C:\textbackslash{}new \textasciitilde{}\textasciicircum{}")
-        self.assertEqual(tool.tex_escape("a\N{EM DASH}b–c · “d” ‘e’ → 2×"),
-                         r"a---b--c \beonuxdot{} ``d'' `e' \beonuxarrow{} 2\beonuxtimes{}")
+        self.assertEqual(
+            tool.tex_escape("a\N{EM DASH}b–c · “d” ‘e’ → 2×"), r"a---b--c \beonuxdot{} ``d'' `e' \beonuxarrow{} 2\beonuxtimes{}"
+        )
 
     def test_inline_marks_become_latex_also_inside_each_other(self) -> None:
         """Code, links, addresses, bold and italic text, also inside each other."""
@@ -145,8 +146,9 @@ class TestCommand(unittest.TestCase):
     def run_program(self, *args: str) -> tuple[int, str]:
         """Run the command with only the stand-ins on PATH."""
         env = dict(os.environ, PATH=str(self.home / "bin"), LOG=str(self.home / "log"))
-        done = subprocess.run([sys.executable, "-c", ELSEWHERE, str(PROGRAM), str(self.home), *args],
-                              env=env, capture_output=True, text=True, timeout=30)
+        done = subprocess.run(
+            [sys.executable, "-c", ELSEWHERE, str(PROGRAM), str(self.home), *args], env=env, capture_output=True, text=True, timeout=30
+        )
         return done.returncode, done.stdout + done.stderr
 
     def fails(self, words: str, *args: str) -> None:

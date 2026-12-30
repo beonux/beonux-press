@@ -37,8 +37,12 @@ class TestGoldenRatio(unittest.TestCase):
 
     def test_the_page_is_the_text_times_the_golden_ratio(self) -> None:
         """The two columns beside the text follow from the same number."""
-        for rule in ("--phi: 1.618;", "--wide: calc(var(--measure) * var(--phi));", "--side: calc(var(--measure) * 0.382);",
-                     "--toc: calc(var(--measure) * 0.382 * 0.618);"):
+        for rule in (
+            "--phi: 1.618;",
+            "--wide: calc(var(--measure) * var(--phi));",
+            "--side: calc(var(--measure) * 0.382);",
+            "--toc: calc(var(--measure) * 0.382 * 0.618);",
+        ):
             with self.subTest(rule=rule):
                 self.assertIn(rule, CSS)
 

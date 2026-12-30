@@ -19,118 +19,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from devtools import CDPClient, find_browser, headless_page, serve, wait_until_loaded
+from readability import extract_words, reading_ease, split_sentences
 
 ROOT = Path(__file__).resolve().parent.parent
 ROUTE_BATCH, AT_ONCE = 3, 4
 BASE, STYLES = "_layouts/base.html", "styles/"
 PHONE_HEIGHT = 844
-
-# ---------------------------------------------------------------------------
-# Syllable counters & Reading Ease formulas (English Flesch & French Kandel-Moles)
-# ---------------------------------------------------------------------------
-
-EN_VOWELS = "aeiouy"
-FR_VOWELS = "aeiouyàâäéèêëîïôöùûüœæ"
-
-EN_PASSIVE_RE = re.compile(
-    r"\b(?:am|is|are|was|were|be|been|being)\s+(?:[a-z]+ly\s+)?(?:[a-z]{3,}(?:ed|en)|built|made|kept|set|put|run|sent|done|seen|shown|written|given|taken|found|stored|used|served|loaded|mounted|verified|installed|configured)\b",
-    re.I,
-)
-FR_PASSIVE_RE = re.compile(
-    r"\b(?:est|sont|était|étaient|sera|seront|soit|soient|été)\s+(?:[a-zàâäéèêëîïôöùûüœæç]{3,}(?:é|ée|és|ées|it|ite|its|ites|is|ise|ises|u|ue|us|ues))\b",
-    re.I,
-)
-
-
-def count_syllables_en(word: str) -> int:
-    """Function `count_syllables_en`."""
-    w = re.sub(r"[^a-z]", "", word.lower())
-    if not w:
-        return 0
-    if len(w) <= 3:
-        return 1
-    w = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", w)
-    w = re.sub(r"^y", "", w)
-    groups = re.findall(r"[aeiouy]{1,2}", w)
-    return max(1, len(groups))
-
-
-def count_syllables_fr(word: str) -> int:
-    """Function `count_syllables_fr`."""
-    w = re.sub(r"[^a-zàâäéèêëîïôöùûüœæ]", "", word.lower())
-    if not w:
-        return 0
-    if len(w) <= 3:
-        return 1
-    # Mute trailing -e / -es / -ent (rough French orthographic rule)
-    if len(w) > 4 and w.endswith("ent"):
-        w = w[:-3]
-    elif len(w) > 3 and w.endswith("es"):
-        w = w[:-2]
-    elif len(w) > 2 and w.endswith("e"):
-        w = w[:-1]
-    groups = re.findall(f"[{FR_VOWELS}]+", w)
-    return max(1, len(groups))
-
-
-def split_sentences(text: str) -> list[str]:
-    """Function `split_sentences`."""
-    clean = re.sub(r"\s+", " ", text).strip()
-    if not clean:
-        return []
-    # Protect common decimals/versions like 0.0.1 or 3.0 or 127.0.0.1
-    protected = re.sub(r"(\d)\.(\d)", r"\1<DOT>\2", clean)
-    protected = re.sub(r"([a-z])\.([a-z])", r"\1<DOT>\2", protected, flags=re.I)
-    parts = re.split(r"(?<=[.!?])\s+", protected)
-    out = []
-    for p in parts:
-        s = p.replace("<DOT>", ".").strip()
-        if re.search(r"[A-Za-zÀ-ÿ0-9]", s):
-            out.append(s)
-    return out
-
-
-def extract_words(text: str) -> list[str]:
-    # Strip inline code-like tokens with slashes/dots only when scoring prose words
-    """Function `extract_words`."""
-    return re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:[-'’][A-Za-zÀ-ÿ0-9]+)*", text)
-
-
-def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, float]:
-    """Function `reading_ease`."""
-    words: list[str] = []
-    max_len = 0
-    passive_sents = 0
-    passive_re = FR_PASSIVE_RE if lang == "fr" else EN_PASSIVE_RE
-
-    for s in sentences:
-        ws = extract_words(s)
-        if not ws:
-            continue
-        words.extend(ws)
-        if len(ws) > max_len:
-            max_len = len(ws)
-        if passive_re.search(s):
-            passive_sents += 1
-
-    if not sentences or not words:
-        return 100.0, 0.0, 0, 0.0
-
-    asl = len(words) / len(sentences)
-    syll_fn = count_syllables_fr if lang == "fr" else count_syllables_en
-    total_syll = sum(syll_fn(w) for w in words)
-    asw = total_syll / len(words)
-
-    if lang == "fr":
-        # Kandel & Moles French Reading Ease
-        score = 207.0 - 1.015 * asl - 73.6 * asw
-    else:
-        # Flesch Reading Ease (English)
-        score = 206.835 - 1.015 * asl - 84.6 * asw
-
-    passive_ratio = (passive_sents / len(sentences)) * 100.0
-    return round(score, 1), round(asl, 1), max_len, round(passive_ratio, 1)
-
 
 # ---------------------------------------------------------------------------
 # HTML Text & Structure Extractor (for built public/ pages)
@@ -140,12 +34,14 @@ def reading_ease(sentences: list[str], lang: str) -> tuple[float, float, int, fl
 VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
 # Code, menus, lists of pages, buttons and lines that are no prose.
 SKIPPED_TAGS = frozenset("pre code nav script style table svg button kbd".split())
-SKIPPED_CLASSES = frozenset("doc-side doc-toc doc-actions doc-foot pager related term doc-kind eyebrow hero-meta hero-actions "
-                            "find-answer-note".split())
+SKIPPED_CLASSES = frozenset(
+    "doc-side doc-toc doc-actions doc-foot pager related term doc-kind eyebrow hero-meta hero-actions find-answer-note".split()
+)
 
 
 class PageTextExtractor(HTMLParser):
-    """Class `PageTextExtractor`."""
+    """Read the prose of a built page, and what its structure is made of."""
+
     def __init__(self) -> None:
         super().__init__()
         self.lang = "en"
@@ -196,7 +92,7 @@ class PageTextExtractor(HTMLParser):
             self.layout_hint = "_layouts/404.html"
 
     def handle_endtag(self, tag: str) -> None:
-        """Function `handle_endtag`."""
+        """Close a part of the page, and keep the text it held."""
         if tag == "main":
             self.in_main = False
             return
@@ -219,7 +115,7 @@ class PageTextExtractor(HTMLParser):
             self.buf = []
 
     def handle_data(self, data: str) -> None:
-        """Function `handle_data`."""
+        """Collect text, where it is prose."""
         if self.in_main and self.skip_depth == 0 and (self.in_p or self.in_heading):
             self.buf.append(data)
 
@@ -296,19 +192,22 @@ def run_browser_checks(public_dir: Path, routes: list[str]) -> dict[str, dict]:
     def measure(batch: list[str]) -> dict[str, dict]:
         """Measure a few pages in a browser of their own: headless Chrome 159 on macOS stops after 31 seconds."""
         with headless_page(browser) as cdp:
-            return {route: {
-                "mobile": inspect(cdp, origin + route, 390, 844, True),
-                "mobile_nojs": inspect(cdp, origin + route, 390, 844, False),
-                "desktop": inspect(cdp, origin + route, 1440, 900, True),
-            } for route in batch}
+            return {
+                route: {
+                    "mobile": inspect(cdp, origin + route, 390, 844, True),
+                    "mobile_nojs": inspect(cdp, origin + route, 390, 844, False),
+                    "desktop": inspect(cdp, origin + route, 1440, 900, True),
+                }
+                for route in batch
+            }
 
-    batches = [routes[start:start + ROUTE_BATCH] for start in range(0, len(routes), ROUTE_BATCH)]
+    batches = [routes[start : start + ROUTE_BATCH] for start in range(0, len(routes), ROUTE_BATCH)]
     with serve(public_dir) as origin, ThreadPoolExecutor(AT_ONCE) as pool:
         return {route: seen for found in pool.map(measure, batches) for route, seen in found.items()}
 
 
 def discover_html_pages(public_dir: Path) -> list[tuple[str, Path]]:
-    """Function `discover_html_pages`."""
+    """Every built page: its address on the site and its file."""
     pages: list[tuple[str, Path]] = []
     for path in sorted(public_dir.rglob("index.html")):
         rel = path.relative_to(public_dir)
@@ -400,8 +299,7 @@ def audit_page(route: str, path: Path, views: dict) -> dict:
     if route.endswith("/404/"):
         parser.layout_hint = "_layouts/404.html"
     copy = measure_copy(parser)
-    findings = (copy_failures(copy, parser.lang) + structure_failures(parser)
-                + browser_failures(views, parser.layout_hint))
+    findings = copy_failures(copy, parser.lang) + structure_failures(parser) + browser_failures(views, parser.layout_hint)
     return {
         "route": route,
         "lang": parser.lang,
@@ -430,12 +328,12 @@ def pixel_coordinate(metrics: dict, name: str) -> str:
 
 
 def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
-    """Function `write_baseline_markdown`."""
+    """Write the measured pages as a table that people can read."""
     failing = [r for r in rows if r["failures"]]
     lines = [
         "# Beonux Wiki · Readability & Layout Baseline",
         "",
-        f"Measured **{len(rows)}** built pages ({sum(1 for r in rows if r['lang']=='en')} EN, {sum(1 for r in rows if r['lang']=='fr')} FR). "
+        f"Measured **{len(rows)}** built pages ({sum(1 for r in rows if r['lang'] == 'en')} EN, {sum(1 for r in rows if r['lang'] == 'fr')} FR). "
         f"Failing pages: **{len(failing)}**.",
         "",
         "| Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |",
@@ -461,8 +359,8 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
 
 
 def main() -> int:
-    """Function `main`."""
-    parser = argparse.ArgumentParser(description="Check Beonux Wiki EN/FR reading ease & browser layout.")
+    """Measure every page. The answer is 1 when one fails."""
+    parser = argparse.ArgumentParser(description="Check the press room, EN/FR reading ease & browser layout.")
     parser.add_argument("--public", default="public", help="Built HTML directory")
     parser.add_argument("--baseline", help="Write Markdown baseline report to this path")
     parser.add_argument("--no-fail", action="store_true", help="Exit 0 even when failures are found (for baseline capture)")

@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
 - Initial `v0.0.1` release.
 - Show pictures of a finished Beonux in place of drawings. One list names each picture and the run that took it, and the gallery, the press kit, the slides and the share picture follow it. The build stops at a picture that no run took.

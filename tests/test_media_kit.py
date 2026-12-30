@@ -30,15 +30,20 @@ class TestMediaKit(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.home = Path(folder.name).resolve()
-        for name in (*DOCUMENTS, *PICTURES, *FONTS, "tex/beonux-press.cls", "tex/fonts/BeonuxSans-Bold.ttf",
-                     "assets/_root/fonts/beonux-a-latin.woff2"):
+        for name in (
+            *DOCUMENTS,
+            *PICTURES,
+            *FONTS,
+            "tex/beonux-press.cls",
+            "tex/fonts/BeonuxSans-Bold.ttf",
+            "assets/_root/fonts/beonux-a-latin.woff2",
+        ):
             path = self.home / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(name, encoding="utf-8")
         (self.home / "data").mkdir()
         (self.home / "data/pictures.toml").write_bytes((ROOT / "data/pictures.toml").read_bytes())
-        done = subprocess.run([sys.executable, "-c", ELSEWHERE, str(PROGRAM), str(self.home)],
-                              capture_output=True, text=True)
+        done = subprocess.run([sys.executable, "-c", ELSEWHERE, str(PROGRAM), str(self.home)], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.said = done.stdout
         self.out = self.home / "public/downloads"

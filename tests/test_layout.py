@@ -45,8 +45,17 @@ class TestLayout(unittest.TestCase):
 
         with mock.patch.object(tool, "headless_page", page), mock.patch.object(tool, "find_browser", return_value="chrome"):
             shown = tool.run_browser_checks(site, routes)
-        self.assertEqual(shown, {route: {"mobile": (route, 390, 844, True, True), "mobile_nojs": (route, 390, 844, True, False),
-                                         "desktop": (route, 1440, 900, False, True)} for route in routes})
+        self.assertEqual(
+            shown,
+            {
+                route: {
+                    "mobile": (route, 390, 844, True, True),
+                    "mobile_nojs": (route, 390, 844, True, False),
+                    "desktop": (route, 1440, 900, False, True),
+                }
+                for route in routes
+            },
+        )
         self.assertEqual(started, ["chrome"] * 2)
 
     def test_a_layout_check_without_chrome_fails(self):

@@ -14,6 +14,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = ROOT / "tools/build_search.py"
+sys.path.insert(0, str(PROGRAM.parent))
 SPEC = importlib.util.spec_from_file_location("build_search", PROGRAM)
 tool = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tool)
@@ -88,13 +89,19 @@ class TestWords(unittest.TestCase):
 
     def test_words_that_keep_sharing_sections_are_near(self) -> None:
         """Words that keep sharing sections are near; a word seen once, or a number, is not."""
-        parts = [Counter(words.split()) for words in
-                 ("boot disk image 7", "boot disk image 7", "wine glass red", "wine glass red", "once")]
+        parts = [Counter(words.split()) for words in ("boot disk image 7", "boot disk image 7", "wine glass red", "wine glass red", "once")]
         near = tool.neighbours(parts)
-        self.assertEqual(near, {
-            "boot": ["disk", "image"], "disk": ["boot", "image"], "image": ["boot", "disk"],
-            "glass": ["red", "wine"], "red": ["glass", "wine"], "wine": ["glass", "red"],
-        })
+        self.assertEqual(
+            near,
+            {
+                "boot": ["disk", "image"],
+                "disk": ["boot", "image"],
+                "image": ["boot", "disk"],
+                "glass": ["red", "wine"],
+                "red": ["glass", "wine"],
+                "wine": ["glass", "red"],
+            },
+        )
 
     def test_nearness_counts_the_same_from_both_sides(self) -> None:
         """Two words are near when they share a third one, and it counts the same from both sides."""

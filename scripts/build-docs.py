@@ -32,10 +32,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @dataclass(frozen=True)
 class PressDoc:
-    """Class `PressDoc`."""
+    """One document: its text, its look, and the lines on its cover."""
+
     md_rel: str
-    theme: str          # "dusk" or "porcelain"
-    orientation: str    # "portrait" or "landscape"
+    theme: str  # "dusk" or "porcelain"
+    orientation: str  # "portrait" or "landscape"
     kicker: str
     badge: str
     cover_title: str
@@ -143,7 +144,7 @@ def prepared(text: str, doc: PressDoc) -> str:
 
 
 def generate_tex(doc: PressDoc) -> str:
-    """Function `generate_tex`."""
+    """The document in TeX, made from its Markdown."""
     md_path = ROOT / doc.md_rel
     md_text = md_path.read_text(encoding="utf-8")
     body = markdown_to_tex_body(prepared(md_text, doc), doc)
@@ -177,7 +178,7 @@ def generate_tex(doc: PressDoc) -> str:
 
 
 def compile_one(doc: PressDoc, engine: str) -> tuple[str, int, str]:
-    """Function `compile_one`."""
+    """Make the PDF of a document. The answer holds its name, the exit status and what TeX said."""
     tex_path = (ROOT / doc.md_rel).with_suffix(".tex")
     pdf_path = (ROOT / doc.md_rel).with_suffix(".pdf")
     env = dict(os.environ)
@@ -221,7 +222,7 @@ def compile_one(doc: PressDoc, engine: str) -> tuple[str, int, str]:
 
 
 def render_previews(out_dir: Path) -> None:
-    """Function `render_previews`."""
+    """Draw every page of the PDFs as a picture, to look at them."""
     if not shutil.which("pdftoppm"):
         raise SystemExit("pdftoppm is required to render preview PNGs")
     out_dir.mkdir(parents=True, exist_ok=True)

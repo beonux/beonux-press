@@ -21,9 +21,7 @@ class TestNameHeadings(unittest.TestCase):
 
     def test_each_heading_gets_one_name_of_its_own(self) -> None:
         """A heading gets the name that search uses. A name that is there stays, and none is given twice."""
-        page = tool.name_headings(
-            '<h2>Où démarrer ?</h2><h3 class="x">A <b>B</b></h3><h2 id="own">C</h2><h2>A B</h2><h2>?</h2>'
-        )
+        page = tool.name_headings('<h2>Où démarrer ?</h2><h3 class="x">A <b>B</b></h3><h2 id="own">C</h2><h2>A B</h2><h2>?</h2>')
         self.assertEqual(
             page,
             '<h2 id="ou-demarrer">Où démarrer ?</h2><h3 class="x" id="a-b">A <b>B</b></h3><h2 id="own">C</h2><h2>A B</h2><h2>?</h2>',
@@ -32,9 +30,7 @@ class TestNameHeadings(unittest.TestCase):
     def test_translations_and_maps_give_the_short_address(self) -> None:
         """Translations and site maps give the short address, and the page for lost visitors is not listed."""
         self.assertEqual(
-            tool.tidy_page(
-                '<link rel="alternate" hreflang="fr" href="https://x.org/fr/a/index.html"><a href="/b/index.html">'
-            ),
+            tool.tidy_page('<link rel="alternate" hreflang="fr" href="https://x.org/fr/a/index.html"><a href="/b/index.html">'),
             '<link rel="alternate" hreflang="fr" href="https://x.org/fr/a/"><a href="/b/index.html">',
         )
         one, lost = (
@@ -69,9 +65,7 @@ class TestNameHeadings(unittest.TestCase):
     def test_a_link_is_read_from_the_page_it_is_on(self) -> None:
         """A link is read from the page it is on."""
         self.assertEqual(tool.target("/fr/apps/", "#x"), ("/fr/apps", "x"))
-        self.assertEqual(
-            tool.target("/fr/apps/", "../security/?q=1#y"), ("/fr/security", "y")
-        )
+        self.assertEqual(tool.target("/fr/apps/", "../security/?q=1#y"), ("/fr/security", "y"))
         self.assertEqual(tool.target("/fr/apps/", "/"), ("/", ""))
 
 
@@ -83,9 +77,7 @@ class TestSite(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             site = Path(folder)
             (site / "a").mkdir()
-            (site / "sitemap.xml").write_text(
-                "<url><loc>https://x.org/404/</loc></url>", encoding="utf-8"
-            )
+            (site / "sitemap.xml").write_text("<url><loc>https://x.org/404/</loc></url>", encoding="utf-8")
             (site / "llms.txt").write_text("x", encoding="utf-8")
             (site / "index.html").write_text(body, encoding="utf-8")
             (site / "a/index.html").write_text("<h2>One</h2>", encoding="utf-8")

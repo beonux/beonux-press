@@ -13,11 +13,21 @@ from support import ROOT, load
 
 PROGRAM = ROOT / "scripts/check-readability-and-layout.py"
 tool = load("check-readability-and-layout")
+readability = load("readability")
 # What a browser measures on a page without faults.
 GOOD = {
-    "mainCount": 1, "h1Count": 1, "bodyFontPx": 18, "lineHeightRatio": 1.6, "h1Top": 100, "h1Bottom": 160,
-    "leadTop": 180, "leadBottom": 260, "secondaryBeforeMainCopy": False, "mainTextLen": 400,
-    "h1Visible": True, "leadVisible": True,
+    "mainCount": 1,
+    "h1Count": 1,
+    "bodyFontPx": 18,
+    "lineHeightRatio": 1.6,
+    "h1Top": 100,
+    "h1Bottom": 160,
+    "leadTop": 180,
+    "leadBottom": 260,
+    "secondaryBeforeMainCopy": False,
+    "mainTextLen": 400,
+    "h1Visible": True,
+    "leadVisible": True,
 }
 
 EASY = "The cat sat on the mat. The dog ran to the park."
@@ -43,33 +53,34 @@ class TestCounting(unittest.TestCase):
     def test_silent_endings_add_no_syllable(self) -> None:
         """Silent endings do not count, and a word has at least one syllable."""
         for count, known in (
-            (tool.count_syllables_en, {"42": 0, "the": 1, "make": 1, "window": 2, "yellow": 2, "computer": 3, "hmmm": 1}),
-            (tool.count_syllables_fr, {"42": 0, "les": 1, "parlent": 1, "grandes": 1, "porte": 1, "système": 2, "hmmm": 1}),
+            (readability.count_syllables_en, {"42": 0, "the": 1, "make": 1, "window": 2, "yellow": 2, "computer": 3, "hmmm": 1}),
+            (readability.count_syllables_fr, {"42": 0, "les": 1, "parlent": 1, "grandes": 1, "porte": 1, "système": 2, "hmmm": 1}),
         ):
             self.assertEqual({word: count(word) for word in known}, known)
 
     def test_versions_addresses_and_lone_marks_end_no_sentence(self) -> None:
         """A version, an address or a lone mark does not end or make a sentence."""
-        self.assertEqual(tool.split_sentences(" \n "), [])
+        self.assertEqual(readability.split_sentences(" \n "), [])
         self.assertEqual(
-            tool.split_sentences("Use 0.0.1 now.  See wiki.beonux.com! ... Is it\nup?"),
+            readability.split_sentences("Use 0.0.1 now.  See wiki.beonux.com! ... Is it\nup?"),
             ["Use 0.0.1 now.", "See wiki.beonux.com!", "Is it up?"],
         )
-        self.assertEqual(tool.extract_words("A well-known cat's déjà vu, 2 times."),
-                         ["A", "well-known", "cat's", "déjà", "vu", "2", "times"])
+        self.assertEqual(
+            readability.extract_words("A well-known cat's déjà vu, 2 times."), ["A", "well-known", "cat's", "déjà", "vu", "2", "times"]
+        )
 
     def test_reading_ease_matches_the_values_worked_out_by_hand(self) -> None:
         """The two formulas give the values worked out by hand."""
-        self.assertEqual(tool.reading_ease([], "en"), (100.0, 0.0, 0, 0.0))
-        self.assertEqual(tool.reading_ease(["..."], "en"), (100.0, 0.0, 0, 0.0))
+        self.assertEqual(readability.reading_ease([], "en"), (100.0, 0.0, 0, 0.0))
+        self.assertEqual(readability.reading_ease(["..."], "en"), (100.0, 0.0, 0, 0.0))
         # Three words of one syllable: 206.835 - 1.015 * 3 - 84.6, and 207 - 1.015 * 3 - 73.6.
-        self.assertEqual(tool.reading_ease(["The cat sat."], "en"), (119.2, 3.0, 3, 0.0))
-        self.assertEqual(tool.reading_ease(["Le chat dort."], "fr"), (130.4, 3.0, 3, 0.0))
+        self.assertEqual(readability.reading_ease(["The cat sat."], "en"), (119.2, 3.0, 3, 0.0))
+        self.assertEqual(readability.reading_ease(["Le chat dort."], "fr"), (130.4, 3.0, 3, 0.0))
 
     def test_passive_sentences_are_counted_in_both_languages(self) -> None:
         """Half of these sentences are passive, in each language."""
-        self.assertEqual(tool.reading_ease(["The file was written.", "We wrote it."], "en")[3], 50.0)
-        self.assertEqual(tool.reading_ease(["Le fichier est vérifié.", "Nous lisons."], "fr")[3], 50.0)
+        self.assertEqual(readability.reading_ease(["The file was written.", "We wrote it."], "en")[3], 50.0)
+        self.assertEqual(readability.reading_ease(["Le fichier est vérifié.", "Nous lisons."], "fr")[3], 50.0)
 
 
 class TestReading(unittest.TestCase):
@@ -77,9 +88,13 @@ class TestReading(unittest.TestCase):
 
     def test_only_prose_is_read(self) -> None:
         """Code, menus and text outside the main part are left out."""
-        got = read(page(
-            '<nav><ul><li><p>Menu</p></li></ul></nav><p class="lead">One <b>two</b>\n three.</p><p> </p><h2> </h2>'
-            '<h2>Dogs</h2><pre>code</pre><div class="pager wide"><p>Next</p></div><p>Four.</p>loose', "fr-FR"))
+        got = read(
+            page(
+                '<nav><ul><li><p>Menu</p></li></ul></nav><p class="lead">One <b>two</b>\n three.</p><p> </p><h2> </h2>'
+                '<h2>Dogs</h2><pre>code</pre><div class="pager wide"><p>Next</p></div><p>Four.</p>loose',
+                "fr-FR",
+            )
+        )
         self.assertEqual(got.paragraphs, [("lead", "One two three."), ("", "Four.")])
         self.assertEqual(got.headings, ["Cats", "Dogs"])
         self.assertEqual((got.lang, got.main_count, got.h1_count), ("fr", 1, 1))
@@ -205,8 +220,7 @@ class TestReport(unittest.TestCase):
 
     def test_a_site_that_was_not_built_is_reported(self) -> None:
         """The program started by itself says that there is no site."""
-        done = subprocess.run([sys.executable, str(PROGRAM), "--public", str(self.site / "none")],
-                              capture_output=True, text=True)
+        done = subprocess.run([sys.executable, str(PROGRAM), "--public", str(self.site / "none")], capture_output=True, text=True)
         self.assertEqual(done.returncode, 1)
         self.assertIn("Built site directory not found", done.stderr)
 

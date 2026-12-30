@@ -98,8 +98,12 @@ class TestFonts(unittest.TestCase):
         FakeFont.opened = []
         choice = types.SimpleNamespace
         subset = choice(Options=lambda: choice(layout_features=["kern"]), Subsetter=FakeSubsetter)
-        modules = {"fontTools": choice(subset=subset), "fontTools.ttLib": choice(TTFont=FakeFont),
-                   "fontTools.varLib": choice(), "fontTools.varLib.instancer": choice(instantiateVariableFont=weigh)}
+        modules = {
+            "fontTools": choice(subset=subset),
+            "fontTools.ttLib": choice(TTFont=FakeFont),
+            "fontTools.varLib": choice(),
+            "fontTools.varLib.instancer": choice(instantiateVariableFont=weigh),
+        }
         with mock.patch.dict("sys.modules", modules):
             load("subset-fonts")
         self.assertEqual(len(FakeFont.opened), 5)

@@ -81,7 +81,7 @@ def convert_inline(text: str) -> str:
 
 
 def render_table(lines: list[str]) -> str:
-    """Function `render_table`."""
+    """A Markdown table as a TeX table."""
     rows: list[list[str]] = []
     for raw in lines:
         stripped = raw.strip().strip("|")
@@ -103,10 +103,7 @@ def render_table(lines: list[str]) -> str:
         r"\vspace{4pt}",
         r"\begin{tabularx}{\linewidth}{" + colspec + "}",
     ]
-    header = " & ".join(
-        r"{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}" + convert_inline(c) + "}"
-        for c in rows[0]
-    )
+    header = " & ".join(r"{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}" + convert_inline(c) + "}" for c in rows[0])
     out.append(header + r" \\")
     out.append(r"\midrule")
     for row in rows[1:]:
@@ -182,7 +179,7 @@ class Body:
 
     def code(self, _line: str) -> None:
         """Lines of code up to the closing fence."""
-        rest = self.lines[self.at + 1:]
+        rest = self.lines[self.at + 1 :]
         long = next((number for number, line in enumerate(rest) if line.strip().startswith("```")), len(rest))
         self.out += [r"\begin{beonuxcodeblock}", r"\\".join(map(tex_escape, rest[:long])), r"\end{beonuxcodeblock}"]
         self.at += long + 2
@@ -207,12 +204,22 @@ class Body:
 
     def paragraph(self, _line: str) -> None:
         """Everything else."""
-        found = read_paragraph(self.lines[self.at:])
+        found = read_paragraph(self.lines[self.at :])
         self.at += len(found)
         self.out.append(convert_inline(" ".join(found)) + "\n")
 
-    BLOCKS = ((r"$|---$", rule), ("# ", title), (r"\*\*Draft", draft), ("## ", section), ("### ", subsection),
-              ("```", code), (r"\|", table), ("- ", items), (r"\d+\.\s+", steps), ("", paragraph))
+    BLOCKS = (
+        (r"$|---$", rule),
+        ("# ", title),
+        (r"\*\*Draft", draft),
+        ("## ", section),
+        ("### ", subsection),
+        ("```", code),
+        (r"\|", table),
+        ("- ", items),
+        (r"\d+\.\s+", steps),
+        ("", paragraph),
+    )
 
     def write(self) -> str:
         """Each line is given to the first kind of block that it begins."""

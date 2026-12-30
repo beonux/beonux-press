@@ -42,8 +42,10 @@ class TestCounting(unittest.TestCase):
         """An inner range without a run overrides the function around it."""
         source = "/* a note\n   on two lines */\nstart();\n// a remark\nif (no) {\n  never();\n}\n"
         at = source.index("never")
-        marks = gate.ran([{"ranges": [{"startOffset": 0, "endOffset": 999, "count": 1},
-                                      {"startOffset": at, "endOffset": at + 8, "count": 0}]}], len(source))
+        marks = gate.ran(
+            [{"ranges": [{"startOffset": 0, "endOffset": 999, "count": 1}, {"startOffset": at, "endOffset": at + 8, "count": 0}]}],
+            len(source),
+        )
         self.assertEqual(gate.missed_lines(source, marks), ([6], 3))
 
     def test_programs_are_known_by_their_name(self):
@@ -68,13 +70,14 @@ class TestVisits(unittest.TestCase):
         public, copy = folder(self), folder(self)
         write(public / "main.2b37cb6f.js", "short")
         write(public / "assets/docs-search.ce45125d.js", "short")
-        write(public / "index.html", '<script src="/main.2b37cb6f.js" integrity="sha384-x"></script>'
-                                     '<link hreflang="fr" href="https://wiki.beonux.com/fr/">')
+        write(
+            public / "index.html",
+            '<script src="/main.2b37cb6f.js" integrity="sha384-x"></script><link hreflang="fr" href="https://wiki.beonux.com/fr/">',
+        )
         gate.readable_copy(public, copy)
         self.assertEqual((copy / "main.2b37cb6f.js").read_text(), (ROOT / "_layouts/main.js").read_text())
         self.assertEqual((copy / "assets/docs-search.ce45125d.js").read_text(), (ROOT / "assets/docs-search.js").read_text())
-        self.assertEqual((copy / "index.html").read_text(),
-                         '<script src="/main.2b37cb6f.js"></script><link hreflang="fr" href="/fr/">')
+        self.assertEqual((copy / "index.html").read_text(), '<script src="/main.2b37cb6f.js"></script><link hreflang="fr" href="/fr/">')
         self.assertTrue(all((copy / name).exists() for name in ("bare.html", "little-index.json", "theme-init.js")))
 
     def test_a_fault_names_the_visit_and_the_page(self):
@@ -95,11 +98,16 @@ class TestGate(unittest.TestCase):
     def run_gate(self, count, browser="chrome"):
         """Run the gate on an empty site where every program ran `count` times."""
         scripts = [whole("http://x/other.js", 5)] + [
-            whole(f"http://x/{name}", len((ROOT / path).read_text()), count) for name, path in gate.SOURCES.items()]
+            whole(f"http://x/{name}", len((ROOT / path).read_text()), count) for name, path in gate.SOURCES.items()
+        ]
         page = mock.patch.object(gate, "headless_page", lambda _: contextlib.nullcontext(FakeChrome(scripts=scripts)))
         said = io.StringIO()
-        with page, mock.patch.object(gate, "find_browser", return_value=browser), \
-                mock.patch.object(gate, "readable_copy"), contextlib.redirect_stdout(said):
+        with (
+            page,
+            mock.patch.object(gate, "find_browser", return_value=browser),
+            mock.patch.object(gate, "readable_copy"),
+            contextlib.redirect_stdout(said),
+        ):
             return gate.main(), said.getvalue()
 
     def test_it_passes_only_when_every_line_ran(self):
@@ -115,8 +123,11 @@ class TestGate(unittest.TestCase):
 
     def test_the_coverage_command_exits_with_its_result(self):
         """Started by name, as the Makefile does, a failure is its exit status."""
-        with mock.patch("devtools.find_browser", return_value=None), contextlib.redirect_stdout(io.StringIO()), \
-                self.assertRaises(SystemExit) as end:
+        with (
+            mock.patch("devtools.find_browser", return_value=None),
+            contextlib.redirect_stdout(io.StringIO()),
+            self.assertRaises(SystemExit) as end,
+        ):
             runpy.run_path(str(ROOT / "scripts/browser_coverage.py"), run_name="__main__")
         self.assertEqual(end.exception.code, 1)
 

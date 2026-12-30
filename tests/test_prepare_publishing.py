@@ -52,8 +52,20 @@ class PrepareTests(unittest.TestCase):
         for _ in range(2):
             self.prepare(str(self.site))
             left = sorted(file.relative_to(self.site).as_posix() for file in self.site.rglob("*") if file.is_file())
-            self.assertEqual(left, [".assetsignore", ".well-known/security.txt", "404.html", "404/index.html", "_headers",
-                                    "fr/404.html", "fr/404/index.html", "robots.txt", "security.txt"])
+            self.assertEqual(
+                left,
+                [
+                    ".assetsignore",
+                    ".well-known/security.txt",
+                    "404.html",
+                    "404/index.html",
+                    "_headers",
+                    "fr/404.html",
+                    "fr/404/index.html",
+                    "robots.txt",
+                    "security.txt",
+                ],
+            )
 
     def test_a_site_without_a_page_for_lost_visitors_is_refused(self):
         """An empty answer would look like a broken site."""
@@ -76,8 +88,9 @@ class HostingTests(unittest.TestCase):
         self.assertEqual(live["routes"], [{"pattern": f"{ADDRESS}/*", "zone_name": "beonux.com"}])
         self.assertFalse(live["workers_dev"])
         for one in (preview, live):
-            self.assertEqual(one["assets"], {"directory": "./public", "html_handling": "auto-trailing-slash",
-                                             "not_found_handling": "404-page"})
+            self.assertEqual(
+                one["assets"], {"directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page"}
+            )
 
     def test_nothing_goes_live_from_another_branch_or_without_its_pictures(self):
         """The production step runs on main only, after the picture check, with the locked tool."""
@@ -102,9 +115,19 @@ class HostingTests(unittest.TestCase):
         """The first block of the header file covers every address and holds the eight agreed names."""
         first, *lines = (ROOT / "assets/worker-headers").read_text(encoding="utf-8").split("\n\n")[0].splitlines()
         self.assertEqual(first, "/*")
-        self.assertEqual(sorted(line.split(":")[0].strip() for line in lines), [
-            "Content-Security-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Resource-Policy", "Permissions-Policy",
-            "Referrer-Policy", "X-Content-Type-Options", "X-Frame-Options", "X-Permitted-Cross-Domain-Policies"])
+        self.assertEqual(
+            sorted(line.split(":")[0].strip() for line in lines),
+            [
+                "Content-Security-Policy",
+                "Cross-Origin-Opener-Policy",
+                "Cross-Origin-Resource-Policy",
+                "Permissions-Policy",
+                "Referrer-Policy",
+                "X-Content-Type-Options",
+                "X-Frame-Options",
+                "X-Permitted-Cross-Domain-Policies",
+            ],
+        )
 
     def test_the_generator_describes_no_service_that_is_not_there(self):
         """This site has pages, not an interface for programs."""

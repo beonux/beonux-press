@@ -1,4 +1,5 @@
 """Run the browser checks against a pretend Chrome: a real process that speaks the DevTools protocol."""
+
 import json
 import os
 import socket
@@ -69,14 +70,20 @@ class TestSession(unittest.TestCase):
 
     def test_a_browser_that_stops_at_once_is_reported(self):
         """Its exit code is named, so nobody waits 30 seconds."""
-        with self.assertRaisesRegex(RuntimeError, "exited during startup with code 3"), devtools.headless_page(self.browser("#!/bin/sh\nexit 3\n")):
+        with (
+            self.assertRaisesRegex(RuntimeError, "exited during startup with code 3"),
+            devtools.headless_page(self.browser("#!/bin/sh\nexit 3\n")),
+        ):
             self.fail("no page exists")
 
     def test_a_browser_without_a_page_is_given_up(self):
         """Waiting ends."""
         process = mock.Mock(**{"poll.return_value": None})
-        with (mock.patch.object(devtools.time, "monotonic", side_effect=[0, 1, 31]), mock.patch.object(devtools.time, "sleep"),
-              self.assertRaisesRegex(RuntimeError, "Could not connect")):
+        with (
+            mock.patch.object(devtools.time, "monotonic", side_effect=[0, 1, 31]),
+            mock.patch.object(devtools.time, "sleep"),
+            self.assertRaisesRegex(RuntimeError, "Could not connect"),
+        ):
             devtools.wait_for_page(process, str(folder(self)))
 
     def test_an_unfinished_port_file_is_not_a_page(self):
@@ -93,16 +100,23 @@ class TestSession(unittest.TestCase):
 
     def test_the_wait_ends_when_the_last_helper_stops(self):
         """Two looks find a helper, and the third finds none."""
-        with (mock.patch.object(devtools, "group_is_alive", side_effect=[True, True, False]) as looks, mock.patch.object(devtools.os, "killpg"),
-              mock.patch.object(devtools.time, "sleep") as pause):
+        with (
+            mock.patch.object(devtools, "group_is_alive", side_effect=[True, True, False]) as looks,
+            mock.patch.object(devtools.os, "killpg"),
+            mock.patch.object(devtools.time, "sleep") as pause,
+        ):
             devtools.stop_browser(mock.Mock(pid=1))
         self.assertEqual((looks.call_count, pause.call_count), (3, 2))
 
     def test_helpers_that_do_not_stop_are_reported(self):
         """The profile would still be in use."""
-        with (mock.patch.object(devtools, "group_is_alive", return_value=True), mock.patch.object(devtools.os, "killpg"),
-              mock.patch.object(devtools.time, "monotonic", side_effect=[0, 5, 11]), mock.patch.object(devtools.time, "sleep"),
-              self.assertRaisesRegex(RuntimeError, "helper processes did not stop")):
+        with (
+            mock.patch.object(devtools, "group_is_alive", return_value=True),
+            mock.patch.object(devtools.os, "killpg"),
+            mock.patch.object(devtools.time, "monotonic", side_effect=[0, 5, 11]),
+            mock.patch.object(devtools.time, "sleep"),
+            self.assertRaisesRegex(RuntimeError, "helper processes did not stop"),
+        ):
             devtools.stop_browser(mock.Mock(pid=1))
 
     def test_the_first_installed_browser_is_used(self):
@@ -110,7 +124,10 @@ class TestSession(unittest.TestCase):
         chrome = self.browser(CHROME)
         with mock.patch.object(devtools.shutil, "which", side_effect=lambda name: chrome if name == "chromium" else None):
             self.assertEqual(devtools.find_browser(), chrome)
-        with mock.patch.object(devtools.shutil, "which", return_value=None), mock.patch.object(devtools.Path, "is_file", return_value=False):
+        with (
+            mock.patch.object(devtools.shutil, "which", return_value=None),
+            mock.patch.object(devtools.Path, "is_file", return_value=False),
+        ):
             self.assertIsNone(devtools.find_browser())
 
 

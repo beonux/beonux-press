@@ -35,12 +35,15 @@ LOGOS = [
 ]
 
 PICTURES = tomllib.loads((Path(__file__).resolve().parent.parent / "data/pictures.toml").read_text(encoding="utf-8"))["pictures"]
-SCREENSHOTS = [(f"3 Pictures/beonux-{name}-{language}-0.0.1.jpg", f"assets/pictures/{name}-{language}.jpg")
-               for name, facts in PICTURES.items() for language in facts["languages"]]
+SCREENSHOTS = [
+    (f"3 Pictures/beonux-{name}-{language}-0.0.1.jpg", f"assets/pictures/{name}-{language}.jpg")
+    for name, facts in PICTURES.items()
+    for language in facts["languages"]
+]
 
 
 def add_zip(zf: zipfile.ZipFile, arcname: str, src: Path) -> None:
-    """Function `add_zip`."""
+    """Put a file into the archive, if it is there."""
     if src.is_file():
         zf.write(src, arcname)
 
@@ -93,8 +96,10 @@ def build_bundles() -> None:
     for name, fill in BUNDLES.items():
         with zipfile.ZipFile(OUT / f"beonux-{name}-0.0.1.zip", "w", compression=zipfile.ZIP_DEFLATED) as zf:
             fill(zf)
-    sums = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(OUT)}"
-            for path in sorted((*OUT.glob("*.zip"), *files.glob("*.pdf")))]
+    sums = [
+        f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(OUT)}"
+        for path in sorted((*OUT.glob("*.zip"), *files.glob("*.pdf")))
+    ]
     (OUT / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
     print(f"[package-media-kit] Built {len(BUNDLES)} ZIP bundles + {len(sums)} SHA-256 entries in {OUT}")
 
