@@ -289,21 +289,31 @@ window.visits = (() => {
     must(!one('.ap-lang') && !window.DocsFind, 'this page is not empty');
   }
 
+  // Move the rows of the opening on to the moment when the film's window is in view.
+  const toTheFilm = stage => stage.getAnimations({subtree: true}).forEach(motion => {
+    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = 14000;
+  });
+
   async function opening() {
     const stage = one('[data-stage]');
     const button = one('.motion-toggle', stage);
     stage.scrollIntoView({behavior: 'instant', block: 'center'});
     await until(() => stage.classList.contains('moving') && !stage.classList.contains('paused'), 'the opening does not move');
+    must(!window.playing, 'the film starts before its window is in view');
+    toTheFilm(stage);
+    await until(() => window.playing, 'the film does not play in its window');
     button.click();
-    must(stage.classList.contains('paused') && one('video', stage).paused, 'the pause button does not pause');
+    must(stage.classList.contains('paused') && !window.playing, 'the pause button does not pause');
     button.click();
-    must(!stage.classList.contains('paused'), 'the pause button does not start again');
+    must(!stage.classList.contains('paused') && window.playing, 'the pause button does not start again');
     scrollTo({top: document.body.scrollHeight, behavior: 'instant'});
-    await until(() => stage.classList.contains('paused'), 'the opening moves on out of sight');
+    await until(() => stage.classList.contains('paused') && !window.playing, 'the opening moves on out of sight');
   }
 
   async function noFilm() {
     one('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'});
+    await until(() => !one('[data-stage]').classList.contains('paused'), 'the opening does not move');
+    toTheFilm(one('[data-stage]'));
     await until(() => window.refused, 'the film was never asked to play');
     must(one('[data-stage]').classList.contains('moving'), 'a refused film breaks the page');
   }

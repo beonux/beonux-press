@@ -39,7 +39,7 @@ PLAN = [
     ("searchFails", DOC, 1440, "offline"),
     ("front", "/", 1440, ""),
     ("commands", "/downloads/", 1440, "copies"),
-    ("opening", "/", 1440, "motion"),
+    ("opening", "/", 1440, "motion player"),
     ("noFilm", "/", 1440, "motion refuseplay"),
     ("still", "/", 1440, ""),
     ("tabs", "/bare.html", 1440, "copies"),
@@ -56,6 +56,8 @@ PRELUDES = {
     "mac": "Object.defineProperty(navigator, 'platform', {value: 'MacIntel'});",
     "linux": "Object.defineProperty(navigator, 'platform', {value: 'Linux x86_64'});",
     "noplatform": "Object.defineProperty(navigator, 'platform', {value: ''});",
+    "player": "HTMLMediaElement.prototype.play = async () => { window.playing = true; };"
+    " HTMLMediaElement.prototype.pause = () => { window.playing = false; };",
     "saved": "localStorage.setItem('docs-theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "slow": "const get = window.fetch; window.fetch = async (...all) => { await new Promise(done => setTimeout(done, 400)); return get(...all); };",
