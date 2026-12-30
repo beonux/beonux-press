@@ -127,12 +127,12 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/downloads/"
-related_1_label: "All downloads (ZIP/PDF)"
-related_2_href: "/brand-assets/"
-related_2_label: "Logos & brand rules"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_1_href: "/briefing-deck/"
+related_1_label: "Briefing deck"
+related_2_href: "/downloads/"
+related_2_label: "All downloads (ZIP/PDF)"
+related_3_href: "/brand-assets/"
+related_3_label: "Logos & brand rules"
 ---
 
 ## On the screen

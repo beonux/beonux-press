@@ -104,11 +104,11 @@ cur_faq: ""
 cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
-title: "Guided Briefing Deck | Beonux Press"
-description: "Walk through Beonux OS 0.0.1 in a few widescreen slides: the windows, the read-only system, light and dark, your tools and the evidence."
+title: "Briefing Deck | Beonux Press"
+description: "Show Beonux OS 0.0.1 in five large pictures: windows side by side, finding an app, light and dark, no account, and a trial from USB."
 keywords: "beonux briefing deck, press slides, product walkthrough"
 translation_key: "briefing-deck"
-headline: "Guided briefing deck"
+headline: "Briefing deck"
 lead: "Six slides that show Beonux to a journalist, ready to present."
 crumb: "Briefing deck"
 group_label: "Visuals & brand"
@@ -125,23 +125,23 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/briefing-deck/beonu
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fact-sheet/"
-related_1_label: "Fact sheet"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer's guide"
+related_1_href: "/media-gallery/"
+related_1_label: "Pictures"
+related_2_href: "/downloads/"
+related_2_label: "All downloads (ZIP/PDF)"
 related_3_href: "/press-release/"
 related_3_label: "Press release"
 ---
 
 ## Download the slide deck
 
-- [Widescreen Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (A4 landscape, 6 pages)
+- [Briefing Deck PDF](/downloads/files/beonux-briefing-deck.pdf) (A4 landscape, 6 pages)
 - [LaTeX source (.tex)](/downloads/files/beonux-briefing-deck.tex) · [Markdown (.md)](/downloads/files/beonux-briefing-deck.md)
 
 ## The story, slide by slide
 
-1. **Leave a little more room:** Place a browser beside your writing, add a terminal, and scroll back while each window keeps its width.
-2. **Keep the core steady:** Show read-only EROFS beside writable Btrfs, the CachyOS kernel, and two CPU tiers.
-3. **Work in your own light:** Open the launcher and control centre, then switch Dusk to Porcelain with matching icons.
-4. **Bring your tools:** Demo a portable AppImage in `~/Applications` and an Arch Distrobox project.
-5. **Show the evidence:** Inspect SSH key exchange live and separate measured numbers from goals.
+1. **The whole weekend. In one place.** A list, a photo and its folder, side by side.
+2. **Type a few letters. There it is.** The launcher finds an app by its name.
+3. **Bright by day. Dark by night.** The same three windows in the light look.
+4. **No account. Just you.** A folder of photos on your own drive.
+5. **Now try it on your own computer.** Beonux on a laptop and a larger display.

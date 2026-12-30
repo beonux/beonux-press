@@ -102,10 +102,10 @@ DOCS: list[PressDoc] = [
         md_rel="briefing-deck/beonux-briefing-deck.md",
         theme="dusk",
         orientation="landscape",
-        kicker="GUIDED BRIEFING DECK",
+        kicker="BRIEFING",
         badge="SLIDES",
         cover_title="Beonux Briefing",
-        cover_subtitle="Five-part widescreen press walkthrough covering scrolling windows, the read-only core, Dusk and Porcelain, AppImages, and verifiable evidence.",
+        cover_subtitle="Five pictures of what changes when you sit down at Beonux.",
         is_deck=True,
     ),
     PressDoc(

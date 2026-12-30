@@ -105,11 +105,11 @@ cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Présentation presse | Beonux Press"
-description: "Découvrez Beonux OS 0.0.1 en quelques diapositives : les fenêtres, le système en lecture seule, le clair et le sombre, vos outils et les preuves."
+description: "Montrez Beonux OS 0.0.1 en cinq grandes images : les fenêtres côte à côte, le lanceur, le clair et le sombre, aucun compte et l’essai par clé USB."
 keywords: "presentation beonux, slides presse, briefing"
 translation_key: "briefing-deck"
 headline: "Présentation presse"
-lead: "Présentez Beonux OS en quelques écrans, prêts en PDF paysage grand format."
+lead: "Six diapositives pour montrer Beonux à un journaliste. Leurs textes sont en anglais."
 crumb: "Présentation presse"
 group_label: "Visuels & marque"
 toc_1: "Télécharger la présentation"
@@ -125,8 +125,8 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/briefing-deck/beonu
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/fact-sheet/"
-related_1_label: "Fiche technique"
+related_1_href: "/fr/media-gallery/"
+related_1_label: "Images"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
 related_3_href: "/fr/press-release/"
@@ -140,8 +140,8 @@ related_3_label: "Communiqué de presse"
 
 ## Le plan, écran par écran
 
-1. **Plus d'espace :** Posez un navigateur près d'un texte, ajoutez Kitty et revenez sans rétrécir vos fenêtres.
-2. **Un cœur stable :** Montrez EROFS fixe près de Btrfs, le noyau CachyOS et nos deux paliers CPU.
-3. **Votre lumière :** Ouvrez le lanceur et passez de Dusk à Porcelaine avec les mêmes icônes.
-4. **Vos outils :** Montrez une AppImage dans `~/Applications` puis un projet Arch dans Distrobox.
-5. **Les preuves :** Vérifiez l'échange SSH en direct et séparez chiffres mesurés et objectifs.
+1. **Tout le week-end. Au même endroit.** Une liste, une photo et son dossier, côte à côte.
+2. **Quelques lettres. Le voilà.** Le lanceur trouve une appli par son nom.
+3. **Clair le jour. Sombre la nuit.** Les trois mêmes fenêtres, en clair.
+4. **Aucun compte. Juste vous.** Un dossier de photos sur votre disque.
+5. **Essayez-le sur votre ordinateur.** Beonux sur un portable et un grand écran.

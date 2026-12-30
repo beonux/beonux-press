@@ -13,7 +13,7 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 
 - [Logos & brand rules](brand-assets.md): Download official plain b marks, wordmarks, and Dusk and Porcelain colours for editorial use.
 - [Pictures you can print](media-gallery.md): Real pictures of Beonux, in dark and light. We took each one from a finished system, and drew none of them.
-- [Guided briefing deck](briefing-deck.md): Six slides that show Beonux to a journalist, ready to present.
+- [Briefing deck](briefing-deck.md): Six slides that show Beonux to a journalist, ready to present.
 
 ## Reviewers & facts
 

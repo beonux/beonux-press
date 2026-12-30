@@ -13,7 +13,7 @@ Measured **24** built pages (12 EN, 12 FR). Failing pages: **0**.
 | `/faq/` | EN | 72.6 | 19w | 3 | 13w | 4.2% | y=203..369 | **PASS** | — |
 | `/fr/404/` | FR | 108.9 | 7w | 2 | 12w | 0.0% | y=252..385 | **PASS** | — |
 | `/fr/brand-assets/` | FR | 87.0 | 16w | 4 | 15w | 0.0% | y=203..369 | **PASS** | — |
-| `/fr/briefing-deck/` | FR | 78.3 | 12w | 1 | 12w | 0.0% | y=203..369 | **PASS** | — |
+| `/fr/briefing-deck/` | FR | 81.5 | 8w | 2 | 13w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/contact/` | FR | 96.8 | 13w | 4 | 21w | 0.0% | y=203..401 | **PASS** | — |
 | `/fr/downloads/` | FR | 76.4 | 16w | 1 | 16w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/fact-sheet/` | FR | 90.9 | 18w | 3 | 17w | 0.0% | y=203..369 | **PASS** | — |

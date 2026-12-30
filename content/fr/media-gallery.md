@@ -127,12 +127,12 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/brand-assets/"
-related_1_label: "Logos & charte"
-related_2_href: "/fr/downloads/"
-related_2_label: "Tous les fichiers (ZIP/PDF)"
-related_3_href: "/fr/leadership/"
-related_3_label: "Qui fait Beonux"
+related_1_href: "/fr/briefing-deck/"
+related_1_label: "Présentation presse"
+related_2_href: "/fr/brand-assets/"
+related_2_label: "Logos & charte"
+related_3_href: "/fr/downloads/"
+related_3_label: "Tous les fichiers (ZIP/PDF)"
 ---
 
 ## À l’écran

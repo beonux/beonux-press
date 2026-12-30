@@ -106,12 +106,22 @@ class TestLatex(unittest.TestCase):
         self.assertEqual(tool.prepared("Quoi ? « Oui » : non", french), "Quoi\u00a0? «\u00a0Oui\u00a0»\u00a0: non")
         self.assertEqual(tool.prepared("What ?", english), "What ?")
 
-    def test_slides_are_numbered_and_show_a_capture_or_the_wallpaper(self) -> None:
-        """A deck numbers its slides, and a slide without a capture shows the wallpaper."""
-        got = self.body("## A\n## B\n## C\n## D\n", is_deck=True)
-        self.assertIn(r"\beonuxslide{NOTE}{SLIDE 02}{B}", got)
+    def test_each_slide_shows_its_picture_or_the_wallpaper(self) -> None:
+        """Each of the five slides has a picture of its own, and one without shows the wallpaper."""
+        got = self.body("".join(f"## {name}\n" for name in "ABCDEF"), is_deck=True)
+        self.assertIn(r"\beonuxslide{B}", got)
         names = [line.partition("assetDir/")[2].split(".")[0] for line in got.splitlines() if "assetDir" in line]
-        self.assertEqual(names, ["pictures/desktop-dark-en", "slide-peak-dark", "pictures/search-dark-en", "pictures/files-dark-en"])
+        self.assertEqual(
+            names,
+            [
+                "pictures/desktop-dark-en",
+                "pictures/search-dark-en",
+                "pictures/desktop-light-en",
+                "pictures/files-dark-en",
+                "slide-computers",
+                "slide-peak-dark",
+            ],
+        )
 
     def test_contact_and_colours_appear_only_when_asked_for(self) -> None:
         """The contact card and the colours are there only when a document asks for them."""

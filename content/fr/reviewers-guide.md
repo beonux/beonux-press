@@ -127,12 +127,12 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/reviewers-guide/beo
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/briefing-deck/"
-related_1_label: "Présentation presse"
-related_2_href: "/fr/press-release/"
-related_2_label: "Communiqué de presse"
-related_3_href: "/fr/fact-sheet/"
-related_3_label: "Fiche technique"
+related_1_href: "/fr/press-release/"
+related_1_label: "Communiqué de presse"
+related_2_href: "/fr/fact-sheet/"
+related_2_label: "Fiche technique"
+related_3_href: "/fr/briefing-deck/"
+related_3_label: "Présentation presse"
 ---
 
 ## État et fichiers

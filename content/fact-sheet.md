@@ -131,10 +131,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/faq/"
 related_1_label: "Press FAQ"
-related_2_href: "/briefing-deck/"
-related_2_label: "Briefing deck"
-related_3_href: "/contact/"
-related_3_label: "Press contacts"
+related_2_href: "/contact/"
+related_2_label: "Press contacts"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer's guide"
 ---
 
 ## Download formats

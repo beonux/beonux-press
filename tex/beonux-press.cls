@@ -87,7 +87,7 @@
 % A4 in the golden ratio. Portrait: a text block of 155 by 250.8 mm, with 17.6 mm above and 28.6 mm below.
 % Landscape: the words take 94.3 mm and the picture 152.7 mm of the 247 mm between the margins.
 \ifbeonux@landscape
-  \geometry{a4paper, landscape, top=44mm, bottom=24mm, left=20mm, right=182.7mm, footskip=11mm}
+  \geometry{a4paper, landscape, top=18mm, bottom=24mm, left=20mm, right=20mm, footskip=11mm}
 \else
   \geometry{a4paper, top=17.6mm, bottom=28.6mm, left=27.5mm, right=27.5mm, footskip=12mm}
 \fi
@@ -108,6 +108,7 @@
 %% ── Canonical Beonux Dusk & Porcelain colour tokens ─────────────────────
 \definecolor{beonuxDusk}{HTML}{0D0D18}
 \definecolor{beonuxInk}{HTML}{14131A}
+\definecolor{beonuxPaper}{HTML}{FBF8F3}
 \definecolor{beonuxBody}{HTML}{222338}
 \definecolor{beonuxSlate}{HTML}{5A5D72}
 \definecolor{beonuxMuted}{HTML}{8E92A8}
@@ -351,22 +352,20 @@
 \newcommand{\makebeonuxcover}{\ifbeonux@landscape\beonux@cover\else\beonux@band\fi}
 
 %% ── Slides: large words on the left, a picture on the right ─────────────
-\newcommand{\beonuxslide}[3]{%
-  \clearpage
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=north west, inner sep=0pt] at ([xshift=20mm, yshift=-32mm]current page.north west)
-      {\fontsize{8}{10}\selectfont\bfseries\color{beonuxSlate}\MakeUppercase{#1}\hspace{6pt}\beonuxpill{#2}};
-  \end{tikzpicture}%
-  {\fontsize{26.2}{30}\selectfont\beonuxcoverface\color{beonuxInk}#3\par}
-  \vspace{10pt}
-  \fontsize{16.2}{24}\selectfont
+\newcommand{\beonuxslide}[1]{%
+  \clearpage\centering
+  {\fontsize{30}{36}\selectfont\beonuxcoverface\color{beonuxInk}#1\par}
+  \vspace{2pt}
+  \fontsize{14}{20}\selectfont\leftskip=18mm plus 1fil\rightskip=18mm plus 1fil\hyphenpenalty=10000
 }
+% One picture for each slide, 200 by 125 mm, as large as the page lets it be below two lines of words.
 \newcommand{\beonuxslidepicture}[1]{%
   \begin{tikzpicture}[remember picture, overlay]
     \begin{scope}
-      \clip[rounded corners=6pt] ([xshift=-172.7mm, yshift=-44mm]current page.north east) rectangle ++(152.7mm,-94.3mm);
-      \node[anchor=center, inner sep=0pt] at ([xshift=-96.35mm, yshift=-91.15mm]current page.north east)
-        {\includegraphics[width=152.9mm]{#1}};
+      \clip[rounded corners=6pt] ([xshift=-100mm, yshift=27mm]current page.south) rectangle ++(200mm,125mm);
+      \fill[beonuxPaper] ([xshift=-100mm, yshift=27mm]current page.south) rectangle ++(200mm,125mm);
+      \node[anchor=center, inner sep=0pt] at ([yshift=89.5mm]current page.south)
+        {\includegraphics[width=200.2mm]{#1}};
     \end{scope}
   \end{tikzpicture}\ignorespaces
 }

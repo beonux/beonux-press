@@ -131,8 +131,8 @@ related_1_href: "/faq/"
 related_1_label: "Press FAQ"
 related_2_href: "/press-release/"
 related_2_label: "Press release"
-related_3_href: "/briefing-deck/"
-related_3_label: "Briefing deck"
+related_3_href: "/fact-sheet/"
+related_3_label: "Fact sheet"
 ---
 
 ## Status and downloads

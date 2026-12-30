@@ -5,7 +5,13 @@ from __future__ import annotations
 
 import re
 
-SLIDE_PICTURES = {1: "pictures/desktop-dark-en.jpg", 3: "pictures/search-dark-en.jpg", 4: "pictures/files-dark-en.jpg"}
+SLIDE_PICTURES = {
+    1: "pictures/desktop-dark-en.jpg",
+    2: "pictures/search-dark-en.jpg",
+    3: "pictures/desktop-light-en.jpg",
+    4: "pictures/files-dark-en.jpg",
+    5: "slide-computers.jpg",
+}
 
 CONTACT = [
     r"\vspace{8pt}",
@@ -169,7 +175,7 @@ class Body:
             self.out.append(r"\section{" + heading + "}")
             return
         self.slide += 1
-        self.out.append(r"\beonuxslide{" + tex_escape(self.doc.kicker) + f"}}{{SLIDE {self.slide:02d}}}{{" + heading + "}")
+        self.out.append(r"\beonuxslide{" + heading + "}")
         self.out.append(r"\beonuxslidepicture{\beonux@assetDir/" + SLIDE_PICTURES.get(self.slide, "slide-peak-dark.jpg") + "}")
 
     def subsection(self, line: str) -> None:

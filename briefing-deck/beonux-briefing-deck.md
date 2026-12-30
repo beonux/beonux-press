@@ -1,21 +1,23 @@
 # Beonux OS 0.0.1 briefing
 
-## 1. Leave a little more room
+## The whole weekend. In one place.
 
-Show a document beside a browser. Add a terminal and scroll back. Let the audience see how Beonux keeps each window’s size.
+Your list, your photo and its folder, side by side. Nothing hides behind anything else.
 
-## 2. Keep the core steady
+When the screen is full, scroll to the next window.
 
-Show the read-only system image beside a writable home folder. Explain the role of the CachyOS kernel and the two featured CPU profiles. Label A/B recovery as a design under test.
+## Type a few letters. There it is.
 
-## 3. Work in your own light
+Stop hunting through menus. Type the start of an app’s name, press Enter, and it opens.
 
-Open the launcher and control centre. Switch from Dusk to Porcelain. Show how the same icons guide you in both.
+## Bright by day. Dark by night.
 
-## 4. Bring your tools
+Change the look in one click, from the wallpaper to the icons. Everything stays where you left it.
 
-Show an AppImage in the home folder and an Arch project in Distrobox. Explain which files each can reach.
+## No account. Just you.
 
-## 5. Show the evidence
+There is nothing to sign up for. Your files live on your own drive, where you can find them.
 
-Identify the negotiated SSH key exchange on a test connection. Share [measured results](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md) separately from targets.
+## Now try it on your own computer.
+
+Start Beonux from a USB stick and find out. Your own system stays put.

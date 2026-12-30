@@ -1,6 +1,6 @@
 # Présentation presse
 
-> Présentez Beonux OS en quelques écrans, prêts en PDF paysage grand format.
+> Six diapositives pour montrer Beonux à un journaliste. Leurs textes sont en anglais.
 
 ## Télécharger la présentation
 
@@ -9,8 +9,8 @@
 
 ## Le plan, écran par écran
 
-1. **Plus d'espace :** Posez un navigateur près d'un texte, ajoutez Kitty et revenez sans rétrécir vos fenêtres.
-2. **Un cœur stable :** Montrez EROFS fixe près de Btrfs, le noyau CachyOS et nos deux paliers CPU.
-3. **Votre lumière :** Ouvrez le lanceur et passez de Dusk à Porcelaine avec les mêmes icônes.
-4. **Vos outils :** Montrez une AppImage dans `~/Applications` puis un projet Arch dans Distrobox.
-5. **Les preuves :** Vérifiez l'échange SSH en direct et séparez chiffres mesurés et objectifs.
+1. **Tout le week-end. Au même endroit.** Une liste, une photo et son dossier, côte à côte.
+2. **Quelques lettres. Le voilà.** Le lanceur trouve une appli par son nom.
+3. **Clair le jour. Sombre la nuit.** Les trois mêmes fenêtres, en clair.
+4. **Aucun compte. Juste vous.** Un dossier de photos sur votre disque.
+5. **Essayez-le sur votre ordinateur.** Beonux sur un portable et un grand écran.
