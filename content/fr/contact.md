@@ -114,8 +114,8 @@ crumb: "Contacts presse"
 group_label: "Fichiers & contact"
 toc_1: "Adresses directes"
 toc_1_id: "adresses-directes"
-toc_2: "Demander une ISO de test"
-toc_2_id: "demander-une-iso-de-test"
+toc_2: "Demander une version de test"
+toc_2_id: "demander-une-version-de-test"
 prev_href: "/fr/downloads/"
 prev_label: "Tous les fichiers (ZIP/PDF)"
 next_href: ""
@@ -129,8 +129,8 @@ related_1_href: "/fr/leadership/"
 related_1_label: "Qui fait Beonux"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/reviewers-guide/"
-related_3_label: "Guide des testeurs"
+related_3_href: "/fr/press-release/"
+related_3_label: "Communiqué de presse"
 ---
 
 ## Adresses directes
@@ -141,7 +141,7 @@ related_3_label: "Guide des testeurs"
 | Sécurité | `security@beonux.com` | Signalements de failles en privé |
 | Général | `contact@beonux.com` | Partenariats et questions générales |
 
-## Demander une ISO de test
+## Demander une version de test
 
 Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n'existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 

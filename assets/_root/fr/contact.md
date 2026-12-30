@@ -10,7 +10,7 @@
 | Sécurité | `security@beonux.com` | Signalements de failles en privé |
 | Général | `contact@beonux.com` | Partenariats et questions générales |
 
-## Demander une ISO de test
+## Demander une version de test
 
 Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n'existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 

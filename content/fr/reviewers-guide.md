@@ -127,10 +127,10 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/reviewers-guide/beo
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/briefing-deck/"
-related_1_label: "Présentation presse"
-related_2_href: "/fr/press-release/"
-related_2_label: "Communiqué de presse"
+related_1_href: "/fr/press-release/"
+related_1_label: "Communiqué de presse"
+related_2_href: "/fr/briefing-deck/"
+related_2_label: "Présentation presse"
 related_3_href: "/fr/fact-sheet/"
 related_3_label: "Fiche technique"
 ---
@@ -146,7 +146,7 @@ related_3_label: "Fiche technique"
 
 ## Parcours pratique
 
-Démarrez l'ISO Live dans une VM vierge ou un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
+Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
 
 1. Ouvrez Kitty avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
 2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.

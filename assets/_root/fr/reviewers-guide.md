@@ -11,7 +11,7 @@
 
 ## Parcours pratique
 
-Démarrez l'ISO Live dans une VM vierge ou un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
+Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
 
 1. Ouvrez Kitty avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
 2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.

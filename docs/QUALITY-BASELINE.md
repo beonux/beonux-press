@@ -22,9 +22,9 @@ Measured **24** built pages (12 EN, 12 FR). Failing pages: **0**.
 | `/fr/leadership/` | FR | 87.2 | 18w | 3 | 18w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/media-gallery/` | FR | 83.2 | 17w | 2 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/fr/press-release/` | FR | 82.3 | 18w | 4 | 11w | 10.5% | y=203..336 | **PASS** | — |
-| `/fr/reviewers-guide/` | FR | 83.9 | 14w | 4 | 15w | 0.0% | y=203..369 | **PASS** | — |
+| `/fr/reviewers-guide/` | FR | 82.5 | 17w | 4 | 15w | 0.0% | y=203..369 | **PASS** | — |
 | `/` | EN | 92.0 | 19w | 3 | 27w | 0.0% | y=205..408 | **PASS** | — |
 | `/leadership/` | EN | 79.2 | 14w | 4 | 19w | 9.1% | y=203..369 | **PASS** | — |
 | `/media-gallery/` | EN | 64.9 | 15w | 2 | 12w | 0.0% | y=203..401 | **PASS** | — |
 | `/press-release/` | EN | 73.1 | 19w | 4 | 11w | 8.1% | y=203..336 | **PASS** | — |
-| `/reviewers-guide/` | EN | 84.4 | 13w | 4 | 18w | 0.0% | y=203..369 | **PASS** | — |
+| `/reviewers-guide/` | EN | 83.4 | 16w | 4 | 18w | 0.0% | y=203..369 | **PASS** | — |
