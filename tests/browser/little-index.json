@@ -1,0 +1,12 @@
+{"v": 1, "lang": "en", "min": 3, "stem": [["ing", ""], ["ies", "y"], ["s", ""]], "stop": ["the", "to", "a", "how"], "avg": 10,
+ "pages": [{"u": "/bare.html", "t": "Keys", "g": "Guide"}, {"u": "/bare.html", "t": "Devices", "g": ""}],
+ "s": [
+  {"p": 0, "a": "open", "t": "Open a window", "x": "Press the window key to open a window beside the others. Every window keeps its width when another window opens.", "l": 12},
+  {"p": 0, "a": "two", "t": "Second", "x": "This window can move to the other end of the long row.", "l": 9},
+  {"p": 0, "a": "three", "t": "Third", "x": "One more window is described in this part of the page.", "l": 9},
+  {"p": 0, "a": "four", "t": "Fourth", "x": "The last window of the page is described in this part.", "l": 9},
+  {"p": 1, "a": "", "t": "Printer", "x": "Short.", "l": 2},
+  {"p": 1, "a": "scan", "t": "Scanner", "x": "These words leave out the name of the device in the title.", "l": 8},
+  {"p": 1, "a": "power", "t": "Battery", "x": "A battery lasts longer when the screen is dim and the network is quiet and the fans are slow and nothing heavy runs in the background while you read a long page about how a battery wears out over many years of use.", "l": 25}],
+ "post": {"window": [0, 5, 1, 1, 2, 1, 3, 1], "open": [0, 3], "printer": [4, 1], "scanner": [5, 1], "battery": [6, 2], "screen": [6, 1], "2027": [6, 1]},
+ "syn": {"display": ["screen"]}, "near": {"battery": ["screen"]}}

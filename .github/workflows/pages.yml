@@ -1,0 +1,75 @@
+name: Build and publish media.beonux.com
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned static site generator
+        run: cargo install --locked --version 0.0.77 ssg
+      - name: Build and check the site
+        run: make site check
+      - name: Stop before going live while a picture is not online
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: make live-pictures
+      - name: Refuse a publishing tool with a known vulnerability
+        run: npm audit --prefix tools
+      - name: Package the checked site
+        run: |
+          tar -czf website.tar.gz public wrangler.jsonc tools/package.json tools/package-lock.json
+          sha256sum website.tar.gz > website.sha256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checked-website
+          path: |
+            website.tar.gz
+            website.sha256
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+    concurrency:
+      group: website-${{ github.event_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-website
+      - name: Verify and unpack the checked site
+        run: |
+          sha256sum -c website.sha256
+          tar -xzf website.tar.gz
+      - name: Install the locked publishing tool
+        run: npm ci --prefix tools --ignore-scripts --no-audit --no-fund
+      - name: Publish the preview
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::No preview: the environment 'preview' has no CLOUDFLARE_API_TOKEN yet."
+            exit 0
+          fi
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> public/_headers
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          tools/node_modules/.bin/wrangler deploy --env=""
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Publish the live site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tools/node_modules/.bin/wrangler deploy --env production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

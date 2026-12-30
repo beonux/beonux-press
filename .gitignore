@@ -1,0 +1,9 @@
+*.swp
+.DS_Store
+
+public/
+_layouts/styles.css
+__pycache__/
+*.pyc
+tools/node_modules/
+.wrangler/

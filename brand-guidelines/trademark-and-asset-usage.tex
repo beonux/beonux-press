@@ -1,0 +1,46 @@
+% SPDX-License-Identifier: MIT
+% Generated deterministically from brand-guidelines/trademark-and-asset-usage.md via scripts/build-docs.py
+\documentclass[porcelain,portrait]{beonux-press}
+
+\beonuxTitle{Brand Guidelines}
+\beonuxSubtitle{Name capitalisation, plain b logo clear-space rules, and canonical Dusk and Porcelain colour tokens.}
+\beonuxVersion{0.0.1}
+\beonuxDate{December 2026}
+\beonuxKicker{BRAND \& LEGAL GUIDELINES}
+\beonuxBadge{IDENTITY}
+\beonuxAssetDir{../assets}
+
+\begin{document}
+\makebeonuxcover
+\section{Name \& Capitalization}
+\begin{itemize}
+\item \beonuxkey{Product / Organization:} \beonuxkey{Beonux} (or lowercase \beonuxcode{beonux} in CLI/repo identifiers such as \beonuxcode{beonux-core}, \beonuxcode{beonux-shell}).
+\item Never write \beonuxcode{BeoNux} or \beonuxcode{BEONUX} outside all-caps UI eyebrows.
+\end{itemize}
+\section{Logo Rules}
+\begin{itemize}
+\item Always use the \beonuxkey{plain geometric \beonuxcode{b} mark} from \href{https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg}{Beonux Icons}.
+\item \beonuxkey{Never} enclose the \beonuxcode{b} mark inside a circle, badge, or drop-shadow frame.
+\item Maintain clear space equal to at least 25\% of the \beonuxcode{b} height on all sides.
+\end{itemize}
+\section{Official Colour Palette (Dusk \& Porcelain)}
+\vspace{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.38\linewidth}}
+{\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Token} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Hex} & {\fontsize{8.5}{11}\selectfont\bfseries\color{beonuxSlate}Role} \\
+\midrule
+\beonuxswatch{beonuxDusk}\beonuxkey{Dusk} & \beonuxcode{\#0D0D18} & Dark surface and light-mode ink \\
+\beonuxswatch{beonuxSurface}\beonuxkey{Porcelain} & \beonuxcode{\#F3F4F8} & Light surface and dark-mode ink \\
+\beonuxswatch{beonuxPeriwinkle}\beonuxkey{Periwinkle} & \beonuxcode{\#ACB2FF} & Dark-mode accent \\
+\beonuxswatch{beonuxIndigo}\beonuxkey{Indigo} & \beonuxcode{\#4349C8} & Light-mode accent \\
+\bottomrule
+\end{tabularx}
+\vspace{6pt}
+\section{Typography}
+Use Beonux Sans SemiBold for headlines. Use Beonux Sans Mono for commands and code. On the web, set titles at 40 px on desktop and 32 px on phones with −0.02 em tracking. Use Beonux Sans Regular for paragraphs and Medium for interface controls. The downloadable press kit includes the variable font and its SIL Open Font License.
+
+\begin{tabularx}{\linewidth}{XX}
+\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{../assets/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &
+\fcolorbox{beonuxHair}{beonuxSurface}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{../assets/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F3F4F8)}}} \\
+\end{tabularx}
+
+\end{document}

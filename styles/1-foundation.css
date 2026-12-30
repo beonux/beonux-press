@@ -1,0 +1,282 @@
+@font-face {
+  font-family: "Beonux Sans";
+  src: url("/fonts/beonux-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Beonux Sans";
+  src: url("/fonts/beonux-sans-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Stand-ins shown until Beonux Sans arrives: Arial, scaled to take the same space so that no line moves.
+   size-adjust is the average width of the site's own text in Beonux Sans over its width in Arial. */
+@font-face {
+  font-family: "Beonux Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 599;
+  size-adjust: 105.5%;
+  ascent-override: 91.8%;
+  descent-override: 22.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Beonux Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600 900;
+  size-adjust: 95.9%;
+  ascent-override: 101%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+}
+
+/* Docs: one documentation template for API reference, library guides and
+ * app manuals, for SSG.
+ *
+ * The look is a calm documentation browser: neutral greys, one violet
+ * accent, the platform's own UI face, a left topic navigator, a single
+ * reading column with "On this page" beside it, and code listings that
+ * follow the colour scheme instead of a dark terminal everywhere.
+ *
+ * Colour is expressed only through the tokens below. Every pair the theme
+ * renders is asserted at WCAG AAA (7:1 text; 4.5:1 for --line and --focus,
+ * the STRICT_NONTEXT tier) by scripts/contrast.py, and the browser suites
+ * measure what is painted.
+ *
+ * Proportion comes from one number, phi = 1.618. Spacing is 1rem times a
+ * power of phi, type steps are powers of its square root, the page width is
+ * the reading measure times phi, and two-column splits are 61.8 / 38.2.
+ */
+
+/* Form controls and code do not take the page's type on their own:
+   Chromium sets <button> and <input> in its own face and <code> in bare
+   `monospace`. Zero specificity, so every rule of the theme still wins. */
+:where(button, input, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+}
+:where(code, kbd, samp, pre) {
+  font-family: "Beonux Sans Mono", ui-monospace, monospace;
+}
+
+:root,
+:root[data-theme="light"] {
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-soft: #efeff6;
+  --ink: #0d0d18;
+  --ink-soft: #222338;
+  --ink-muted: #464860;
+  --accent: #363ba2;
+  --accent-hover: #353ab0;
+  --accent-ink: #ffffff;
+  --accent-soft: #eaecfb;
+  --on-accent-soft: #353ab0;
+  --focus: #363ba2;
+  --line: #6d708c;
+  --hair: #d6d8e4;
+  --warn-soft: #fbf1dc;
+  --warn-ink: #6b4500;
+  --nav-glass: rgb(247 246 242 / 0.86);
+  --beonux-wall: url('/images/wallpaper-light.jpg');
+  /* Code listings: crisp porcelain panel in light, Dusk card in dark. */
+  --code-bg: #ffffff;
+  --code-ink: #0d0d18;
+  --code-muted: #464860;
+  --hl-comment: #464860;
+  --hl-string: #8a2c0d;
+  --hl-constant: #0b5c3a;
+  --hl-keyword: #363ba2;
+  --hl-entity: #0a4d8c;
+  --hl-variable: #5a2b9e;
+  --m-get: #0a5535;
+  --m-put: #6b4500;
+  --m-delete: #8f1019;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d0d18;
+  --surface: #161626;
+  --surface-soft: #1e1f33;
+  --ink: #f3f4f8;
+  --ink-soft: #d9dbe8;
+  --ink-muted: #a4a6be;
+  --accent: #acb2ff;
+  --accent-hover: #b8bdff;
+  --accent-ink: #0d0d18;
+  --accent-soft: #242640;
+  --on-accent-soft: #d9dcff;
+  --focus: #acb2ff;
+  --line: #656888;
+  --hair: #2a2b40;
+  --warn-soft: #2e2410;
+  --warn-ink: #ffd27a;
+  --nav-glass: rgb(13 13 24 / 0.86);
+  --beonux-wall: url('/images/wallpaper-dark.jpg');
+  --code-bg: #161626;
+  --code-ink: #f3f4f8;
+  --code-muted: #a4a6be;
+  --hl-comment: #a4a6be;
+  --hl-string: #ffb59e;
+  --hl-constant: #8fe3b5;
+  --hl-keyword: #acb2ff;
+  --hl-entity: #9ccaff;
+  --hl-variable: #d0bcff;
+  --m-get: #8fe3b5;
+  --m-put: #ffd27a;
+  --m-delete: #ffb3b3;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0d18;
+    --surface: #161626;
+    --surface-soft: #1e1f33;
+    --ink: #f3f4f8;
+    --ink-soft: #d9dbe8;
+    --ink-muted: #a4a6be;
+    --accent: #acb2ff;
+    --accent-hover: #b8bdff;
+    --accent-ink: #0d0d18;
+    --accent-soft: #242640;
+    --on-accent-soft: #d9dcff;
+    --focus: #acb2ff;
+    --line: #656888;
+    --hair: #2a2b40;
+    --warn-soft: #2e2410;
+    --warn-ink: #ffd27a;
+    --nav-glass: rgb(13 13 24 / 0.86);
+    --beonux-wall: url('/images/wallpaper-dark.jpg');
+    --code-bg: #161626;
+    --code-ink: #f3f4f8;
+    --code-muted: #a4a6be;
+    --hl-comment: #a4a6be;
+    --hl-string: #ffb59e;
+    --hl-constant: #8fe3b5;
+    --hl-keyword: #acb2ff;
+    --hl-entity: #9ccaff;
+    --hl-variable: #d0bcff;
+    --m-get: #8fe3b5;
+    --m-put: #ffd27a;
+    --m-delete: #ffb3b3;
+    color-scheme: dark;
+  }
+}
+
+/* Subtle Beonux Dusk & Porcelain wallpaper backdrop on every wiki page */
+body {
+  position: relative;
+  isolation: isolate;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--beonux-wall);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+:root {
+  --phi: 1.618;
+  /* Spacing: 1rem x phi^n, and only these. */
+  --space-3xs: 0.382rem;
+  --space-2xs: 0.618rem;
+  --space-s: 1rem;
+  --space-m: 1.618rem;
+  --space-l: 2.618rem;
+  --space-xl: 4.236rem;
+  --space-2xl: 6.854rem;
+  /* Type: 1rem x sqrt(phi)^n. */
+  --step--1: 0.786rem;
+  --step-0: 1rem;
+  --step-1: 1.272rem;
+  --step-2: 1.618rem;
+  --step-3: 2.058rem;
+  --step-4: 2.618rem;
+  --step-5: 3.33rem;
+  /* Width: the reading measure, and the page at measure x phi. The topic
+   * navigator is the measure x 0.382; the contents rail is that / phi. */
+  --measure: 41.5rem;
+  --wide: calc(var(--measure) * var(--phi));
+  --side: calc(var(--measure) * 0.382);
+  --toc: calc(var(--measure) * 0.382 * 0.618);
+  --gutter: clamp(var(--space-s), 3vw, var(--space-m));
+  /* Skeletonic's system stacks: SF Pro on Apple devices, the platform UI
+   * face elsewhere. Nothing is downloaded. */
+  --sans: "Beonux Sans", "Beonux Sans Fallback", -apple-system, system-ui, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Beonux Sans Mono", ui-monospace, monospace;
+  --r: var(--space-2xs);
+  --tile: var(--space-m);
+  --pill: 999px;
+  /* Fallback; main.js measures the real masthead. */
+  --masthead-h: 3.236rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+/* Skeletonic caps every paragraph at 65ch; measure is set where wanted. */
+p { max-width: none; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  /* 17px body, with the slight negative tracking of the system face. */
+  font-size: 106.25%;
+  line-height: 1.618;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--masthead-h) + var(--space-s));
+}
+
+body { min-height: 100vh; display: flex; flex-direction: column; font-size: var(--step-0); }
+main { flex: 1; }
+svg { flex: none; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-hover); }
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2xs);
+  top: -4.236rem;
+  z-index: 70;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--r);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-2xs); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header, page and footer share this one box, so their edges line up. */
+.lu-wide { width: 100%; max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+

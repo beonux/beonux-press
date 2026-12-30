@@ -1,0 +1,78 @@
+/* ---------- Beonux Press specimen & gallery cards (media.beonux.com) ---------- */
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--space-s);
+  margin: var(--space-m) 0;
+}
+.press-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-s);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+.press-card img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--r) * 0.6);
+  display: block;
+}
+.press-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 6.5rem;
+  border-radius: calc(var(--r) * 0.6);
+  border: 1px solid var(--hair);
+  padding: var(--space-s);
+}
+.press-specimen-dusk { background: #0d0d18; color: #ffffff; }
+.press-specimen-porcelain { background: #ffffff; color: #14131a; }
+.press-specimen img { width: auto; max-height: 3.5rem; }
+.press-grid > .press-card { margin: 0; }
+.press-links { margin-top: auto; }
+.press-cap { font-size: var(--step--1); color: var(--ink-muted); margin: 0; }
+.press-links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; font-size: var(--step--1); }
+
+
+#main h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+@media (max-width: 50rem) {
+  #main h1 { font-size: 2rem; line-height: 1.125; }
+}
+
+
+body { font-size: 1.0625rem; line-height: 1.75rem; }
+@media (max-width: 50rem) { body { font-size: 1rem; line-height: 1.625rem; } }
+
+@font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+body { font-optical-sizing: auto; }
+
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-italic.woff2") format("woff2"); font-style: italic; font-weight: 100 900; font-display: swap; }
+/* The small files hold what the pages write. A browser takes a full one only for another letter. */
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
+@font-face { font-family: "Beonux Sans"; src: url("/fonts/beonux-sans-italic-latin.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
+@font-face { font-family: "Beonux Sans Caption"; src: url("/fonts/beonux-sans-caption-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
+@font-face { font-family: "Beonux Sans Compact"; src: url("/fonts/beonux-sans-compact-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
+@font-face { font-family: "Beonux Sans Mono"; src: url("/fonts/beonux-sans-mono-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0152-0153, U+0178, U+0300-036F, U+2000-206F, U+20AC, U+2122, U+2190, U+2192-2193, U+2197, U+2212, U+2318, U+2325, U+01C5, U+1E8A-1E8D; }
+main figcaption { font-family: "Beonux Sans Caption", var(--sans); }
+
+/* A download link stands alone, so it gives a finger 44 by 44 pixels (WCAG 2.5.5). */
+:is(td, li) > a[href^="/downloads/"], p > a[href^="/fonts/"], .press-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+#main input[type="text"], #main input[type="email"] { min-height: 44px; }
+

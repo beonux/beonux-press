@@ -1,0 +1,33 @@
+# FAQ presse
+
+> Réponses claires aux questions posées par les journalistes sur Beonux OS.
+
+Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
+
+## Pourquoi essayer face à Arch ou CachyOS ?
+
+Testez d'abord le bureau à fenêtres défilantes. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi le système de vos outils.
+
+## Où vont mes apps ?
+
+Placez vos AppImages sûres dans `~/Applications`. Les apps XDG rangent leurs réglages dans `~/.config` et `~/.local/share`. Pour pacman ou AUR, utilisez un conteneur Arch Distrobox.
+
+## Puis-je revenir en arrière ?
+
+Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouvez y revenir. Gardez une sauvegarde à part de vos fichiers.
+
+## Que manque-t-il à la 0.0.1 ?
+
+Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
+
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et Paramètres système sont en anglais.
+
+## Le bureau appelle-t-il le web ?
+
+La première session s'ouvre hors ligne. S'il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+
+L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
+
+## Que veut dire post-quantique ici ?
+
+OpenSSH préfère `mlkem768x25519-sha256` face aux serveurs récents. Les serveurs anciens gardent un repli X25519. Le disque et les autres apps utilisent leurs propres défenses.

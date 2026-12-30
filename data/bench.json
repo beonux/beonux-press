@@ -1,0 +1,36 @@
+{
+  "build the site": {
+    "command": [
+      "make",
+      "site"
+    ],
+    "ms": 8959,
+    "yardsticks": 109.061
+  },
+  "make the search index": {
+    "command": [
+      "python3",
+      "tools/build_search.py",
+      "--check"
+    ],
+    "ms": 127,
+    "yardsticks": 1.553
+  },
+  "compare the documents": {
+    "command": [
+      "python3",
+      "scripts/build-docs.py",
+      "--check"
+    ],
+    "ms": 121,
+    "yardsticks": 1.436
+  },
+  "start a small check": {
+    "command": [
+      "python3",
+      "scripts/check-readme.py"
+    ],
+    "ms": 25,
+    "yardsticks": 0.306
+  }
+}
