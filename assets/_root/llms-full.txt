@@ -36,7 +36,9 @@ Free, open, and built without accounts or noise, Beonux does not ask for your at
 
 ## Availability
 
-Beonux is free and open source. You can try it from a USB stick before you install anything. This first version has only been tested in virtual machines. There is no guaranteed support yet, so keep a second computer.
+Beonux is free, and our software is open source. The icons, the logo and the name are protected.
+
+You can try it from a USB stick before you install anything. This first version has only been tested in virtual machines. There is no guaranteed support yet, so keep a second computer.
 
 ## About Beonux
 

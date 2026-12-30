@@ -28,11 +28,13 @@ En coulisses, Beonux protège l’essentiel. Le système est séparé de vos fic
 
 En SSH, Beonux utilise un chiffrement prêt pour l’ère quantique dès que l’autre ordinateur le permet. Besoin de plus ? Applis portables et environnements de développement séparés trouvent leur place sans troubler le calme.
 
-Libre et gratuit, sans compte ni bruit, Beonux ne réclame pas votre attention. Il vous la rend, tout simplement.
+Gratuit, ouvert, sans compte ni bruit, Beonux ne réclame pas votre attention. Il vous la rend, tout simplement.
 
 ## Disponibilité
 
-Beonux est un logiciel libre et gratuit. Vous pouvez l’essayer depuis une clé USB avant d’installer quoi que ce soit. Cette première version n’a été testée que dans des machines virtuelles. Aucun suivi n’est encore garanti : gardez un second ordinateur.
+Beonux est gratuit, et nos logiciels sont libres. Les icônes, le logo et le nom sont protégés.
+
+Vous pouvez l’essayer depuis une clé USB avant d’installer quoi que ce soit. Cette première version n’a été testée que dans des machines virtuelles. Aucun suivi n’est encore garanti : gardez un second ordinateur.
 
 ## À propos de Beonux
 
