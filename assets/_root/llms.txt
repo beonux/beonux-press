@@ -21,9 +21,8 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 - [Press FAQ](faq.md): Direct answers to the questions reporters and reviewers ask most about Beonux OS.
 - [Who makes Beonux](leadership.md): Beonux is made in the open by one person. Here is why it exists and where the code lives.
 
-## Launch & downloads
+## Downloads & contact
 
-- [Launch schedule](outreach.md): Follow our launch phases, and press news steps. The date follows the signed image.
 - [All downloads](downloads.md): Download the full press kit ZIP or grab individual PDFs, TeX files, logos, and SHA-256 sums.
 - [Press contacts](contact.md): Write to us for facts, interviews or pictures. No review build exists yet. We will tell you when one does.
 

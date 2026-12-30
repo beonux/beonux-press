@@ -20,11 +20,11 @@ Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouv
 
 Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
 
-On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et les Réglages Système sont en anglais.
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et Paramètres système sont en anglais.
 
 ## Le bureau appelle-t-il le web ?
 
-La première session s'ouvre hors ligne. Ensuite, le bureau règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+La première session s'ouvre hors ligne. S'il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
 
 L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 

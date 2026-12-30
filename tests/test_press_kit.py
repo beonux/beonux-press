@@ -54,6 +54,18 @@ class TestBeonuxPressKit(unittest.TestCase):
                 self.assertIn("Pages:", info)
                 self.assertIn("Author:", info)
 
+    def test_a_text_copy_exists_only_for_a_page_of_the_site(self) -> None:
+        """A page that is taken out leaves no copy behind for search engines and assistants."""
+        for folder in ("", "fr"):
+            copies = {path.name for path in (ROOT / "assets/_root" / folder).glob("*.md")}
+            pages = {path.name for path in (ROOT / "content" / folder).glob("*.md")}
+            self.assertLessEqual(copies, pages, f"Copies without a page in {folder or 'en'}")
+
+    def test_the_launch_plan_stays_out_of_the_site_and_the_kit(self) -> None:
+        """It names whom we contact, and in which order. The owner took it out on 2026-12-29."""
+        for name in ("scripts/package-media-kit.py", "assets/_root/llms-full.txt", "assets/_root/downloads.md"):
+            self.assertNotIn("distro-launch", (ROOT / name).read_text(encoding="utf-8"), name)
+
     def test_no_latex_working_files_are_left(self) -> None:
         """A build cleans up after itself."""
         for ext in ("*.aux", "*.log", "*.out", "*.toc", "*.fls", "*.fdb_latexmk"):
@@ -88,7 +100,7 @@ class TestBeonuxPressKit(unittest.TestCase):
         self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "media.beonux.com")
         for locale in ("en", "fr"):
             idx = json.loads((ROOT / f"assets/search-{locale}.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(idx["pages"]), 11)
+            self.assertEqual(len(idx["pages"]), 10)
         for slug in ("index.md", "press-release.md", "fact-sheet.md", "brand-assets.md", "media-gallery.md", "downloads.md"):
             self.assertTrue((ROOT / "content" / slug).is_file())
             self.assertTrue((ROOT / "content/fr" / slug).is_file())

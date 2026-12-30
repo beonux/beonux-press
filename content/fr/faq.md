@@ -65,7 +65,7 @@ nav_changes: "Télécharger"
 grp_start: "Annonces"
 grp_guides: "Visuels & marque"
 grp_concepts: "Testeurs & faits"
-grp_ref: "Lancement & fichiers"
+grp_ref: "Fichiers & contact"
 side_release: "Communiqué de presse"
 side_facts: "Fiche technique"
 side_brand: "Logos & charte"
@@ -74,15 +74,14 @@ side_deck: "Présentation presse"
 side_reviewer: "Guide des testeurs"
 side_faq: "FAQ presse"
 side_leadership: "Qui fait Beonux"
-side_outreach: "Calendrier lancement"
 side_downloads: "Tous les fichiers (ZIP/PDF)"
 side_contact: "Contacts presse"
 footer_note: "Salle de presse officielle de Beonux OS. Téléchargez PDF, TeX, logos et captures."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Bureau Dusk et lanceur Beonux OS."
 issues_href: "https://github.com/beonux/beonux-press/issues"
-licence_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/LICENSE"
-security_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/SECURITY.md"
+licence_href: "https://github.com/beonux/beonux-press/blob/main/LICENSE"
+security_href: "https://github.com/beonux/beonux-press/blob/main/SECURITY.md"
 date: "2026-12-20"
 date_label: "20 décembre 2026"
 slug_release: "press-release"
@@ -93,7 +92,6 @@ slug_deck: "briefing-deck"
 slug_reviewer: "reviewers-guide"
 slug_faq: "faq"
 slug_leadership: "leadership"
-slug_outreach: "outreach"
 slug_downloads: "downloads"
 slug_contact: "contact"
 cur_release: ""
@@ -104,7 +102,6 @@ cur_deck: ""
 cur_reviewer: ""
 cur_faq: " aria-current=\"page\""
 cur_leadership: ""
-cur_outreach: ""
 cur_downloads: ""
 cur_contact: ""
 title: "FAQ presse | Beonux Press"
@@ -132,7 +129,7 @@ prev_label: "Guide des testeurs"
 next_href: "/fr/leadership/"
 next_label: "Qui fait Beonux"
 md_url: "/fr/faq.md"
-edit_href: "https://github.com/beonux/beonux-press/blob/feat/v0.0.1/faq/beonux-faq.md"
+edit_href: "https://github.com/beonux/beonux-press/blob/main/faq/beonux-faq.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
@@ -140,8 +137,8 @@ related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_3_href: "/fr/leadership/"
+related_3_label: "Qui fait Beonux"
 ---
 
 Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
@@ -162,11 +159,11 @@ Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouv
 
 Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
 
-On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et les Réglages Système sont en anglais.
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. L'installateur et Paramètres système sont en anglais.
 
 ## Le bureau appelle-t-il le web ?
 
-La première session s'ouvre hors ligne. Ensuite, le bureau règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+La première session s'ouvre hors ligne. S'il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
 
 L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 

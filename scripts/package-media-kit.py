@@ -19,7 +19,6 @@ DOCS = [
     "faq/beonux-faq",
     "briefing-deck/beonux-briefing-deck",
     "brand-guidelines/trademark-and-asset-usage",
-    "outreach/distro-launch-and-release-plan",
 ]
 
 LOGOS = [
