@@ -75,10 +75,6 @@ coverage: site
 	@python3 scripts/coverage.py
 	@python3 scripts/browser_coverage.py
 
-.PHONY: lean
-lean:
-	@PATH="$$HOME/.elan/bin:$$PATH" bash -c 'cd proofs && lake build'
-
 .PHONY: telemetry
 telemetry:
 	@python3 scripts/observability.py
