@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Stop saying that Beonux goes online only after the first sign-in.
 - Call System Settings by one French name, the one that the system shows.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
