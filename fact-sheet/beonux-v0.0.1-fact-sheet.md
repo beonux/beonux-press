@@ -16,4 +16,4 @@ The two featured profiles are x86-64-v3 for compatible Intel and AMD machines an
 
 Key parts of Beonux are written in Rust, a language that prevents many memory errors. OpenSSH prefers the hybrid `mlkem768x25519-sha256` exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The assistant is off until you set it up, and its model runs on your own computer. Inspect outbound traffic separately.
 
-[Release checks and methodology](https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)
+[Release checks and methodology](https://github.com/beonux/beonux-core/blob/main/docs/RELEASE-CHECKS.md) · [Review guide](../reviewers-guide/beonux-v0.0.1-reviewers-guide.md)
