@@ -12,10 +12,10 @@
 ## Official Colour Palette (Dusk & Porcelain)
 | Token | Hex | Role |
 | :--- | :--- | :--- |
-| **Dusk** | `#0D0D18` | Dark surface and light-mode ink |
-| **Porcelain** | `#F3F4F8` | Light surface and dark-mode ink |
+| **Dusk** | `#0D0D18` | Dark background |
+| **Porcelain** | `#F2ECE3` | Light background |
 | **Periwinkle** | `#ACB2FF` | Dark-mode accent |
-| **Indigo** | `#3E429A` | Light-mode accent |
+| **Indigo** | `#393D8F` | Light-mode accent |
 
 ## Typography
 

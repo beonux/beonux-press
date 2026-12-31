@@ -16,7 +16,7 @@ CONTACT = [
 SWATCHES = [
     r"\begin{tabularx}{\linewidth}{XX}",
     r"\fcolorbox{beonuxHair}{beonuxDusk}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-white.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{white}Dusk surface (\#0D0D18)}}} &",
-    r"\fcolorbox{beonuxHair}{beonuxSurface}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F3F4F8)}}} \\",
+    r"\fcolorbox{beonuxHair}{beonuxPorcelain}{\parbox[c][20mm]{0.92\linewidth}{\centering\includegraphics[height=10mm]{\beonux@assetDir/beonux-symbol-black.png}\\[4pt]{\fontsize{8}{10}\selectfont\color{beonuxInk}Porcelain surface (\#F2ECE3)}}} \\",
     r"\end{tabularx}",
 ]
 
@@ -237,6 +237,6 @@ def markdown_to_tex_body(text: str, doc) -> str:
     body = Body(text, doc).write()
     if doc.add_brand_swatches:
         for name in ("Dusk", "Porcelain", "Periwinkle", "Indigo"):
-            colour = "beonuxSurface" if name == "Porcelain" else f"beonux{name}"
+            colour = f"beonux{name}"
             body = body.replace(rf"\beonuxkey{{{name}}} &", rf"\beonuxswatch{{{colour}}}\beonuxkey{{{name}}} &")
     return body

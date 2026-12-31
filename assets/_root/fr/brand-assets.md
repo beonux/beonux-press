@@ -37,10 +37,10 @@ Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez un
 
 | Nom | Hex | Usage |
 | --- | --- | --- |
-| Dusk | `#0D0D18` | Fond sombre et encre claire |
-| Porcelaine | `#F3F4F8` | Fond clair et encre sombre |
+| Dusk | `#0D0D18` | Fond sombre |
+| Porcelaine | `#F2ECE3` | Fond clair |
 | Periwinkle | `#ACB2FF` | Accent mode sombre |
-| Indigo | `#3E429A` | Accent mode clair |
+| Indigo | `#393D8F` | Accent mode clair |
 
 ## Beonux Sans
 

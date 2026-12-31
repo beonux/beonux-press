@@ -112,9 +112,9 @@
 \definecolor{beonuxBody}{HTML}{222338}
 \definecolor{beonuxSlate}{HTML}{4A4D60}
 \definecolor{beonuxHair}{HTML}{E2E4EE}
-\definecolor{beonuxPorcelain}{HTML}{F7F6F2}
+\definecolor{beonuxPorcelain}{HTML}{F2ECE3}
 \definecolor{beonuxSurface}{HTML}{F3F4F8}
-\definecolor{beonuxIndigo}{HTML}{3E429A}
+\definecolor{beonuxIndigo}{HTML}{393D8F}
 \definecolor{beonuxPeriwinkle}{HTML}{ACB2FF}
 \definecolor{beonuxRuleBg}{HTML}{EEF0FD}
 \definecolor{beonuxRuleInk}{HTML}{353AB0}

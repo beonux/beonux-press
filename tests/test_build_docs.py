@@ -123,8 +123,8 @@ class TestLatex(unittest.TestCase):
         """The contact card and the colours are there only when a document asks for them."""
         self.assertEqual(self.body("Text."), "Text.\n")
         self.assertIn("VERIFICATION CONTACT", self.body("Text.", add_desktop_figure=True))
-        got = self.body("| Token | Hex |\n| --- | --- |\n| **Porcelain** | `#F3F4F8` |\n", add_brand_swatches=True)
-        self.assertIn(r"\beonuxswatch{beonuxSurface}\beonuxkey{Porcelain} &", got)
+        got = self.body("| Token | Hex |\n| --- | --- |\n| **Porcelain** | `#F2ECE3` |\n", add_brand_swatches=True)
+        self.assertIn(r"\beonuxswatch{beonuxPorcelain}\beonuxkey{Porcelain} &", got)
         self.assertIn("beonux-symbol-white.png", got)
 
 

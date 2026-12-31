@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
+- Name the light background of Beonux as it is, `#F2ECE3`, on the brand page and in the brand guidelines.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
