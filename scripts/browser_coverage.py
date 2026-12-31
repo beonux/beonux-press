@@ -39,8 +39,8 @@ PLAN = [
     ("searchFails", DOC, 1440, "offline"),
     ("front", "/", 1440, ""),
     ("commands", "/downloads/", 1440, "copies"),
-    ("opening", "/", 1440, "motion player"),
-    ("noFilm", "/", 1440, "motion refuseplay"),
+    ("opening", "/", 1440, "motion"),
+    ("lostPicture", "/", 1440, "motion nopicture"),
     ("still", "/", 1440, ""),
     ("tabs", "/bare.html", 1440, "copies"),
     ("noCopies", "/bare.html", 1440, "nocopies"),
@@ -49,18 +49,13 @@ PLAN = [
     ("empty", "/empty.html", 390, ""),
 ]
 PRELUDES = {
-    "refuseplay": "HTMLMediaElement.prototype.play = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
+    "nopicture": "HTMLImageElement.prototype.decode = () => { window.refused = true; return Promise.reject(new Error('refused')); };",
     "copies": "Object.defineProperty(navigator, 'clipboard', {value: {writeText: async text => { window.copied = text; }}});",
     "nocopies": "Object.defineProperty(navigator, 'clipboard', {value: undefined});",
     "missing": "window.fetch = async () => ({ok: false, status: 404});",
     "mac": "Object.defineProperty(navigator, 'platform', {value: 'MacIntel'});",
     "linux": "Object.defineProperty(navigator, 'platform', {value: 'Linux x86_64'});",
     "noplatform": "Object.defineProperty(navigator, 'platform', {value: ''});",
-    # The opening has two films, one on each screen: "playing" is true while one of them plays.
-    "player": "const films = new Set(); Object.defineProperty(window, 'playing', {get: () => films.size > 0});"
-    " HTMLMediaElement.prototype.play = async function () { films.add(this); };"
-    " HTMLMediaElement.prototype.pause = function () { films.delete(this); };"
-    " Object.defineProperty(HTMLMediaElement.prototype, 'paused', {get() { return !films.has(this); }});",
     "saved": "localStorage.setItem('docs-theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "slow": "const get = window.fetch; window.fetch = async (...all) => { await new Promise(done => setTimeout(done, 400)); return get(...all); };",

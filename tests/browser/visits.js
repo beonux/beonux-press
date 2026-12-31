@@ -287,7 +287,7 @@ window.visits = (() => {
     must(!one('.ap-lang') && !window.DocsFind, 'this page is not empty');
   }
 
-  // Move the row of the opening on to a moment. After five seconds the film stands whole on the display.
+  // Move the row of the opening on to a moment, in thousandths of a second.
   const goTo = (stage, moment) => stage.getAnimations({subtree: true}).forEach(motion => {
     if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = moment;
   });
@@ -297,29 +297,36 @@ window.visits = (() => {
     const button = one('.motion-toggle', stage);
     stage.scrollIntoView({behavior: 'instant', block: 'center'});
     await until(() => stage.classList.contains('moving') && !stage.classList.contains('paused'), 'the opening does not move');
-    must(!window.playing, 'the film starts before it stands whole on the display');
-    goTo(stage, 5000);
-    await until(() => window.playing, 'the film does not play in its window');
-    const [display, laptop] = stage.querySelectorAll('video');
-    must(!display.paused && laptop.paused, 'the film plays on a screen where nobody sees it');
-    display.currentTime = 5;
-    goTo(stage, 12800);
-    await until(() => !laptop.paused, 'the film does not come back to the laptop');
-    must(laptop.currentTime === 5, 'the film starts again on the laptop');
+    const box = name => one(name, stage).getBoundingClientRect();
+    // How much of a window one screen shows, in points of the desktop.
+    const seen = (screen, name) => {
+      const pane = box(`.${screen} .pane`), win = box(`.${screen} .${name}`);
+      return Math.max(0, Math.min(win.right, pane.right) - Math.max(win.left, pane.left)) / pane.width * (screen === 'laptop' ? 1728 : 1920);
+    };
+    // Both screens show the 13 points between them, so a window on both is seen that much more than its width.
+    const crosses = (name, width) => Math.abs(seen('laptop', name) + seen('display', name) - width - 13) < 2;
+    const shown = name => getComputedStyle(one(name, stage)).opacity === '1';
     button.click();
-    must(stage.classList.contains('paused') && !window.playing, 'the pause button does not pause');
+    must(stage.classList.contains('paused'), 'the pause button does not pause');
+    goTo(stage, 0);
+    must(seen('laptop', 'film') > 400 && seen('display', 'film') > 400 && crosses('film', 844), 'the display does not go on where the laptop cuts the film');
+    must(seen('display', 'calendar') > 1035 && !shown('.display .plan') && !shown('.display .settings'), 'a window is open before its turn');
+    goTo(stage, 5300);
+    must(seen('laptop', 'balloon') > 100 && crosses('balloon', 844), 'the two parts of a window drift apart as the row moves');
+    must(seen('display', 'settings') > 842 && shown('.display .settings'), 'the last window does not stand open at the end of the row');
+    must(!shown('.laptop .songs') || seen('laptop', 'songs') === 0, 'the first windows are still there at the end of the row');
+    goTo(stage, 8800);
+    must(seen('laptop', 'songs') > 842 && shown('.laptop .songs'), 'the row does not come back to the audio player');
     button.click();
-    must(!stage.classList.contains('paused') && window.playing, 'the pause button does not start again');
+    must(!stage.classList.contains('paused'), 'the pause button does not start again');
     scrollTo({top: document.body.scrollHeight, behavior: 'instant'});
-    await until(() => stage.classList.contains('paused') && !window.playing, 'the opening moves on out of sight');
+    await until(() => stage.classList.contains('paused'), 'the opening moves on out of sight');
   }
 
-  async function noFilm() {
+  async function lostPicture() {
     one('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'});
-    await until(() => !one('[data-stage]').classList.contains('paused'), 'the opening does not move');
-    goTo(one('[data-stage]'), 5000);
-    await until(() => window.refused, 'the film was never asked to play');
-    must(one('[data-stage]').classList.contains('moving'), 'a refused film breaks the page');
+    await until(() => one('[data-stage]').classList.contains('moving'), 'a lost picture holds the whole row');
+    must(window.refused, 'no picture was asked for');
   }
 
   async function still() {
@@ -327,6 +334,6 @@ window.visits = (() => {
     must(one('.motion-toggle').hidden, 'there is a pause button with nothing to pause');
   }
 
-  return {opening, noFilm, still, guide, folds, shortcuts, header, copyFails, theme, savedTheme, noStorage, language, search, searchFails, front, commands,
+  return {opening, lostPicture, still, guide, folds, shortcuts, header, copyFails, theme, savedTheme, noStorage, language, search, searchFails, front, commands,
     tabs, noCopies, answers, bare, empty};
 })();
