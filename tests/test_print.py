@@ -37,6 +37,54 @@ class TestPaper(unittest.TestCase):
                 self.assertRegex(CSS, rule)
 
 
+def light(colour: str) -> float:
+    """Return the relative luminance of a colour, as WCAG 2.2 defines it."""
+    parts = [int(colour[at : at + 2], 16) / 255 for at in (0, 2, 4)]
+    red, green, blue = (part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def contrast(one: str, two: str) -> float:
+    """Return the contrast of two colours."""
+    low, high = sorted((light(one), light(two)))
+    return (high + 0.05) / (low + 0.05)
+
+
+class TestInk(unittest.TestCase):
+    """Small text on paper has a contrast of 7 to 1 or more."""
+
+    def test_every_ink_of_the_documents_reaches_seven_to_one(self) -> None:
+        """Each colour of text is measured on each ground that it stands on."""
+        source = (ROOT / "tex/beonux-press.cls").read_text(encoding="utf-8")
+        colours = dict(re.findall(r"definecolor\{beonux(\w+)\}\{HTML\}\{(\w{6})\}", source))
+        grounds = {
+            "Ink": ("Porcelain", "Surface"),
+            "Body": ("RuleBg", "WarnBg"),
+            "Slate": ("Porcelain", "Surface"),
+            "Indigo": ("Porcelain", "Surface"),
+            "RuleInk": ("RuleBg",),
+            "WarnInk": ("WarnBg",),
+            "CoverSub": ("Dusk",),
+            "CoverFoot": ("Dusk",),
+            "Periwinkle": ("Dusk",),
+        }
+        for ink, places in grounds.items():
+            for place in places:
+                with self.subTest(ink=ink, place=place):
+                    self.assertGreaterEqual(contrast(colours[ink], colours[place]), 7)
+        for pill in ("BadgeDark", "Indigo"):
+            with self.subTest(pill=pill):
+                self.assertGreaterEqual(contrast("FFFFFF", colours[pill]), 7)
+
+    def test_every_ink_of_a_printed_page_reaches_seven_to_one(self) -> None:
+        """The printed page is white. The lines between rows are no text."""
+        paper = re.search(r"/\* print:start(.*)", CSS, re.DOTALL).group(1)
+        for colour in set(re.findall(r"[ {]color: #([0-9a-f]{6}|[0-9a-f]{3})\b", paper)):
+            whole = colour if len(colour) == 6 else "".join(2 * digit for digit in colour)
+            with self.subTest(colour=colour):
+                self.assertGreaterEqual(contrast(whole, "ffffff"), 7)
+
+
 class TestDocuments(unittest.TestCase):
     """The PDF documents and what the pages say of them."""
 
