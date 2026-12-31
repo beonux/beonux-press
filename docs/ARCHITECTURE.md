@@ -8,7 +8,7 @@ It makes three things from the same texts: pages, documents and packs to downloa
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 48, "rankSpacing": 76}}}%%
 flowchart TB
-    TXT["<b>Pages</b><br/>content/ and content/fr/"]:::ingress
+    TXT["<b>Our texts</b><br/>content/ and content/fr/"]:::ingress
     DOC["<b>Documents</b><br/>one Markdown file each"]:::ingress
     PDF["<b>PDF and LaTeX</b><br/>scripts/build-docs.py"]:::control
     SSG["<b>Pages</b><br/>ssg, then tools/finish_site.py"]:::control
