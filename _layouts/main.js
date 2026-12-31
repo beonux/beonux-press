@@ -7,8 +7,9 @@
 
   var root = document.documentElement;
   var doc = document.getElementById("main") || document.body;
-  var labelCopy = doc.getAttribute("data-label-copy") || "Copy";
-  var labelCopied = doc.getAttribute("data-label-copied") || "Copied";
+  function label(name, otherwise) { return doc.getAttribute(name) || otherwise; }
+  var labelCopy = label("data-label-copy", "Copy");
+  var labelCopied = label("data-label-copied", "Copied");
 
   /* ---- measured masthead: scroll padding follows its real height ---- */
   var head = document.querySelector(".masthead");
@@ -43,25 +44,27 @@
     });
   }
   var find = document.querySelector("[data-find]");
-  var findInput = find && find.querySelector("input");
+  var findInput = document.querySelector("[data-find] input");
   disclosure(document.getElementById("nav-toggle"), document.getElementById("site-nav"), "is-open");
 
   /* ---- side navigation and contents fold on narrow screens ---- */
-  var folds = document.querySelectorAll("details.fold");
-  var narrow = window.matchMedia("(max-width: 56rem)");
-  var mid = window.matchMedia("(max-width: 80rem)");
-  function syncFolds() {
-    for (var i = 0; i < folds.length; i++) {
-      var q = folds[i].classList.contains("doc-toc") ? mid : narrow;
-      folds[i].open = !q.matches;
-      folds[i].classList.add("is-set");
+  function enableFolds(folds) {
+    var narrow = window.matchMedia("(max-width: 56rem)");
+    var mid = window.matchMedia("(max-width: 80rem)");
+    function syncFolds() {
+      for (var i = 0; i < folds.length; i++) {
+        var q = folds[i].classList.contains("doc-toc") ? mid : narrow;
+        folds[i].open = !q.matches;
+        folds[i].classList.add("is-set");
+      }
+    }
+    syncFolds();
+    if (narrow.addEventListener) {
+      narrow.addEventListener("change", syncFolds);
+      mid.addEventListener("change", syncFolds);
     }
   }
-  syncFolds();
-  if (narrow.addEventListener) {
-    narrow.addEventListener("change", syncFolds);
-    mid.addEventListener("change", syncFolds);
-  }
+  enableFolds(document.querySelectorAll("details.fold"));
 
   /* ---- search: the launcher of Beonux, loaded on first use ---- */
   var engine = null;
@@ -81,26 +84,30 @@
     findInput.focus();
     findInput.select();
   }
-  if (find && findInput) {
-    var openers = document.querySelectorAll("[data-find-open]");
-    for (var o = 0; o < openers.length; o++) openers[o].addEventListener("click", openFind);
-    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
-    var keys = document.querySelectorAll("[data-kbd]");
-    for (var k = 0; k < keys.length; k++) if (isMac) keys[k].textContent = "\u2318 K";
-    document.addEventListener("keydown", function (e) {
-      var t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-      if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openFind(); }
-      else if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); openFind(); }
-    });
-    var askers = document.querySelectorAll("[data-ask]");
-    for (var a = 0; a < askers.length; a++) {
-      askers[a].addEventListener("click", function () {
-        var q = this.getAttribute("data-ask");
-        openFind();
-        loadEngine(function () { window.DocsFind.ask(q); });
-      });
-    }
+  function isTyping(t) {
+    return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   }
+  /* Command or Control and K, and a slash where nobody is typing. */
+  function opensFind(e) {
+    if (e.key === "k" || e.key === "K") return e.metaKey || e.ctrlKey;
+    return e.key === "/" && !isTyping(e.target) && !(e.metaKey || e.ctrlKey || e.altKey);
+  }
+  function enableFind() {
+    document.querySelectorAll("[data-find-open]").forEach(function (opener) { opener.addEventListener("click", openFind); });
+    if (/Mac|iPhone|iPad/.test(navigator.platform || "")) {
+      document.querySelectorAll("[data-kbd]").forEach(function (key) { key.textContent = "\u2318 K"; });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (opensFind(e)) { e.preventDefault(); openFind(); }
+    });
+    document.querySelectorAll("[data-ask]").forEach(function (asker) {
+      asker.addEventListener("click", function () {
+        openFind();
+        loadEngine(function () { window.DocsFind.ask(asker.getAttribute("data-ask")); });
+      });
+    });
+  }
+  if (findInput) enableFind();
 
   /* ---- copy buttons ---- */
   var live = document.createElement("p");
@@ -126,8 +133,7 @@
   }
 
   /* Copy page: the Markdown copy the build script wrote beside the page. */
-  var pageCopy = document.querySelector("[data-copy-md]");
-  if (pageCopy) {
+  function enablePageCopy(pageCopy) {
     pageCopy.addEventListener("click", function () {
       var label = pageCopy.textContent;
       fetch(pageCopy.getAttribute("data-copy-md"), { credentials: "same-origin" })
@@ -137,50 +143,49 @@
         .catch(function () { window.location.href = pageCopy.getAttribute("data-copy-md"); });
     });
   }
+  document.querySelectorAll("[data-copy-md]").forEach(enablePageCopy);
 
   /* ---- code tabs: one tablist, panels hidden but for the selected ---- */
-  var sets = document.querySelectorAll("[data-tabs]");
-  for (var s = 0; s < sets.length; s++) buildTabs(sets[s], s);
+  document.querySelectorAll("[data-tabs]").forEach(buildTabs);
+
+  function buildTab(panel, id) {
+    var label = panel.querySelector(".tab-label");
+    var t = document.createElement("button");
+    t.type = "button";
+    t.id = "tab-" + id;
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", "panel-" + id);
+    t.textContent = label ? label.textContent : String(Number(id.split("-")[1]) + 1);
+    panel.id = "panel-" + id;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", t.id);
+    return t;
+  }
 
   function buildTabs(set, n) {
-    var panels = set.querySelectorAll(".tab-panel");
+    var panels = Array.from(set.querySelectorAll(".tab-panel"));
     var list = document.createElement("div");
     list.className = "tab-list";
     list.setAttribute("role", "tablist");
-    var tabs = [];
-    for (var i = 0; i < panels.length; i++) {
-      var label = panels[i].querySelector(".tab-label");
-      var t = document.createElement("button");
-      t.type = "button";
-      t.id = "tab-" + n + "-" + i;
-      t.setAttribute("role", "tab");
-      t.setAttribute("aria-controls", "panel-" + n + "-" + i);
-      t.textContent = label ? label.textContent : String(i + 1);
-      panels[i].id = "panel-" + n + "-" + i;
-      panels[i].setAttribute("role", "tabpanel");
-      panels[i].setAttribute("aria-labelledby", t.id);
-      list.appendChild(t);
-      tabs.push(t);
-    }
-    function select(idx, focus) {
-      for (var j = 0; j < tabs.length; j++) {
-        var on = j === idx;
-        tabs[j].setAttribute("aria-selected", on ? "true" : "false");
-        tabs[j].tabIndex = on ? 0 : -1;
-        panels[j].hidden = !on;
-      }
-      if (focus) tabs[idx].focus();
+    var tabs = panels.map(function (panel, i) { return buildTab(panel, n + "-" + i); });
+    tabs.forEach(function (tab) { list.appendChild(tab); });
+    function select(idx) {
+      tabs.forEach(function (tab, j) {
+        tab.setAttribute("aria-selected", String(j === idx));
+        tab.tabIndex = j === idx ? 0 : -1;
+        panels[j].hidden = j !== idx;
+      });
     }
     list.addEventListener("click", function (e) {
       var i = tabs.indexOf(e.target);
-      if (i > -1) select(i, false);
+      if (i > -1) select(i);
     });
     list.addEventListener("keydown", function (e) {
-      var i = tabs.indexOf(document.activeElement);
-      if (i < 0) return;
-      if (e.key === "ArrowRight") select((i + 1) % tabs.length, true);
-      else if (e.key === "ArrowLeft") select((i - 1 + tabs.length) % tabs.length, true);
-      else return;
+      var i = tabs.indexOf(document.activeElement), step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !step) return;
+      i = (i + step + tabs.length) % tabs.length;
+      select(i);
+      tabs[i].focus();
       e.preventDefault();
     });
     // The copy button sits beside the tablist, not in it: a tablist may
@@ -189,85 +194,81 @@
     bar.className = "tab-bar";
     bar.appendChild(list);
     bar.appendChild(copyButton(function () {
-      for (var j = 0; j < panels.length; j++) if (!panels[j].hidden) return panels[j].querySelector("pre").textContent;
-      return "";
+      var open = panels.find(function (panel) { return !panel.hidden; });
+      return open ? open.querySelector("pre").textContent : "";
     }));
     set.insertBefore(bar, set.firstChild);
     set.classList.add("is-ready");
-    select(0, false);
+    select(0);
   }
 
   /* Every other code block gets a bar with its language and a copy button. */
-  var pres = document.querySelectorAll(".prose pre, .term pre, .console-res pre");
-  for (var p = 0; p < pres.length; p++) {
-    var pre = pres[p];
-    if (pre.closest("[data-tabs]")) continue;
-    var bar = pre.parentNode.querySelector(".term-bar");
-    if (!bar) {
-      var wrap = document.createElement("div");
-      wrap.className = "code-wrap";
-      pre.parentNode.insertBefore(wrap, pre);
-      bar = document.createElement("div");
-      bar.className = "code-bar";
-      var code = pre.querySelector("code");
-      var lang = document.createElement("span");
-      lang.textContent = (code && code.getAttribute("data-lang")) || "";
-      bar.appendChild(lang);
-      wrap.appendChild(bar);
-      wrap.appendChild(pre);
-    }
-    bar.appendChild(copyButton(function (el) {
-      return function () { return el.textContent; };
-    }(pre)));
+  function codeBar(pre) {
+    var wrap = document.createElement("div");
+    wrap.className = "code-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    var bar = document.createElement("div");
+    bar.className = "code-bar";
+    var code = pre.querySelector("code");
+    var lang = document.createElement("span");
+    lang.textContent = (code && code.getAttribute("data-lang")) || "";
+    bar.appendChild(lang);
+    wrap.appendChild(bar);
+    wrap.appendChild(pre);
+    return bar;
   }
+  document.querySelectorAll(".prose pre, .term pre, .console-res pre").forEach(function (pre) {
+    if (pre.closest("[data-tabs]")) return;
+    var bar = pre.parentNode.querySelector(".term-bar") || codeBar(pre);
+    bar.appendChild(copyButton(function () { return pre.textContent; }));
+  });
 
   /* ---- contents: mark the section being read ---- */
-  var tocLinks = document.querySelectorAll(".toc-list a");
-  if (tocLinks.length && "IntersectionObserver" in window) {
+  function markSections(links) {
     var byId = {};
-    for (var l = 0; l < tocLinks.length; l++) byId[tocLinks[l].getAttribute("href").slice(1)] = tocLinks[l];
+    links.forEach(function (link) { byId[link.getAttribute("href").slice(1)] = link; });
     var spy = new IntersectionObserver(function (entries) {
-      for (var e = 0; e < entries.length; e++) {
-        if (!entries[e].isIntersecting) continue;
-        for (var id in byId) byId[id].removeAttribute("aria-current");
-        var hit = byId[entries[e].target.id];
-        if (hit) hit.setAttribute("aria-current", "location");
-      }
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (link) { link.removeAttribute("aria-current"); });
+        byId[entry.target.id].setAttribute("aria-current", "location");
+      });
     }, { rootMargin: "0px 0px -70% 0px" });
-    for (var hid in byId) {
-      var target = document.getElementById(hid);
+    Object.keys(byId).forEach(function (id) {
+      var target = document.getElementById(id);
       if (target) spy.observe(target);
-    }
+    });
   }
+  if ("IntersectionObserver" in window) markSections(Array.from(document.querySelectorAll(".toc-list a")));
 
   /* ---- colour scheme: system, light, dark ---- */
-  var mode = document.getElementById("mode-toggle");
-  var state = document.getElementById("mode-state");
-  if (!mode || !state) return;
-  var order = ["system", "light", "dark"];
-  var labels = {
-    system: state.textContent.trim(),
-    light: mode.getAttribute("data-label-light") || "Light",
-    dark: mode.getAttribute("data-label-dark") || "Dark"
-  };
-  function current() {
-    var set = root.getAttribute("data-theme");
-    return set === "light" || set === "dark" ? set : "system";
+  /* "system" is kept as nothing at all: no attribute, and no stored value. */
+  function keepTheme(next) {
+    if (next === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", next);
+    try {
+      if (next === "system") localStorage.removeItem("docs-theme"); else localStorage.setItem("docs-theme", next);
+    } catch (e) { /* Storage unavailable: the choice applies for this page only. */ }
   }
-  function apply(next) {
-    if (next === "system") {
-      root.removeAttribute("data-theme");
-      try { localStorage.removeItem("docs-theme"); } catch (e) {}
-    } else {
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("docs-theme", next); } catch (e) {}
+  function enableTheme(mode, state) {
+    if (!mode || !state) return;
+    var order = ["system", "light", "dark"];
+    var labels = {
+      system: state.textContent.trim(),
+      light: mode.getAttribute("data-label-light") || "Light",
+      dark: mode.getAttribute("data-label-dark") || "Dark"
+    };
+    function current() {
+      var set = root.getAttribute("data-theme");
+      return set === "light" || set === "dark" ? set : "system";
     }
-    state.textContent = labels[next];
+    state.textContent = labels[current()];
+    mode.addEventListener("click", function () {
+      var next = order[(order.indexOf(current()) + 1) % order.length];
+      keepTheme(next);
+      state.textContent = labels[next];
+    });
   }
-  state.textContent = labels[current()];
-  mode.addEventListener("click", function () {
-    apply(order[(order.indexOf(current()) + 1) % order.length]);
-  });
+  enableTheme(document.getElementById("mode-toggle"), document.getElementById("mode-state"));
 })();
 
 /* lang-switch:start
