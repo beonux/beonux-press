@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
+- Check every link in the Markdown files and between the finished pages in `make check`.
+- Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Load the film of the opening once its window comes into view, not before.
 - Rebuild the briefing deck, in English and French: five slides, one sentence and one large picture each. The old slides told the presenter what to do and showed the audience a wallpaper.
 - Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.

@@ -249,6 +249,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md). Keep the detai
 - [Outreach plan](outreach/distro-launch-and-release-plan.md)
 - [Brand guide](brand-guidelines/trademark-and-asset-usage.md)
 - [Contributing](CONTRIBUTING.md)
+- [What comes from other people](docs/DEPENDENCIES.md)
+- [Check who signed it](docs/VERIFYING.md)
 
 ---
 

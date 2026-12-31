@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-press
+message: If you refer to this work, please cite it with these facts.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-press
+abstract: >-
+  The press room of Beonux: facts, pictures, slides and texts for people who write about it.
+keywords:
+  - press
+  - linux
+  - desktop
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+version: 0.0.1

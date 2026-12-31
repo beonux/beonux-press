@@ -36,6 +36,9 @@ check:
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_links.py --except content --except assets/_root
+	@python3 -I scripts/check_versions.py
+	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/build-docs.py --check
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
@@ -49,6 +52,7 @@ test: check
 	@python3 -m unittest discover -s tests -v
 	@if command -v ssg >/dev/null 2>&1; then \
 		test -f public/index.html && \
+		python3 -I scripts/check_page_links.py public && \
 		test -f public/fr/index.html && \
 		test -f public/downloads/beonux-press-kit-0.0.1.zip && \
 		test -f public/downloads/SHA256SUMS && \
