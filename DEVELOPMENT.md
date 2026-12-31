@@ -6,7 +6,7 @@ See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).
 
 ## What the checks cover
 
-The checks run on Ubuntu alone. The website is a folder of files that is the same wherever it is made. CI looks at its pages in Chrome, and not in Firefox or Safari. The PDF files need TeX Live, so they are made on a developer's computer and are part of the repository.
+CI runs every check on Ubuntu, and the tests on a Mac too. The website is a folder of files that is the same wherever it is made. CI looks at its pages in Chrome, and not in Firefox or Safari. The PDF files need TeX Live, so they are made on a developer's computer and are part of the repository.
 
 `scripts/check_complexity.py` measures the Python code. `scripts/check_js.py` holds the JavaScript to the same limits. It reads the language itself, because Node.js brings no program that does. Code that it cannot read is a fault.
 
