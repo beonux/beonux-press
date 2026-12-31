@@ -149,7 +149,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 | Area | How Beonux builds it | What reviewers should test |
 | --- | --- | --- |
 | Read-only core | Arch, CachyOS kernel, EROFS + `dm-verity` `/usr`, Btrfs `/home` and `/var` | Active verity mount, root hash check, LUKS2 |
-| Scrolling desktop | Our own window manager on Wayland, Beonux Shell (Dusk & Porcelain), Beonux Icons, Kitty, Files | Display scaling, input feel, sleep and wake |
+| Scrolling desktop | Our own window manager on Wayland, Beonux Shell (Dusk & Porcelain), Beonux Icons, Terminal, Files | Display scaling, input feel, sleep and wake |
 | User apps | AppImages in `~/Applications`, Arch tools in Distrobox with Podman | File paths, XDG folders, container access |
 
 ## Hardware profiles and recovery

@@ -148,7 +148,7 @@ related_3_label: "Présentation presse"
 
 Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
 
-1. Ouvrez Kitty avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
+1. Ouvrez Terminal avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
 2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.
 3. Faites **Super + Alt + Espace** et comparez Dusk et Porcelaine sur le même écran.
 4. Comparez une AppImage dans `~/Applications` avec un projet Distrobox.

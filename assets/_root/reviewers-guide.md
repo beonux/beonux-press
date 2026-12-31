@@ -13,7 +13,7 @@
 
 Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Close the installer unless you plan to wipe the chosen disk.
 
-1. Open Kitty with **Super + Enter** and Files with **Super + Alt + E**.
+1. Open Terminal with **Super + Enter** and Files with **Super + Alt + E**.
 2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.
 3. Press **Super + Alt + Space** and compare Dusk and Porcelain on the same screen.
 4. Compare an AppImage in `~/Applications` with an Arch Distrobox project and check where each writes settings.

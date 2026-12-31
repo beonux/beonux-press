@@ -5,7 +5,7 @@ Beonux is a Linux desktop for people who want to change their tools while keepin
 | What you can explore | How it works | What needs testing |
 | --- | --- | --- |
 | A read-only core | Arch Linux, the CachyOS kernel, EROFS and dm-verity for `/usr`, writable Btrfs for `/home` and `/var` | Active verification, trust in the root hash and encryption on a running image |
-| A scrolling desktop | Our own window manager on Wayland, Beonux Shell derived from Dux, Dusk and Porcelain, Beonux Icons, Kitty and Files | Display scaling, input, suspend and resume on each device |
+| A scrolling desktop | Our own window manager on Wayland, Beonux Shell derived from Dux, Dusk and Porcelain, Beonux Icons, Terminal and Files | Display scaling, input, suspend and resume on each device |
 | Your own apps | AppImages in `~/Applications`, Arch tooling in a Distrobox container using Podman | App permissions, data paths and access to the shared home folder |
 
 ## Hardware and recovery

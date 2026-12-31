@@ -6,7 +6,7 @@
 
 Use the [live guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) in a virtual machine without physical disks attached. Close the installer window. Confirming installation erases the selected disk.
 
-1. Start Kitty with **Super + Enter**. Open Files with **Super + Alt + E**.
+1. Start Terminal with **Super + Enter**. Open Files with **Super + Alt + E**.
 2. Add a browser. Press **Super + Alt + Left** twice, then **Super + Alt + Right**. Check that each window kept its width.
 3. Open the control centre with **Super + Alt + Space**. Compare Dusk and Porcelain on the same display.
 4. On an installed test image, compare an AppImage with a project inside Distrobox. Record where each writes its settings.

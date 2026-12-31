@@ -5,10 +5,10 @@ version = "0.0.1"
 address = "https://cloudcdn.pro/beonux/v1/images/press/"
 
 [pictures]
-desktop-dark = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
-desktop-light = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
-search-dark = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
-search-light = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
-files-dark = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
-files-light = { taken = "test-pictures", run = 52824704711, languages = ["en", "fr"], width = 3456, height = 2160 }
+desktop-dark = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
+desktop-light = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
+search-dark = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
+search-light = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
+files-dark = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
+files-light = { taken = "test-pictures", run = 52901243040, languages = ["en", "fr"], width = 3456, height = 2160 }
 start-dark = { taken = "test-install", run = 52782015191, languages = ["en"], width = 1280, height = 800 }

@@ -149,7 +149,7 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 | Domaine | Choix technique | Points à tester |
 | --- | --- | --- |
 | Cœur fixe | Arch, noyau CachyOS, EROFS + `dm-verity` `/usr`, Btrfs `/home` et `/var` | Montage verity actif, hash racine, LUKS2 |
-| Bureau fluide | Notre gestionnaire de fenêtres sous Wayland, Beonux Shell (Dusk & Porcelaine), Beonux Icons, Kitty, Fichiers | Échelle écran, clavier, veille et reprise |
+| Bureau fluide | Notre gestionnaire de fenêtres sous Wayland, Beonux Shell (Dusk & Porcelaine), Beonux Icons, Terminal, Fichiers | Échelle écran, clavier, veille et reprise |
 | Vos apps | AppImages dans `~/Applications`, outils Arch dans Distrobox avec Podman | Chemins XDG et accès au dossier perso |
 
 ## Matériel et reprise
