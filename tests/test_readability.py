@@ -218,6 +218,20 @@ class TestReport(unittest.TestCase):
         self.assertTrue(report.is_file())
         self.assertEqual(self.run_main("--no-fail")[0], 0)
 
+    def test_a_kept_report_that_is_out_of_date_fails(self) -> None:
+        """The test used to write the report again itself, so nobody saw an old one. Pixels differ between computers, and do not count."""
+        self.write("", page(f"<p>{EASY}</p>"))
+        report = self.site.parent / "report.md"
+        self.run_main("--baseline", str(report))
+        kept = report.read_text(encoding="utf-8")
+        report.write_text(kept.replace("| n/a |", "| y=1..2 |"), encoding="utf-8")
+        self.assertEqual(self.run_main("--kept", str(report))[0], 0)
+        self.write("", page(f"<p>{EASY} One more.</p>"))
+        status, text = self.run_main("--kept", str(report))
+        self.assertEqual(status, 1)
+        self.assertIn("report.md is out of date for: /. Run: make quality", text)
+        self.assertIn("y=1..2", report.read_text(encoding="utf-8"))
+
     def test_a_site_that_was_not_built_is_reported(self) -> None:
         """The program started by itself says that there is no site."""
         done = subprocess.run([sys.executable, str(PROGRAM), "--public", str(self.site / "none")], capture_output=True, text=True)

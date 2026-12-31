@@ -137,7 +137,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Documents | Six documents, each as Markdown, LaTeX and PDF. Two are in French too | In the source |
+| Documents | Six documents for the press and a plan for outreach, each as Markdown, LaTeX and PDF. Two are in French too | In the source |
 | Press website | Every page in English and French, light and dark | In the source |
 | Press kit | ZIP files of the documents, logos and screenshots, with checksums | Made by the build |
 | Desktop pictures | The real desktop in light and dark, English and French | Taken from a test image, and again from the one of the release |

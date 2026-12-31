@@ -61,7 +61,7 @@ test: check
 		test -f public/fr/index.html && \
 		test -f public/downloads/beonux-press-kit-0.0.1.zip && \
 		test -f public/downloads/SHA256SUMS && \
-		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		python3 scripts/check-readability-and-layout.py --public public --kept docs/QUALITY-BASELINE.md && \
 		python3 scripts/check_touch.py public && \
 		python3 scripts/check_fit.py public && \
 		echo "[test] ssg media.beonux.com build, ZIP bundles, and EN/FR readability + browser gate verified."; \
@@ -72,6 +72,11 @@ test: check
 .PHONY: live-pictures
 live-pictures: site
 	@python3 tools/live_pictures.py public
+
+# Write the report on every page again, after a change of its words.
+.PHONY: quality
+quality: site
+	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 
 clean:
 	@rm -rf public
