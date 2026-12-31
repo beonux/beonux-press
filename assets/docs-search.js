@@ -191,7 +191,7 @@
     var re = /[\p{L}\p{N}]+|[^\p{L}\p{N}]+/gu, m;
     while ((m = re.exec(text))) {
       var part = m[0], t = /[\p{L}\p{N}]/u.test(part) ? stem(fold(part)) : "";
-      if (t && ex.w[t] && !stopSet[fold(part)]) node.appendChild(makeElement("mark", null, part));
+      if (t && ex.w[t] >= 0.5 && !stopSet[fold(part)]) node.appendChild(makeElement("mark", null, part));
       else node.appendChild(document.createTextNode(part));
     }
   }
@@ -214,8 +214,8 @@
     input.removeAttribute("aria-activedescendant");
     var status = makeElement("p", "find-status");
     status.setAttribute("role", "status");
-    if (!q.trim()) { close(); return; }
-    open();
+    if (!q.trim()) { show(false); return; }
+    show(true);
     if (!idx) { status.textContent = L.loading; panel.appendChild(status); return; }
     var ex = expand(q), hits = rank(ex);
     var asking = ask || /\?\s*$/.test(q) || ASK_WORDS.test(fold(q.trim())) || words(q).length >= 4;
@@ -262,7 +262,7 @@
       for (var h = 0; h < hits.length; h++) {
         var sec = idx.s[hits[h].s], item = makeElement("li");
         item.setAttribute("role", "presentation");
-        var opt = makeElement("a", "find-opt");
+        var opt = makeElement("a", "find-opt launcher-row");
         opt.id = "find-o-" + h;
         opt.href = sectionUrl(sec);
         opt.setAttribute("role", "option");
@@ -273,8 +273,10 @@
         highlight(title, sec.t, ex);
         var snip = makeElement("span", "find-snip");
         highlight(snip, snippet(sec, ex), ex);
-        opt.appendChild(title);
-        opt.appendChild(where);
+        var line = makeElement("span", "find-line");
+        line.appendChild(title);
+        line.appendChild(where);
+        opt.appendChild(line);
         opt.appendChild(snip);
         item.appendChild(opt);
         list.appendChild(item);
@@ -282,17 +284,15 @@
       }
       panel.appendChild(list);
       input.setAttribute("aria-controls", "find-list");
+      // Enter opens the best place at once, as in the launcher of Beonux.
+      move(1);
+      panel.scrollTop = 0;
     }
-    panel.appendChild(makeElement("p", "find-hint", L.hint));
   }
 
-  function open() { panel.hidden = false; input.setAttribute("aria-expanded", "true"); box.classList.add("is-open"); }
-  function close() {
-    panel.hidden = true;
-    input.setAttribute("aria-expanded", "false");
-    input.removeAttribute("aria-activedescendant");
-    box.classList.remove("is-open");
-    active = -1;
+  function show(some) {
+    panel.hidden = !some;
+    input.setAttribute("aria-expanded", String(some));
   }
   function move(d) {
     if (!options.length) return;
@@ -314,18 +314,11 @@
       var target = active > -1 ? options[active] : null;
       if (target) { e.preventDefault(); window.location.href = target.href; }
       else if (input.value.trim()) { e.preventDefault(); ask = true; render(input.value); }
-    } else if (e.key === "Escape") {
-      if (!panel.hidden) { close(); e.preventDefault(); e.stopPropagation(); }
-      else { input.value = ""; ask = false; input.blur(); }
     }
   });
-  input.addEventListener("focus", function () { if (input.value.trim()) render(input.value); });
-  box.addEventListener("focusout", function (e) {
-    if (!e.relatedTarget || !box.contains(e.relatedTarget)) close();
-  });
-  document.addEventListener("pointerdown", function (e) {
-    if (!box.contains(e.target)) close();
-  });
+  // The browser closes the launcher with Escape. A press beside it does the same.
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+  box.addEventListener("close", function () { ask = false; });
 
   window.DocsFind = {
     ask: function (q) {

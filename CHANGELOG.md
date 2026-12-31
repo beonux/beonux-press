@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Search as in Beonux: Ctrl + K, Command + K or the field at the top open the launcher, the best place is chosen, and Enter opens it. Answers still come from these pages, in your browser.
+- Use the colours and the controls of Beonux, as on beonux.com: every text reaches a contrast of 7 to 1.
+- Let more connections wait for the server of the browser tests, so that a busy computer no longer makes a page look broken.
 - List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
 - Check every link in the Markdown files and between the finished pages in `make check`.
 - Show how to check who signed the work, with the public keys in `KEYS.asc`.

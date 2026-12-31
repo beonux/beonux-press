@@ -32,6 +32,18 @@ class TestControls(unittest.TestCase):
             for ground in grounds:
                 self.assertGreaterEqual(contrast(line, ground), 3, f"{line} on {ground}")
 
+    def test_every_colour_of_text_reaches_seven_to_one(self) -> None:
+        """WCAG 1.4.6, level AAA, in each look."""
+        css = (ROOT / "styles/1-foundation.css").read_text(encoding="utf-8")
+        looks = [dict(re.findall(r"--([a-z-]+): (#[0-9A-Fa-f]{6});", part)) for part in css.split("--bg:")[1:4]]
+        grounds = re.findall(r"--bg: (#[0-9A-Fa-f]{6});", css)
+        self.assertEqual(len(grounds), 3, "light, dark, and dark by the system")
+        for ground, look in zip(grounds, looks, strict=True):
+            for name in ("ink", "ink-soft", "ink-muted", "accent"):
+                for under in (ground, look["surface"], look["surface-soft"]):
+                    self.assertGreaterEqual(contrast(look[name], under), 7, f"--{name} {look[name]} on {under}")
+            self.assertGreaterEqual(contrast(look["accent-ink"], look["accent"]), 7, "the words on the main button")
+
     def test_no_page_has_two_main_buttons(self) -> None:
         """One button at the most says what to do next."""
         pages = sorted((ROOT / "public").rglob("index.html"))
@@ -44,7 +56,7 @@ class TestControls(unittest.TestCase):
     def test_a_control_shows_a_press_and_does_not_fade_when_it_is_off(self) -> None:
         """Both states change the ground and the line, never the opacity."""
         css = (ROOT / "styles/a-controls.css").read_text(encoding="utf-8")
-        self.assertRegex(css, r":active \{ box-shadow: inset")
+        self.assertRegex(css, r":active \{ border-color: var\(--accent\)")
         self.assertRegex(css, r"button:disabled[^{]*\{ border-color: [^}]*background: none;")
         every = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "styles").glob("*.css"))
         self.assertNotRegex(every, r":disabled[^{]*\{[^}]*opacity")

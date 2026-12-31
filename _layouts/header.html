@@ -14,23 +14,10 @@
       </ul>
     </nav>
 
-    <div class="find" role="search" id="find" data-find data-replaces="ssg-search-widget"
-      data-engine="{{base_path}}assets/docs-search.js"
-      data-index="{{base_path}}assets/search-{{language}}.json"
-      data-answer="{{find_answer}}" data-answer-note="{{find_answer_note}}"
-      data-sources="{{find_sources}}" data-none="{{find_none}}" data-no-answer="{{find_no_answer}}"
-      data-count="{{find_count}}" data-hint="{{find_hint}}" data-results="{{find_results}}"
-      data-loading="{{find_loading}}">
-      <label class="visually-hidden" for="find-q">{{label_search}}</label>
-      <svg class="find-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10.5A5.5 5.5 0 1 0 16 10.5A5.5 5.5 0 1 0 5 10.5Z"/><path d="M14.6 14.6L19 19"/></svg>
-      <input id="find-q" type="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="find-panel"
-        placeholder="{{search_placeholder}}" autocomplete="off" spellcheck="false" enterkeyhint="search" />
-      <kbd class="find-key" data-kbd aria-hidden="true">Ctrl K</kbd>
-      <div class="find-panel" id="find-panel" hidden></div>
-    </div>
+    <button class="find" type="button" data-find-open aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10.5A5.5 5.5 0 1 0 16 10.5A5.5 5.5 0 1 0 5 10.5Z"/><path d="M14.6 14.6L19 19"/></svg><span>{{search_placeholder}}</span><kbd data-kbd aria-hidden="true">Ctrl K</kbd></button>
 
     <div class="masthead-tools">
-      <button class="icon-btn" type="button" id="find-toggle" aria-expanded="false" aria-controls="find">
+      <button class="icon-btn" type="button" id="find-toggle" data-find-open aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10.5A5.5 5.5 0 1 0 16 10.5A5.5 5.5 0 1 0 5 10.5Z"/><path d="M14.6 14.6L19 19"/></svg>
         <span class="visually-hidden">{{label_search}}</span>
       </button>
@@ -49,3 +36,21 @@
     </div>
   </div>
 </header>
+<dialog class="launcher" id="find" aria-label="{{label_search}}" data-find data-replaces="ssg-search-widget"
+  data-engine="{{base_path}}assets/docs-search.js"
+  data-index="{{base_path}}assets/search-{{language}}.json"
+  data-answer="{{find_answer}}" data-answer-note="{{find_answer_note}}"
+  data-sources="{{find_sources}}" data-none="{{find_none}}" data-no-answer="{{find_no_answer}}"
+  data-count="{{find_count}}" data-results="{{find_results}}" data-loading="{{find_loading}}">
+  <div class="launcher-panel">
+    <div class="launcher-top">
+      <div class="launcher-field"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10.5A5.5 5.5 0 1 0 16 10.5A5.5 5.5 0 1 0 5 10.5Z"/><path d="M14.6 14.6L19 19"/></svg>
+        <input id="find-q" type="text" role="combobox" aria-label="{{label_search}}" aria-expanded="false" aria-autocomplete="list" aria-controls="find-panel"
+          placeholder="{{search_placeholder}}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+      </div>
+      <form method="dialog"><button class="btn">{{find_close}}</button></form>
+    </div>
+    <div class="launcher-results" id="find-panel" hidden></div>
+    <p class="launcher-foot launcher-keys">{{find_hint}}</p>
+  </div>
+</dialog>

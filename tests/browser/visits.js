@@ -16,8 +16,9 @@ window.visits = (() => {
   const panel = () => one('#find-panel');
   const results = () => [...document.querySelectorAll('.find-opt')];
   const status = () => one('.find-status').textContent;
+  const launcher = () => one('dialog[data-find]');
   async function ready() {
-    field().focus();
+    one('[data-find-open]').click();
     await until(() => window.DocsFind, 'the search does not load');
   }
   function type(words) { field().value = words; field().dispatchEvent(new Event('input')); }
@@ -25,7 +26,7 @@ window.visits = (() => {
     panel().textContent = '';
     type(words);
     await wait(100);
-    await until(() => one('.find-hint') || panel().hidden, `nothing answers "${words}"`);
+    await until(() => one('.find-status') || panel().hidden, `nothing answers "${words}"`);
   }
 
   async function guide() {
@@ -58,14 +59,14 @@ window.visits = (() => {
     must(menu.getAttribute('aria-expanded') === 'false', 'the menu does not close');
     const toggle = one('#find-toggle');
     toggle.click();
-    must(document.activeElement === field(), 'the search does not take the keyboard');
-    toggle.click();
+    must(launcher().open && document.activeElement === field(), 'the search does not take the keyboard');
+    launcher().close();
     must(!key(document.body, 'a').defaultPrevented, 'a letter is taken from the page');
     must(key(document.body, '/').defaultPrevented && document.activeElement === field(), 'the slash does not open the search');
     must(!key(field(), '/').defaultPrevented, 'a slash cannot be typed');
-    field().blur();
+    launcher().close();
     must(key(document, 'k', {ctrlKey: true}).defaultPrevented && document.activeElement === field(), 'the shortcut does not open the search');
-    field().blur();
+    launcher().close();
     key(document.body, 'K', {metaKey: true});
     must(document.activeElement === field(), 'the Mac shortcut does not open the search');
     one('[data-ask]').click();
@@ -157,18 +158,20 @@ window.visits = (() => {
     must(status() === one('[data-find]').dataset.loading, 'the wait is not explained');
     await until(() => results().length > 1, 'the search finds nothing');
     must(results().every(link => new URL(link.href).origin === location.origin), 'a result leaves the site');
+    must(results()[0].getAttribute('aria-selected') === 'true', 'the best place is not chosen at once');
     key(field(), 'ArrowDown');
-    must(results()[0].getAttribute('aria-selected') === 'true', 'the down arrow does not reach the first result');
+    must(results()[1].getAttribute('aria-selected') === 'true', 'the down arrow does not reach the second result');
+    key(field(), 'ArrowUp');
     key(field(), 'ArrowUp');
     must(field().getAttribute('aria-activedescendant') === results().at(-1).id, 'the up arrow does not go round');
     results().at(-1).href = '#chosen';
     key(field(), 'Enter');
     must(location.hash === '#chosen', 'Enter does not open the chosen result');
-    const first = key(field(), 'Escape');
-    must(panel().hidden && field().value === 'windows', 'Escape does not close the results');
-    must(first.defaultPrevented, 'the browser also empties the field at the first Escape');
-    key(field(), 'Escape');
-    must(field().value === '' && document.activeElement !== field(), 'a second Escape does not leave the search');
+    one('.launcher-panel').click();
+    must(launcher().open, 'a press inside closes the launcher');
+    must(!key(field(), 'Escape').defaultPrevented, 'the browser cannot close the launcher with Escape');
+    launcher().click();
+    must(!launcher().open, 'a press beside the launcher does not close it');
   }
 
   async function searchFails() {
@@ -231,9 +234,9 @@ window.visits = (() => {
     await ready();
     await look('window');
     must(results().length === 3 && !one('.find-answer'), 'one page fills the results');
-    field().blur();
-    field().focus();
-    must(!panel().hidden, 'the results do not come back');
+    launcher().close();
+    one('[data-find-open]').click();
+    must(!panel().hidden && results().length === 3 && getSelection().toString() === 'window', 'the last search does not come back');
     await look('how to open a window window?');
     must(document.querySelectorAll('.find-cite').length > 1 && one('.find-sources').children.length, 'the answer has no sources');
     must(one('.find-answer mark'), 'the words of the question are not marked');
@@ -261,11 +264,6 @@ window.visits = (() => {
     must(panel().hidden, 'an empty search shows results');
     window.DocsFind.ask('');
     must(panel().hidden, 'an empty question opens the results');
-    await look('window');
-    one('.prose').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}));
-    must(panel().hidden, 'a tap outside does not close the results');
-    panel().dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}));
-    field().dispatchEvent(new FocusEvent('focusout', {bubbles: true, relatedTarget: panel()}));
   }
 
   async function bare() {

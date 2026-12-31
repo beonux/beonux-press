@@ -69,8 +69,8 @@
 .icon-btn:hover { background: var(--surface); }
 
 /* ---------- the search field and its results panel ---------- */
+/* It looks like a field, and opens the launcher. */
 .find {
-  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -84,62 +84,22 @@
   border-radius: var(--r);
   background: var(--bg);
   color: var(--ink-muted);
-}
-.find:focus-within { border-color: var(--accent); }
-.find:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.find-icon { width: 1.125rem; height: 1.125rem; }
-.find input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
   font: inherit;
   font-size: var(--step--1);
-  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
 }
-.find input:focus-visible { outline: none; }
-.find input::placeholder { color: var(--ink-muted); opacity: 1; }
-.find input::-webkit-search-cancel-button { display: none; }
-.find-key { flex: none; }
-.find:focus-within .find-key { visibility: hidden; }
-.find-panel {
-  position: absolute;
-  top: calc(100% + var(--space-2xs));
-  right: 0;
-  z-index: 60;
-  width: min(36rem, calc(100vw - 2 * var(--gutter)));
-  max-height: min(70vh, 40rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: var(--space-2xs);
-  border: 1px solid var(--hair);
-  border-radius: var(--space-s);
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 1rem 2.618rem -1rem rgb(0 0 0 / 0.28);
-}
-.find-panel[hidden] { display: none; }
-.find-status, .find-hint { padding: var(--space-3xs) var(--space-2xs); font-size: var(--step--1); color: var(--ink-muted); }
-.find-hint { border-top: 1px solid var(--hair); margin-top: var(--space-3xs); padding-top: var(--space-2xs); }
-.find-list { display: grid; gap: 0; }
-.find-opt {
-  display: grid;
-  gap: var(--space-3xs);
-  padding: var(--space-2xs) var(--space-s);
-  border-radius: var(--r);
-  color: var(--ink);
-  text-decoration: none;
-}
-.find-opt:hover, .find-opt[aria-selected="true"] { background: var(--surface); }
-.find-opt[aria-selected="true"] { outline: 2px solid var(--focus); outline-offset: -2px; }
-.find-title { font-weight: 600; color: var(--accent); }
+.find svg { flex: none; width: 1.125rem; height: 1.125rem; }
+.find span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.find kbd { flex: none; }
+.find-status { padding: var(--space-3xs) var(--space-2xs); font-size: var(--step--1); color: var(--ink-muted); }
+.find-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.launcher .find-opt { display: grid; gap: 2px; }
+.find-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 13px; }
+.find-title { font-weight: 600; }
 .find-where { font-size: var(--step--1); color: var(--ink-muted); }
 .find-snip { font-size: var(--step--1); color: var(--ink-soft); line-height: 1.5; }
-.find mark, .find-answer mark { background: var(--accent-soft); color: var(--on-accent-soft); border-radius: 3px; padding: 0 2px; }
+.launcher mark, .find-answer mark { background: var(--accent-soft); color: var(--on-accent-soft); border-radius: 3px; padding: 0 2px; }
 .find-answer {
   margin-bottom: var(--space-2xs);
   padding: var(--space-s) var(--space-m);

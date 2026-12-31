@@ -57,9 +57,7 @@
   @media (max-width: 30rem) { .masthead-in { column-gap: 0; padding-inline: .75rem; } .masthead-tools { gap: 0; } .brand { gap: .35rem; font-size: 1rem; } }
   .masthead-tools { margin-inline-start: auto; }
   :root:not(.no-js) #find-toggle { display: inline-flex; }
-  .find { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 var(--space-2xs); }
-  :root:not(.no-js) .find:not(.is-shown) { display: none; }
-  .find-panel { left: 0; right: 0; width: auto; }
+  .find { display: none; }
 }
 @media (max-width: 60rem) {
   .brand { margin-inline-end: auto; }
@@ -142,7 +140,7 @@ details[open] > .fold-h::after { transform: rotate(-135deg); }
     background: ButtonFace;
     color: ButtonText;
   }
-  .topic, .callout, .tabs, .code-wrap, .term, .find-panel, .pager-link, .answer-demo { border: 1px solid CanvasText; }
+  .topic, .callout, .tabs, .code-wrap, .term, .launcher-panel, .pager-link, .answer-demo { border: 1px solid CanvasText; }
   .side-list a[aria-current], .toc-list a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
   .tab-list button[aria-selected="true"], .find-opt[aria-selected="true"] { outline: 2px solid Highlight; }
   .skip-link { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }

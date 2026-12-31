@@ -1,6 +1,6 @@
 /* Progressive enhancement only. Without JavaScript the navigation is a
  * plain list, code tabs show every panel with its label, the colour scheme
- * follows the system and the search field is hidden: nothing here is
+ * follows the system and the search is hidden: nothing here is
  * required to read the docs. */
 (function () {
   "use strict";
@@ -33,21 +33,18 @@
     if (top < clear) window.scrollBy(0, top - clear);
   });
 
-  /* ---- disclosures: mobile menu and mobile search row ---- */
-  function disclosure(btn, target, cls, after) {
+  /* ---- disclosure: the menu on a phone ---- */
+  function disclosure(btn, target, cls) {
     if (!btn || !target) return;
     btn.addEventListener("click", function () {
       var on = target.classList.toggle(cls);
       btn.setAttribute("aria-expanded", on ? "true" : "false");
       syncChrome();
-      if (after) after(on);
     });
   }
   var find = document.querySelector("[data-find]");
   var findInput = find && find.querySelector("input");
-  var findToggle = document.getElementById("find-toggle");
   disclosure(document.getElementById("nav-toggle"), document.getElementById("site-nav"), "is-open");
-  disclosure(findToggle, find, "is-shown", function (on) { if (on && findInput) findInput.focus(); });
 
   /* ---- side navigation and contents fold on narrow screens ---- */
   var folds = document.querySelectorAll("details.fold");
@@ -66,7 +63,7 @@
     mid.addEventListener("change", syncFolds);
   }
 
-  /* ---- search: one field, loaded on first use ---- */
+  /* ---- search: the launcher of Beonux, loaded on first use ---- */
   var engine = null;
   var waiting = [];
   function loadEngine(then) {
@@ -79,13 +76,14 @@
     document.head.appendChild(engine);
   }
   function openFind() {
-    if (findToggle && window.getComputedStyle(findToggle).display !== "none" && !find.classList.contains("is-shown")) {
-      findToggle.click();
-    }
+    loadEngine();
+    if (!find.open) find.showModal();
     findInput.focus();
+    findInput.select();
   }
   if (find && findInput) {
-    findInput.addEventListener("focus", function () { loadEngine(); }, { once: true });
+    var openers = document.querySelectorAll("[data-find-open]");
+    for (var o = 0; o < openers.length; o++) openers[o].addEventListener("click", openFind);
     var isMac = /Mac|iPhone|iPad/.test(navigator.platform || "");
     var keys = document.querySelectorAll("[data-kbd]");
     for (var k = 0; k < keys.length; k++) if (isMac) keys[k].textContent = "\u2318 K";
