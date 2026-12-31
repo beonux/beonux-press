@@ -2,4 +2,4 @@
 
 - **Issues:** https://github.com/beonux/beonux-press/issues
 - **Security vulnerabilities:** https://github.com/beonux/beonux-press/security/advisories/new
-- **Diagnostics:** Run `python3 scripts/observability.py --json` (or `beonux-ctl`/`beonux-upgrade status --json`) and attach the output.
+- **Diagnostics:** Run `python3 scripts/observability.py --json` and attach the output.

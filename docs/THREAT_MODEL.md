@@ -42,7 +42,7 @@ to one exact version by its commit.
 | A file of the press kit is exchanged | A list beside the downloads holds the checksum of each bundle and each PDF file | `scripts/package-media-kit.py` |
 | A file in the kit writes outside of the folder where it is opened | The program writes every name itself, and takes none from outside | `scripts/package-media-kit.py` |
 | A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum, and their number may only get smaller | `docs/DEPENDENCIES.md` |
-| Someone changes our work under our name | Every commit is signed, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
+| Someone changes our work under our name | The owner signs what enters a release branch, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
 | A job of GitHub does more than it has to | Each job names its rights, and reads only unless it says why | `.github/workflows/` |
 | The files of a release are not those of the source | They are made twice from the packed source and compared, and GitHub signs who built them | `scripts/release.py` |
 | A broken file stops our programs | Fuzzers try random input, and each input that once failed runs in the tests | `fuzz/` |

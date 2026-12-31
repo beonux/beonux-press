@@ -25,7 +25,7 @@ It reads every documentation page in every locale and writes:
 * `related_N_href` / `related_N_label` front matter in each page: the three
   pages whose vocabulary is closest, by TF-IDF cosine.
 
-Standard library only; Python 3.11 or newer.
+Standard library only; Python 3.12 or newer.
 """
 
 from __future__ import annotations

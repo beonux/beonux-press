@@ -74,7 +74,7 @@ You can also read [the fact sheet](fact-sheet/beonux-v0.0.1-fact-sheet.md) and [
 To read the kit, a browser is enough. To build it:
 
 - Git and Make
-- Python 3.11 or newer, with its standard library only
+- Python 3.12 or newer, with its standard library only
 - [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
 - Google Chrome or Chromium, for the checks that open every page
 - TeX Live, only to make the PDF files again

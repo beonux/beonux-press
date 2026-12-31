@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.0.1] - 2026-12-20
+## [0.0.1] - unreleased
 
 ### Highlights
 
@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Show one row of windows through both computers of the opening. The display goes on where the laptop cuts a window, the row moves until the film stands whole, and a new window opens beside it.
 - Stand every page on a plain ground. The picture behind them had no maker whom we know.
 - Put the wallpaper Peak on the covers of the documents, with words that reach 7 to 1.

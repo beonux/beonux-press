@@ -96,3 +96,7 @@ sbom:
 .PHONY: release
 release:
 	@python3 scripts/release.py try
+
+.PHONY: licences
+licences:
+	@reuse lint --quiet

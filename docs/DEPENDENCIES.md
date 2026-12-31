@@ -19,6 +19,7 @@ The lock files hold 140 packages. `dependency-baseline.json` keeps that number a
 | --- | --- |
 | ssg | Builds the pages. Our own generator, from crates.io. |
 | ruff | Checks the style and complexity of the Python code. Needs no other package. |
+| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
 | Google Chrome or Chromium | Opens the finished pages for the checks of layout, touch and contrast. |
 | Node.js and npm | Run the publishing tool of `tools/`. |
 | fontTools | Cuts the fonts down to the letters in use. Only when a font changes. |
