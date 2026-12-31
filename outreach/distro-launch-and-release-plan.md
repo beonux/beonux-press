@@ -8,7 +8,7 @@
 - [ ] Test Live USB boot + install on bare metal (AMD `znver4` desktop + an Intel Mac).
 
 ### Phase 2: Cloudflare, Email & Press
-- [ ] Deploy `beonux.github.io` (`beonux.com`) and `beonux-wiki` (`wiki.beonux.com`) to Cloudflare.
+- [ ] Deploy `beonux.github.io` (`beonux.com`) and `beonux-wiki` (`docs.beonux.com`) to Cloudflare.
 - [ ] Configure Cloudflare Email Routing (`contact@beonux.com`, `security@beonux.com`, `press@beonux.com`, `hello@beonux.com`, `support@beonux.com` → Gmail) + Gmail "Send mail as" SMTP.
 - [ ] Verify Google Search Console, Bing Webmaster Tools, and `sitemap.xml` indexing.
 - [ ] Send the Reviewer's Guide + download link to early Linux YouTubers and press.

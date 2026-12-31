@@ -72,7 +72,7 @@ class TestVisits(unittest.TestCase):
         write(public / "assets/docs-search.ce45125d.js", "short")
         write(
             public / "index.html",
-            '<script src="/main.2b37cb6f.js" integrity="sha384-x"></script><link hreflang="fr" href="https://wiki.beonux.com/fr/">',
+            '<script src="/main.2b37cb6f.js" integrity="sha384-x"></script><link hreflang="fr" href="https://docs.beonux.com/fr/">',
         )
         gate.readable_copy(public, copy)
         self.assertEqual((copy / "main.2b37cb6f.js").read_text(), (ROOT / "_layouts/main.js").read_text())

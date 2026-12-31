@@ -62,8 +62,8 @@ class TestCounting(unittest.TestCase):
         """A version, an address or a lone mark does not end or make a sentence."""
         self.assertEqual(readability.split_sentences(" \n "), [])
         self.assertEqual(
-            readability.split_sentences("Use 0.0.1 now.  See wiki.beonux.com! ... Is it\nup?"),
-            ["Use 0.0.1 now.", "See wiki.beonux.com!", "Is it up?"],
+            readability.split_sentences("Use 0.0.1 now.  See docs.beonux.com! ... Is it\nup?"),
+            ["Use 0.0.1 now.", "See docs.beonux.com!", "Is it up?"],
         )
         self.assertEqual(
             readability.extract_words("A well-known cat's déjà vu, 2 times."), ["A", "well-known", "cat's", "déjà", "vu", "2", "times"]
