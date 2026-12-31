@@ -128,10 +128,10 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/reviewers-guide/beo
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/faq/"
-related_1_label: "Press FAQ"
-related_2_href: "/press-release/"
-related_2_label: "Press release"
+related_1_href: "/press-release/"
+related_1_label: "Press release"
+related_2_href: "/faq/"
+related_2_label: "Press FAQ"
 related_3_href: "/fact-sheet/"
 related_3_label: "Fact sheet"
 ---
@@ -147,7 +147,7 @@ related_3_label: "Fact sheet"
 
 ## Hands-on test route
 
-Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Close the installer unless you plan to wipe the chosen disk.
+Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Sign in with the password `beonux`, then choose a new one. Your disk stays as it is until you install, and installing erases all of it.
 
 1. Open Terminal with **Super + Enter** and Files with **Super + Alt + E**.
 2. Add a browser, press **Super + Alt + Left** twice, then **Super + Alt + Right**. Each window should keep its width.

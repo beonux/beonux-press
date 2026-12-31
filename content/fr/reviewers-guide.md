@@ -147,7 +147,7 @@ related_3_label: "Présentation presse"
 
 ## Parcours pratique
 
-Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur un PC de test. Fermez l'installateur si vous ne voulez pas effacer le disque.
+Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur un PC de test. Ouvrez la session avec le mot de passe `beonux`, puis choisissez-en un nouveau. Votre disque reste tel quel jusqu’à l’installation, qui l’efface en entier.
 
 1. Ouvrez Terminal avec **Super + Entrée** et Fichiers avec **Super + Alt + E**.
 2. Ajoutez un navigateur, faites **Super + Alt + Gauche** deux fois, puis **Super + Alt + Droite**. Chaque fenêtre doit garder sa largeur.

@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/leadership/"
 related_1_label: "Who makes Beonux"
-related_2_href: "/faq/"
-related_2_label: "Press FAQ"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer's guide"
+related_3_href: "/faq/"
+related_3_label: "Press FAQ"
 ---
 
 ## Status and formats

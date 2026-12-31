@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
-related_2_href: "/press-release/"
-related_2_label: "Press release"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer's guide"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer's guide"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
