@@ -40,7 +40,7 @@ Always use the **plain b mark** with zero circle, badge, or drop shadow around i
 | Dusk | `#0D0D18` | Primary dark canvas and light-mode ink |
 | Porcelain | `#F3F4F8` | Primary light canvas and dark-mode ink |
 | Periwinkle | `#ACB2FF` | Dark-mode accent |
-| Indigo | `#4349C8` | Light-mode accent |
+| Indigo | `#3E429A` | Light-mode accent |
 
 ## Beonux Sans
 

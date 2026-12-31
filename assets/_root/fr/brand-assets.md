@@ -40,7 +40,7 @@ Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez un
 | Dusk | `#0D0D18` | Fond sombre et encre claire |
 | Porcelaine | `#F3F4F8` | Fond clair et encre sombre |
 | Periwinkle | `#ACB2FF` | Accent mode sombre |
-| Indigo | `#4349C8` | Accent mode clair |
+| Indigo | `#3E429A` | Accent mode clair |
 
 ## Beonux Sans
 

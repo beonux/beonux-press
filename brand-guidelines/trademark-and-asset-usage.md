@@ -15,7 +15,7 @@
 | **Dusk** | `#0D0D18` | Dark surface and light-mode ink |
 | **Porcelain** | `#F3F4F8` | Light surface and dark-mode ink |
 | **Periwinkle** | `#ACB2FF` | Dark-mode accent |
-| **Indigo** | `#4349C8` | Light-mode accent |
+| **Indigo** | `#3E429A` | Light-mode accent |
 
 ## Typography
 
