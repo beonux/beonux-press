@@ -355,8 +355,8 @@ def llms(pages, site: dict) -> tuple[str, str]:
     return "\n".join(out), "\n".join(full)
 
 
-def main() -> int:
-    check = "--check" in sys.argv
+def every_file() -> dict[Path, str]:
+    """What has to stand in the repository, for each language and for programs that read text."""
     cfg = tomllib.loads((THEME / "ssg.toml").read_text(encoding="utf-8"))
     i18n = cfg.get("i18n", {})
     default = i18n.get("default_locale", "en")
@@ -371,15 +371,23 @@ def main() -> int:
     full_index, full_text = llms(default_pages, cfg)
     files[ROOT / "llms.txt"] = full_index
     files[ROOT / "llms-full.txt"] = full_text
+    return files
 
-    stale = []
-    for path, text in files.items():
-        current = path.read_text(encoding="utf-8") if path.is_file() else None
-        if current != text:
-            stale.append(path)
-            if not check:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text, encoding="utf-8")
+
+def write(files: dict[Path, str], stale: list[Path]) -> None:
+    """Bring the files up to date that are not."""
+    for path in stale:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(files[path], encoding="utf-8")
+
+
+def main() -> int:
+    """Write the search and its copies, or only compare them."""
+    check = "--check" in sys.argv
+    files = every_file()
+    stale = [path for path, text in files.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]
+    if not check:
+        write(files, stale)
     for path in sorted(p for p in files if p.suffix == ".json"):
         raw = files[path].encode()
         print(f"{path.relative_to(THEME)}: {len(raw) / 1024:.1f} KB, {len(gzip.compress(raw, 9)) / 1024:.1f} KB gzipped")

@@ -2,8 +2,7 @@
 
 ## Scope and Trust Boundaries
 
-This document defines the STRIDE threat model for `beonux/beonux-press`.
-Primary security risks in scope: Zip-slip path traversal in media bundles, tampered press artefacts, and inconsistent release metadata.
+Journalists take texts, pictures and numbers from here and print them. So a wrong fact and an exchanged file are the greatest dangers.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 48, "rankSpacing": 76}}}%%
@@ -33,16 +32,24 @@ line is a check from outside.
 **Terms & units:** CI: continuous integration, the checks GitHub runs. Pinned: fixed
 to one exact version by its commit.
 
-## STRIDE Analysis and Control Traceability
+## What could go wrong, and what stops it
 
-| Category | Threat Scenario | Mitigation Control | Verification Evidence |
-| :--- | :--- | :--- | :--- |
-| **Spoofing** | Forged upstream commits, tags, or CI actions | 40-char SHA-pinned workflows, GPG-signed commits (`-s -S`), explicit `permissions` | `scripts/observability.py`, `tests/test_quality_assurance.py` |
-| **Tampering** | Corrupted artifacts, path traversal, or silent drift | SHA-256 verification, SPDX 2.3 SBOM, REUSE 3.3 metadata, strict relative path validation | `scripts/sbom.py`, `scripts/i18n_catalog.py` (`validate_sha256_manifest`) and its tests |
-| **Repudiation** | Unattributed changes or unverifiable build state | Signed git history, deterministic `beonux.telemetry.v1` JSON snapshots | `make telemetry`, `git log --show-signature` |
-| **Information Disclosure** | Secret leaks, unintended network exposure, active SVG/XSS | Zero listening ports, least-privilege workflow tokens, inert asset validation | CodeQL, `permissions` in each workflow |
-| **Denial of Service** | Malformed inputs crashing parsers or exhausting resources | Bounded parsing, ClusterFuzzLite continuous fuzzing, benchmark regression suites | `fuzz/`, `.github/workflows/cflite-*.yml`, `make bench` |
-| **Elevation of Privilege** | Unsafe shell expansion, unsafe memory, or broken rollback | `shellcheck` 0 warnings, `#![forbid(unsafe_code)]` (Rust), atomic A/B rollback | `make test` |
+| What could happen | What stops it | Where to see it |
+| :--- | :--- | :--- |
+| A page runs a script that we did not write | The page allows scripts from its own address only, and none inside the page | `_layouts/base.html`, the line `Content-Security-Policy` |
+| A search word is taken for code | No script of ours writes HTML from text, so it stays text | The scripts hold no `innerHTML` |
+| A link leads somewhere else than it says, or nowhere | Every link between our own pages is followed after each build. Addresses outside are not asked for | `scripts/check_page_links.py` |
+| A file of the press kit is exchanged | A list beside the downloads holds the checksum of each bundle and each PDF file | `scripts/package-media-kit.py` |
+| A file in the kit writes outside of the folder where it is opened | The program writes every name itself, and takes none from outside | `scripts/package-media-kit.py` |
+| A tool of the build is replaced | Each action and each package is fixed to a commit or a checksum, and their number may only get smaller | `docs/DEPENDENCIES.md` |
+| Someone changes our work under our name | Every commit is signed, and the public keys are in the repository | [Check who signed it](VERIFYING.md) |
+| A job of GitHub does more than it has to | Each job names its rights, and reads only unless it says why | `.github/workflows/` |
+| The files of a release are not those of the source | They are made twice from the packed source and compared, and GitHub signs who built them | `scripts/release.py` |
+| A broken file stops our programs | Fuzzers try random input, and each input that once failed runs in the tests | `fuzz/` |
+
+## What this does not cover
+
+Cloudflare delivers the pages. Somebody who gets into that account can change what readers see, and the source would not show it. We have not asked anybody from outside to test this repository.
 
 ## Vulnerability Disclosure
 

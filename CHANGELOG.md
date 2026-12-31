@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+### Highlights
+
+* **Everything to write about Beonux**: the press release, the facts and a guide for reviewers, in English and French.
+* **Ready to print**: each document is also a PDF file on A4.
+
+### Changes
+
 - Show one row of windows through both computers of the opening. The display goes on where the laptop cuts a window, the row moves until the film stands whole, and a new window opens beside it.
 - Stand every page on a plain ground. The picture behind them had no maker whom we know.
 - Put the wallpaper Peak on the covers of the documents, with words that reach 7 to 1.
