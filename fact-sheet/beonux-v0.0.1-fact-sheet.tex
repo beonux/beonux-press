@@ -28,7 +28,7 @@ Your own apps & AppImages in \beonuxcode{\textasciitilde{}/Applications}, Arch t
 The two featured profiles are x86-64-v3 for compatible Intel and AMD machines and znver4 for AMD Zen 4 and 5. A v4 profile also exists. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
 
 \section{Privacy and security}
-OpenSSH prefers the hybrid \beonuxcode{mlkem768x25519-sha256} exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The assistant is off until you set it up, and its model runs on your own computer. Inspect outbound traffic separately.
+Key parts of Beonux are written in Rust, a language that prevents many memory errors. OpenSSH prefers the hybrid \beonuxcode{mlkem768x25519-sha256} exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The assistant is off until you set it up, and its model runs on your own computer. Inspect outbound traffic separately.
 
 \href{https://github.com/beonux/beonux-core/blob/feat/v0.0.1/docs/RELEASE-CHECKS.md}{Release checks and methodology} \beonuxdot{} \beonuxkey{Review guide}
 
