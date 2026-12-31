@@ -6,12 +6,24 @@ Nothing on this list reaches a reader, or a computer that runs Beonux. It helps 
 
 ## Packages
 
-The lock files hold 140 packages. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
+The lock files hold 152 packages. `dependency-baseline.json` keeps that number and `make check` holds it. It may only get smaller, and a new package needs the owner's yes by name.
 
 | Package | Where it is fixed | Why it is here |
 | --- | --- | --- |
 | `wrangler` | `tools/package-lock.json` | Publishes on Cloudflare. Cloudflare may change the interface behind it, so our own tool would break. Approved by the owner on 29 December 2026. |
 | `ruff` | `.github/ruff.txt` | Checks our Python code in CI. Approved by the owner on 28 December 2026. |
+| `reuse` | `.github/reuse.txt` | Checks in CI that every file names its licence. Approved by the owner by name; the list with its checksums on 31 December 2026. |
+| `chardet` | `.github/reuse.txt` | Tells `reuse` in which letters a file is written. Approved by the owner by name. |
+| `attrs` | `.github/reuse.txt` | Holds the settings of `reuse`. |
+| `boolean.py` | `.github/reuse.txt` | Reads “and” and “or” in the name of a licence, for `license-expression`. |
+| `charset-normalizer` | `.github/reuse.txt` | `reuse` can use it in place of `chardet`; fixed so that no other version comes in. |
+| `click` | `.github/reuse.txt` | Reads the options of `reuse`. |
+| `jinja2` | `.github/reuse.txt` | Writes the reports of `reuse`. |
+| `license-expression` | `.github/reuse.txt` | Reads names such as `MIT OR Apache-2.0`. |
+| `markupsafe` | `.github/reuse.txt` | Needed by `jinja2`. |
+| `python-debian` | `.github/reuse.txt` | Reads the older form of a licence list. |
+| `python-magic` | `.github/reuse.txt` | Tells text from pictures. |
+| `tomlkit` | `.github/reuse.txt` | Reads `REUSE.toml`. |
 
 ## Programs
 
@@ -19,7 +31,7 @@ The lock files hold 140 packages. `dependency-baseline.json` keeps that number a
 | --- | --- |
 | ssg | Builds the pages. Our own generator, from crates.io. |
 | ruff | Checks the style and complexity of the Python code. Needs no other package. |
-| reuse, chardet | Check in CI that every file names its licence. Approved by the owner by name. |
+| poppler-utils | Reads the PDF files in the tests: paper, pages and words. From Ubuntu, in CI. Approved by the owner on 31 December 2026. |
 | Google Chrome or Chromium | Opens the finished pages for the checks of layout, touch and contrast. |
 | Node.js and npm | Run the publishing tool of `tools/`. |
 | fontTools | Cuts the fonts down to the letters in use. Only when a font changes. |

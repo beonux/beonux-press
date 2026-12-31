@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer's guide"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_2_href: "/press-release/"
+related_2_label: "Press release"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer's guide"
 ---
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
@@ -160,7 +160,7 @@ Yes. Beonux keeps the previous version beside the new one, and you can return to
 
 There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
 
-You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The installer and System Settings are in English only.
+You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The system speaks English and French, and no other language yet.
 
 ## Does Beonux phone home?
 

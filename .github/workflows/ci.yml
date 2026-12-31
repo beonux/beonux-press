@@ -24,6 +24,10 @@ jobs:
           persist-credentials: false
       - name: Install the site generator, which the page checks need
         run: cargo install --locked --version 0.0.77 ssg
+      - name: Install what reads the PDF files, so that no test of them is left out
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Check README structure and links
         run: python3 scripts/check-readme.py
       - name: Verify CLS, Markdown, TeX, and PDF parity + unit tests
@@ -68,6 +72,16 @@ jobs:
       - name: Fail when a step is clearly slower than before
         run: python3 scripts/bench.py since HEAD^
 
+  packages:
+    name: No package has a known fault
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: npm audit --prefix tools
+
   licences:
     name: Every file names its licence
     runs-on: ubuntu-24.04
@@ -76,6 +90,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: pipx install reuse==6.3.0
-      - run: pipx inject reuse chardet==7.8.0
-      - run: make licences
+      - run: python3 -m venv "$RUNNER_TEMP/licences"
+      - run: '"$RUNNER_TEMP/licences/bin/pip" install --quiet --require-hashes --no-deps --only-binary :all: -r .github/reuse.txt'
+      - run: PATH="$RUNNER_TEMP/licences/bin:$PATH" make licences

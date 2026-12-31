@@ -331,7 +331,7 @@ def write_baseline_markdown(rows: list[dict], out_path: Path) -> None:
     """Write the measured pages as a table that people can read."""
     failing = [r for r in rows if r["failures"]]
     lines = [
-        "# Beonux Wiki · Readability & Layout Baseline",
+        "# Beonux Press · Readability & Layout Baseline",
         "",
         f"Measured **{len(rows)}** built pages ({sum(1 for r in rows if r['lang'] == 'en')} EN, {sum(1 for r in rows if r['lang'] == 'fr')} FR). "
         f"Failing pages: **{len(failing)}**.",

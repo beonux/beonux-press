@@ -75,7 +75,7 @@ To read the kit, a browser is enough. To build it:
 
 - Git and Make
 - Python 3.12 or newer, with its standard library only
-- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
+- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked --version 0.0.77`)
 - Google Chrome or Chromium, for the checks that open every page
 - TeX Live, only to make the PDF files again
 
@@ -137,10 +137,10 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Documents | Seven documents, each as Markdown, LaTeX and PDF | In the source |
+| Documents | Six documents, each as Markdown, LaTeX and PDF. Two are in French too | In the source |
 | Press website | Every page in English and French, light and dark | In the source |
 | Press kit | ZIP files of the documents, logos and screenshots, with checksums | Made by the build |
-| Desktop pictures | The Beonux Shell in light and dark | Recorded before Beonux had its own window manager |
+| Desktop pictures | The real desktop in light and dark, English and French | Taken from a test image, and again from the one of the release |
 | Publication | media.beonux.com | Waits for the signed image |
 
 ---

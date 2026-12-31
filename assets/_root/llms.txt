@@ -28,4 +28,4 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 
 ## Optional
 
-- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file
+- [llms-full.txt](llms-full.txt): every page of the press room in reading order, in one file

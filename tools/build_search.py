@@ -348,7 +348,7 @@ def llms(pages, site: dict) -> tuple[str, str]:
         for path, meta in items:
             out.append(f"- [{meta['headline']}]({path.stem}.md): {meta.get('lead', '')}")
         out.append("")
-    out += ["## Optional", "", "- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file", ""]
+    out += ["## Optional", "", "- [llms-full.txt](llms-full.txt): every page of the press room in reading order, in one file", ""]
     full = [f"# {site['site_name']}", "", f"> {site['site_description']}", ""]
     for _path, meta, _h, body in pages:
         full.append(markdown_copy(meta, body))
