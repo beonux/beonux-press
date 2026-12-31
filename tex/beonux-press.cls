@@ -220,8 +220,9 @@
   \par\vspace{-2pt}%
 }
 % A colour chip before the name of a colour in a table.
+%% The middle of the sample stands at half the height of a capital letter.
 \newcommand{\beonuxswatch}[1]{%
-  \tikz[baseline=(s.base)]{%
+  \tikz[baseline={([yshift=-0.36em]s.center)}]{%
     \node[fill=#1, draw=beonuxHair, rounded corners=3pt, minimum width=12pt, minimum height=9pt, inner sep=0pt] (s) {};%
   }\hspace{5pt}%
 }
