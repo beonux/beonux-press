@@ -6,7 +6,7 @@ Votre liste, votre photo et son dossier, côte à côte. Aucune fenêtre n’en 
 
 L’écran est plein ? Faites défiler jusqu’à la suivante.
 
-## Quelques lettres. Le voilà.
+## Quelques lettres. La voilà.
 
 Ne fouillez plus dans les menus. Tapez le début du nom d’une app, puis Entrée. Elle s’ouvre.
 

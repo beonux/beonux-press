@@ -167,7 +167,7 @@ Vous les voulez toutes ? Prenez les [images en un seul fichier](/downloads/beonu
 
 <div class="press-grid">
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six fonds d’écran, moitié en sombre et moitié en clair : ballon, sommet, lumière dorée, barque, ponton et paon" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six fonds d’écran, moitié en sombre et moitié en clair : montgolfière, sommet, lumière dorée, barque, ponton et paon" width="1280" height="800" />
   </div>
 </div>
 

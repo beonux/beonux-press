@@ -30,7 +30,7 @@ Vous les voulez toutes ? Prenez les [images en un seul fichier](/downloads/beonu
 ## Fonds d’écran
 
   
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six fonds d’écran, moitié en sombre et moitié en clair : ballon, sommet, lumière dorée, barque, ponton et paon" width="1280" height="800" />
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/wallpapers-0.0.1.jpg" alt="Six fonds d’écran, moitié en sombre et moitié en clair : montgolfière, sommet, lumière dorée, barque, ponton et paon" width="1280" height="800" />
   
 
 Beonux offre six images, chacune en sombre et en clair. Elles sont libres pour tout usage, sans nous demander. La [page des fonds d’écran](https://github.com/beonux/beonux-wallpapers) contient chaque fichier en taille réelle et nomme chaque photographe.

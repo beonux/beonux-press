@@ -142,7 +142,7 @@ related_3_label: "Tous les fichiers (ZIP/PDF)"
 ## Le plan, écran par écran
 
 1. **Tout le week-end. Au même endroit.** Une liste, une photo et son dossier, côte à côte.
-2. **Quelques lettres. Le voilà.** Le lanceur trouve une app par son nom.
+2. **Quelques lettres. La voilà.** Le lanceur trouve une app par son nom.
 3. **Clair le jour. Sombre la nuit.** Les trois mêmes fenêtres, en clair.
 4. **Aucun compte. Juste vous.** Un dossier de photos sur votre disque.
 5. **Essayez-le sur votre ordinateur.** Beonux sur un portable et un grand écran.
