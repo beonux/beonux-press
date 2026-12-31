@@ -84,7 +84,6 @@
   --warn-soft: #fbf1dc;
   --warn-ink: #6b4500;
   --nav-glass: rgb(242 236 227 / 0.86);
-  --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp');
   /* Code listings: crisp porcelain panel in light, Dusk card in dark. */
   --code-bg: #fbf8f3;
   --code-ink: #2a2320;
@@ -121,7 +120,6 @@
   --warn-soft: #2e2410;
   --warn-ink: #ffd27a;
   --nav-glass: rgb(13 13 24 / 0.86);
-  --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');
   --code-bg: #16172a;
   --code-ink: #f1f0f8;
   --code-muted: #b4b4ce;
@@ -158,7 +156,6 @@
     --warn-soft: #2e2410;
     --warn-ink: #ffd27a;
     --nav-glass: rgb(13 13 24 / 0.86);
-    --beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');
     --code-bg: #16172a;
     --code-ink: #f1f0f8;
     --code-muted: #b4b4ce;
@@ -173,23 +170,6 @@
     --m-delete: #ffb3b3;
     color-scheme: dark;
   }
-}
-
-/* Subtle Beonux Dusk & Porcelain wallpaper backdrop on every wiki page */
-body {
-  position: relative;
-  isolation: isolate;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--beonux-wall);
-  background-size: cover;
-  background-position: center;
-  opacity: 0.08;
-  pointer-events: none;
 }
 
 :root {

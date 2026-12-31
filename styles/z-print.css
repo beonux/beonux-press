@@ -16,7 +16,6 @@
     .topic-icon, .facts svg, .tasks svg, .press-links svg, .btn, .chip, main form, main button, main input) { display: none !important; }
 
   html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; font-size: 10pt !important; line-height: 1.5 !important; color: #000; }
-  body::before, body::after { content: none !important; }
   main, main :is(article, section, .lu-wide, .hero-in, .doc-shell, .doc-main, .prose, .split-copy, .split) { display: block !important; width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; container-type: normal !important; overflow: visible !important; text-align: start !important; justify-items: normal !important; }
   main .band:is(.band, #paper) { margin-top: 16.2pt !important; padding-top: 10pt !important; border-top: var(--rule) !important; }
 

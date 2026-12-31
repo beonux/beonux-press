@@ -287,9 +287,9 @@ window.visits = (() => {
     must(!one('.ap-lang') && !window.DocsFind, 'this page is not empty');
   }
 
-  // Move the rows of the opening on to the moment when the film's window is in view.
-  const toTheFilm = stage => stage.getAnimations({subtree: true}).forEach(motion => {
-    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = 14000;
+  // Move the row of the opening on to a moment. After five seconds the film stands whole on the display.
+  const goTo = (stage, moment) => stage.getAnimations({subtree: true}).forEach(motion => {
+    if (motion.effect.getTiming().iterations === Infinity) motion.currentTime = moment;
   });
 
   async function opening() {
@@ -297,9 +297,15 @@ window.visits = (() => {
     const button = one('.motion-toggle', stage);
     stage.scrollIntoView({behavior: 'instant', block: 'center'});
     await until(() => stage.classList.contains('moving') && !stage.classList.contains('paused'), 'the opening does not move');
-    must(!window.playing, 'the film starts before its window is in view');
-    toTheFilm(stage);
+    must(!window.playing, 'the film starts before it stands whole on the display');
+    goTo(stage, 5000);
     await until(() => window.playing, 'the film does not play in its window');
+    const [display, laptop] = stage.querySelectorAll('video');
+    must(!display.paused && laptop.paused, 'the film plays on a screen where nobody sees it');
+    display.currentTime = 5;
+    goTo(stage, 12800);
+    await until(() => !laptop.paused, 'the film does not come back to the laptop');
+    must(laptop.currentTime === 5, 'the film starts again on the laptop');
     button.click();
     must(stage.classList.contains('paused') && !window.playing, 'the pause button does not pause');
     button.click();
@@ -311,7 +317,7 @@ window.visits = (() => {
   async function noFilm() {
     one('[data-stage]').scrollIntoView({behavior: 'instant', block: 'center'});
     await until(() => !one('[data-stage]').classList.contains('paused'), 'the opening does not move');
-    toTheFilm(one('[data-stage]'));
+    goTo(one('[data-stage]'), 5000);
     await until(() => window.refused, 'the film was never asked to play');
     must(one('[data-stage]').classList.contains('moving'), 'a refused film breaks the page');
   }

@@ -56,8 +56,11 @@ PRELUDES = {
     "mac": "Object.defineProperty(navigator, 'platform', {value: 'MacIntel'});",
     "linux": "Object.defineProperty(navigator, 'platform', {value: 'Linux x86_64'});",
     "noplatform": "Object.defineProperty(navigator, 'platform', {value: ''});",
-    "player": "HTMLMediaElement.prototype.play = async () => { window.playing = true; };"
-    " HTMLMediaElement.prototype.pause = () => { window.playing = false; };",
+    # The opening has two films, one on each screen: "playing" is true while one of them plays.
+    "player": "const films = new Set(); Object.defineProperty(window, 'playing', {get: () => films.size > 0});"
+    " HTMLMediaElement.prototype.play = async function () { films.add(this); };"
+    " HTMLMediaElement.prototype.pause = function () { films.delete(this); };"
+    " Object.defineProperty(HTMLMediaElement.prototype, 'paused', {get() { return !films.has(this); }});",
     "saved": "localStorage.setItem('docs-theme', 'dark');",
     "nostorage": "Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocked'); }});",
     "slow": "const get = window.fetch; window.fetch = async (...all) => { await new Promise(done => setTimeout(done, 400)); return get(...all); };",

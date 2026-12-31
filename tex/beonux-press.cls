@@ -293,7 +293,7 @@
       \begin{scope}
         \clip (current page.north west) rectangle ([yshift=-70.1mm]current page.north east);
         \node[anchor=north, inner sep=0pt] at (current page.north) {%
-          \includegraphics[width=1.02\paperwidth]{\beonux@assetDir/wallpaper-dark.jpg}};
+          \includegraphics[width=1.4\paperwidth]{\beonux@assetDir/cover-peak.jpg}};
         \fill[beonuxDusk, fill opacity=0.45] (current page.north west) rectangle ([yshift=-70.1mm]current page.north east);
       \end{scope}
       \node[anchor=north west, inner sep=0pt] at ([xshift=27.5mm, yshift=-12mm]current page.north west) {%
@@ -320,13 +320,14 @@
 }
 \newcommand{\beonux@cover}{%
   \thispagestyle{empty}%
-    % Full-bleed Dusk fold wallpaper cover (Beonux Build Workbook style)
+    % The wallpaper Peak on the whole page, in its own proportions: the words stand on the dark sky
     \begin{tikzpicture}[remember picture, overlay]
-      \node[anchor=center, inner sep=0pt] at (current page.center) {%
-        \includegraphics[width=\paperwidth, height=\paperheight]{\beonux@assetDir/wallpaper-dark.jpg}%
+      \clip (current page.south west) rectangle (current page.north east);
+      \node[anchor=north, inner sep=0pt] at (current page.north) {%
+        \includegraphics[height=1.236\paperheight]{\beonux@assetDir/cover-peak.jpg}%
       };
       % Subtle dark legibility veil over left/lower area
-      \fill[beonuxDusk, fill opacity=0.22] (current page.south west) rectangle (current page.north east);
+      \fill[beonuxDusk, fill opacity=0.26] (current page.south west) rectangle (current page.north east);
       % Top-left canonical plain white b mark (no circle)
       \node[anchor=north west, inner sep=0pt] at ([xshift=22mm, yshift=-20mm]current page.north west) {%
         \includegraphics[height=14mm]{\beonux@assetDir/beonux-symbol-white.png}%
@@ -341,11 +342,11 @@
         {Version \beonux@docVersion\ifx\beonux@docDate\@empty\else\ \beonuxdot{} \beonux@docDate\fi\ \beonuxdot{} Beonux Press};
     \end{tikzpicture}%
     \null\par\vspace*{0.27\textheight}%
-    {\fontsize{9}{11}\selectfont\bfseries\color{beonuxPeriwinkle}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxIndigo]{\beonux@docBadge}\par}
+    {\fontsize{9}{11}\selectfont\bfseries\color{white}\MakeUppercase{\beonux@docKicker}\hspace{8pt}\beonuxpill[beonuxIndigo]{\beonux@docBadge}\par}
     \vspace{10pt}
     {\fontsize{38}{43}\selectfont\beonuxcoverface\color{white}\raggedright\beonux@docTitle\par}
     \vspace{12pt}
-    {\fontsize{13.5}{19}\selectfont\color{beonuxCoverSub}\raggedright\beonux@docSubtitle\par}
+    {\fontsize{13.5}{19}\selectfont\color{white}\raggedright\beonux@docSubtitle\par}
   \clearpage
 }
 \newcommand{\makebeonuxcover}{\ifbeonux@landscape\beonux@cover\else\beonux@band\fi}

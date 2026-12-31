@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Show one row of windows through both computers of the opening. The display goes on where the laptop cuts a window, the row moves until the film stands whole, and a new window opens beside it.
+- Stand every page on a plain ground. The picture behind them had no maker whom we know.
+- Put the wallpaper Peak on the covers of the documents, with words that reach 7 to 1.
 - Search as in Beonux: Ctrl + K, Command + K or the field at the top open the launcher, the best place is chosen, and Enter opens it. Answers still come from these pages, in your browser.
 - Use the colours and the controls of Beonux, as on beonux.com: every text reaches a contrast of 7 to 1.
 - Let more connections wait for the server of the browser tests, so that a busy computer no longer makes a page look broken.
