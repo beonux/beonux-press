@@ -145,8 +145,8 @@ related_3_label: "Tous les fichiers (ZIP/PDF)"
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/desktop-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="Le lanceur : « paramètres système » tapé, et l’appli trouvée" width="1280" height="800" />
-    <p class="press-cap"><strong>La recherche.</strong> Tapez quelques lettres pour ouvrir une appli ou trouver un fichier.</p>
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="Le lanceur : « paramètres système » tapé, et l’app trouvée" width="1280" height="800" />
+    <p class="press-cap"><strong>La recherche.</strong> Tapez quelques lettres pour ouvrir une app ou trouver un fichier.</p>
     <p class="press-links"><a href="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-0.0.1.jpg">Sombre, taille réelle</a> <a href="https://cloudcdn.pro/beonux/v1/images/press/search-light-fr-0.0.1.jpg">Clair, taille réelle</a></p>
   </div>
   <div class="press-card">

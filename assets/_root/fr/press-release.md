@@ -26,7 +26,7 @@ Pensé pour l’ère de l’IA, Beonux vous laisse l’utiliser selon vos règle
 
 En coulisses, Beonux protège l’essentiel. Le système est séparé de vos fichiers. Chaque mise à jour s’installe à côté de la version que vous connaissez. Si elle ne vous plaît pas, revenez en arrière.
 
-En SSH, Beonux utilise un chiffrement prêt pour l’ère quantique dès que l’autre ordinateur le permet. Besoin de plus ? Applis portables et environnements de développement séparés trouvent leur place sans troubler le calme.
+En SSH, Beonux utilise un chiffrement prêt pour l’ère quantique dès que l’autre ordinateur le permet. Besoin de plus ? Apps portables et environnements de développement séparés trouvent leur place sans troubler le calme.
 
 Gratuit, ouvert, sans compte ni bruit, Beonux ne réclame pas votre attention. Il vous la rend, tout simplement.
 

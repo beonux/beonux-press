@@ -158,7 +158,7 @@ Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouv
 
 ## Que manque-t-il à la 0.0.1 ?
 
-Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres applis qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
+Il n'y a ni navigateur web ni lecteur d'écran. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée. Steam et les autres apps qui ont besoin de l'ancien affichage X11 ne s'ouvrent pas.
 
 On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. Le système parle anglais et français, et aucune autre langue pour l'instant.
 

@@ -10,8 +10,8 @@
     [Sombre, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/desktop-dark-fr-0.0.1.jpg) [Clair, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/desktop-light-fr-0.0.1.jpg)
   
   
-    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="Le lanceur : « paramètres système » tapé, et l’appli trouvée" width="1280" height="800" />
-    **La recherche.** Tapez quelques lettres pour ouvrir une appli ou trouver un fichier.
+    <img src="https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-1280-0.0.1.jpg" alt="Le lanceur : « paramètres système » tapé, et l’app trouvée" width="1280" height="800" />
+    **La recherche.** Tapez quelques lettres pour ouvrir une app ou trouver un fichier.
     [Sombre, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/search-dark-fr-0.0.1.jpg) [Clair, taille réelle](https://cloudcdn.pro/beonux/v1/images/press/search-light-fr-0.0.1.jpg)
   
   

@@ -8,7 +8,7 @@ L’écran est plein ? Faites défiler jusqu’à la suivante.
 
 ## Quelques lettres. Le voilà.
 
-Ne fouillez plus dans les menus. Tapez le début du nom d’une appli, puis Entrée. Elle s’ouvre.
+Ne fouillez plus dans les menus. Tapez le début du nom d’une app, puis Entrée. Elle s’ouvre.
 
 ## Clair le jour. Sombre la nuit.
 
