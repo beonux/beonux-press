@@ -237,7 +237,7 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 ## Does Beonux phone home?
 
-The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather comes from Open-Meteo.
+The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather is off until you turn it on. Then it comes from Open-Meteo.
 
 Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
 

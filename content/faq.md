@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer’s guide"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_2_href: "/press-release/"
+related_2_label: "Press release"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer’s guide"
 ---
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
@@ -164,7 +164,7 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 ## Does Beonux phone home?
 
-The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather comes from Open-Meteo.
+The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather is off until you turn it on. Then it comes from Open-Meteo.
 
 Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
 

@@ -198,7 +198,7 @@ class TestReport(unittest.TestCase):
         tool.write_baseline_markdown(rows, target)
         text = target.read_text(encoding="utf-8")
         self.assertIn("Measured **2** built pages (1 EN, 1 FR). Failing pages: **1**.", text)
-        self.assertRegex(text, r"\| `/` \| EN \| .* \| y=100\.\.260 \| \*\*PASS\*\* \| \u2014 \|")
+        self.assertRegex(text, r"\| `/` \| EN \| .* \| y=100\.\.260 \| \*\*PASS\*\* \| none \|")
         self.assertRegex(text, r"\| `/fr/long/` \| FR \| .* \| n/a \| \*\*FAIL\*\* \| content \(fr\) \|")
         self.assertIn(f"  - Long sentence (24w): _{LONG}_", text)
         tool.write_baseline_markdown(rows[-1:], target)

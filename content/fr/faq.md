@@ -164,7 +164,7 @@ On ne peut pas encore partager son écran en visio, ni taper en chinois, en japo
 
 ## Le bureau appelle-t-il le web ?
 
-La première session s’ouvre hors ligne. S’il y a un réseau, Beonux règle son heure en ligne et cherche ses mises à jour sur GitHub. La météo vient d’Open-Meteo.
+La première session s’ouvre hors ligne. S’il y a un réseau, Beonux règle son heure en ligne et cherche ses mises à jour sur GitHub. La météo reste éteinte tant que vous ne l’activez pas. Elle vient alors d’Open-Meteo.
 
 Les apps viennent de Flathub. Les services de musique ne servent que pour les paroles ou les pochettes animées, si vous les activez.
 

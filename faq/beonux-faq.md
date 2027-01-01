@@ -20,7 +20,7 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 ### Does the desktop phone home?
 
-First-login seeding runs offline. After that, the desktop asks time servers for the time, GitHub for updates and Open-Meteo for the weather. The assistant is off until you set it up, and its model runs on your own computer. Run `ss -tulnp` and inspect outbound connections separately before making a privacy claim.
+First-login seeding runs offline. After that, the desktop asks time servers for the time and GitHub for updates. The weather is off until you turn it on. The assistant is off until you set it up, and its model runs on your own computer. Run `ss -tulnp` and inspect outbound connections separately before making a privacy claim.
 
 ### What does post-quantum mean here?
 
