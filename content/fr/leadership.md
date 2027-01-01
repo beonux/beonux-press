@@ -27,7 +27,7 @@ label_docs: "Kit Presse"
 label_docs_nav: "Sections Beonux Press"
 label_footer_nav: "Kit Presse"
 label_project: "Beonux"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page précédente et suivante"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les pages proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Communiqué"
 nav_guides: "Marque & Médias"
@@ -146,4 +146,4 @@ Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent
 
 ## Structure open source
 
-Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l'image disque aux icônes et aux documents presse.
+Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l’image disque aux icônes et aux documents presse.

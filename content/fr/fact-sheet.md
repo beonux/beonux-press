@@ -27,7 +27,7 @@ label_docs: "Kit Presse"
 label_docs_nav: "Sections Beonux Press"
 label_footer_nav: "Kit Presse"
 label_project: "Beonux"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page précédente et suivante"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les pages proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Communiqué"
 nav_guides: "Marque & Médias"
@@ -134,8 +134,8 @@ related_1_href: "/fr/faq/"
 related_1_label: "FAQ presse"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
-related_3_href: "/fr/press-release/"
-related_3_label: "Communiqué de presse"
+related_3_href: "/fr/contact/"
+related_3_label: "Contacts presse"
 ---
 
 ## Formats à télécharger
@@ -157,8 +157,8 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 
 Beonux 0.0.1 tient en une seule image, `beonux-v3_0.0.1.raw.zst`. Elle est faite pour la plupart des PC Intel et AMD. Les cartes NVIDIA ne sont pas encore prises en charge. Les Mac Intel ne sont pas encore testés.
 
-L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
+L’objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
 
 ## Vie privée et sécurité
 
-OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Le démarrage vise zéro port ouvert (`ss -tulnp`) sous pare-feu `nftables`. L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur.
+OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Le démarrage vise zéro port ouvert (`ss -tulnp`) sous pare-feu `nftables`. L’assistant est éteint tant que vous ne l’installez pas, et son modèle tourne sur votre ordinateur.

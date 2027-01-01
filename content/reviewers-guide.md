@@ -72,7 +72,7 @@ side_facts: "Fact sheet"
 side_brand: "Logos & brand rules"
 side_media: "Pictures"
 side_deck: "Briefing deck"
-side_reviewer: "Reviewer's guide"
+side_reviewer: "Reviewer’s guide"
 side_faq: "Press FAQ"
 side_leadership: "Who makes Beonux"
 side_downloads: "All downloads (ZIP/PDF)"
@@ -105,13 +105,13 @@ cur_faq: ""
 cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
-title: "Reviewer's Guide | Beonux Press"
+title: "Reviewer’s Guide | Beonux Press"
 description: "Follow a short route to test Beonux OS 0.0.1 on your own computer, and see what to measure and write down before you publish."
 keywords: "beonux reviewers guide, draft, linux review checklist"
 translation_key: "reviewers-guide"
-headline: "Reviewer's guide"
+headline: "Reviewer’s guide"
 lead: "Four things to try and three starts to time. Publish what you measure, not what we hope for."
-crumb: "Reviewer's guide"
+crumb: "Reviewer’s guide"
 group_label: "Reviewers & facts"
 toc_1: "Status and downloads"
 toc_1_id: "status-and-downloads"
@@ -142,7 +142,7 @@ related_3_label: "Fact sheet"
 <p><strong class="callout-h">Draft.</strong> The final version replaces this page at launch. Email press@beonux.com before publication.</p>
 </div>
 
-- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
+- [Reviewer’s Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Hands-on test route

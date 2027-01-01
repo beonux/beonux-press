@@ -27,7 +27,7 @@ label_docs: "Kit Presse"
 label_docs_nav: "Sections Beonux Press"
 label_footer_nav: "Kit Presse"
 label_project: "Beonux"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page précédente et suivante"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les pages proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Communiqué"
 nav_guides: "Marque & Médias"
@@ -156,4 +156,4 @@ Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur
 
 ## Mesurer ce qui compte
 
-Notez le commit, le SHA-256, le processeur, la clé USB et le firmware. Chronométrez trois démarrages à froid jusqu'au lanceur prêt. Publiez les trois temps près de notre objectif de 60 secondes. Masquez noms d'hôtes et clés avant de diffuser vos captures.
+Notez le commit, le SHA-256, le processeur, la clé USB et le firmware. Chronométrez trois démarrages à froid jusqu’au lanceur prêt. Publiez les trois temps près de notre objectif de 60 secondes. Masquez noms d’hôtes et clés avant de diffuser vos captures.

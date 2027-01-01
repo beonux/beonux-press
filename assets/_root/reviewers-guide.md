@@ -1,4 +1,4 @@
-# Reviewer's guide
+# Reviewer’s guide
 
 > Four things to try and three starts to time. Publish what you measure, not what we hope for.
 
@@ -6,7 +6,7 @@
 
 **Draft.:** The final version replaces this page at launch. Email press@beonux.com before publication.
 
-- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
+- [Reviewer’s Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Hands-on test route

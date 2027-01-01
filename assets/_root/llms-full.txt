@@ -69,7 +69,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 
 ## Hardware profiles and recovery
 
-Beonux 0.0.1 is one image, `beonux-v3_0.0.1.raw.zst`. It is for most Intel and AMD PCs. Intel Macs are not tested yet.
+Beonux 0.0.1 is one image, `beonux-v3_0.0.1.raw.zst`. It is for most Intel and AMD PCs. NVIDIA cards are not supported yet. Intel Macs are not tested yet.
 
 Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
 
@@ -187,7 +187,7 @@ Please write “Beonux 0.0.1” under a picture. You may crop it, but please kee
 4. **No account. Just you.** A folder of photos on your own drive.
 5. **Now try it on your own computer.** Beonux on a laptop and a larger display.
 
-# Reviewer's guide
+# Reviewer’s guide
 
 > Four things to try and three starts to time. Publish what you measure, not what we hope for.
 
@@ -195,7 +195,7 @@ Please write “Beonux 0.0.1” under a picture. You may crop it, but please kee
 
 **Draft.:** The final version replaces this page at launch. Email press@beonux.com before publication.
 
-- [Reviewer's Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
+- [Reviewer’s Guide PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) (A4, 1 page)
 - [LaTeX source (.tex)](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) · [Markdown (.md)](/downloads/files/beonux-v0.0.1-reviewers-guide.md)
 
 ## Hands-on test route
@@ -231,7 +231,7 @@ Yes. Beonux keeps the previous version beside the new one, and you can return to
 
 ## What is missing from 0.0.1?
 
-There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
+There is no web browser and no screen reader. NVIDIA cards are not supported yet. Steam and other apps that need the older X11 display system will not open.
 
 You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The system speaks English and French, and no other language yet.
 
@@ -283,7 +283,7 @@ Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one
 | Press Release | [PDF](/downloads/files/beonux-v0.0.1-launch.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch.tex) | [MD](/downloads/files/beonux-v0.0.1-launch.md) |
 | Press Release (French) | [PDF](/downloads/files/beonux-v0.0.1-launch-fr.pdf) | [TeX](/downloads/files/beonux-v0.0.1-launch-fr.tex) | [MD](/downloads/files/beonux-v0.0.1-launch-fr.md) |
 | Technical Fact Sheet | [PDF](/downloads/files/beonux-v0.0.1-fact-sheet.pdf) | [TeX](/downloads/files/beonux-v0.0.1-fact-sheet.tex) | [MD](/downloads/files/beonux-v0.0.1-fact-sheet.md) |
-| Reviewer's Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
+| Reviewer’s Guide | [PDF](/downloads/files/beonux-v0.0.1-reviewers-guide.pdf) | [TeX](/downloads/files/beonux-v0.0.1-reviewers-guide.tex) | [MD](/downloads/files/beonux-v0.0.1-reviewers-guide.md) |
 | Press FAQ | [PDF](/downloads/files/beonux-faq.pdf) | [TeX](/downloads/files/beonux-faq.tex) | [MD](/downloads/files/beonux-faq.md) |
 | Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Briefing Deck (French) | [PDF](/downloads/files/beonux-briefing-deck-fr.pdf) | [TeX](/downloads/files/beonux-briefing-deck-fr.tex) | [MD](/downloads/files/beonux-briefing-deck-fr.md) |

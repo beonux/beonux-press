@@ -6,7 +6,7 @@ Version imprimable : [FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downlo
 
 ## Pourquoi essayer face à Arch ou CachyOS ?
 
-Testez d'abord le bureau à fenêtres défilantes. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi le système de vos outils.
+Testez d’abord le bureau à fenêtres défilantes. Ouvrez une troisième fenêtre sans écraser les deux autres. Beonux sépare aussi le système de vos outils.
 
 ## Où vont mes apps ?
 
@@ -20,13 +20,13 @@ Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouv
 
 Il n’y a ni navigateur web ni lecteur d’écran. Les cartes NVIDIA ne sont pas encore prises en charge. Steam et les autres apps qui ont besoin de l’ancien affichage X11 ne s’ouvrent pas.
 
-On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. Le système parle anglais et français, et aucune autre langue pour l'instant.
+On ne peut pas encore partager son écran en visio, ni taper en chinois, en japonais ou en coréen. Le système parle anglais et français, et aucune autre langue pour l’instant.
 
 ## Le bureau appelle-t-il le web ?
 
-La première session s'ouvre hors ligne. S'il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
+La première session s’ouvre hors ligne. S’il y a un réseau, Beonux règle son heure en ligne. Il cherche ses mises à jour sur GitHub et la météo chez Open-Meteo. Il peut aussi contacter Flathub, et des services de localisation ou de musique.
 
-L'assistant est éteint tant que vous ne l'installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
+L’assistant est éteint tant que vous ne l’installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 
 ## Que veut dire post-quantique ici ?
 

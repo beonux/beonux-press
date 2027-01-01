@@ -27,7 +27,7 @@ label_docs: "Kit Presse"
 label_docs_nav: "Sections Beonux Press"
 label_footer_nav: "Kit Presse"
 label_project: "Beonux"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page précédente et suivante"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les pages proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Communiqué"
 nav_guides: "Marque & Médias"
@@ -115,7 +115,7 @@ crumb: "Logos & charte"
 group_label: "Visuels & marque"
 toc_1: "Modèles de logos"
 toc_1_id: "modeles-de-logos"
-toc_2: "Règles de nom et d'usage"
+toc_2: "Règles de nom et d’usage"
 toc_2_id: "regles-de-nom-et-d-usage"
 toc_3: "Palette officielle"
 toc_3_id: "palette-officielle"
@@ -163,11 +163,11 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
   </div>
 </div>
 
-## Règles de nom et d'usage
+## Règles de nom et d’usage
 
-Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N'écrivez jamais `BeoNux` ni `BEONUX`.
+Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N’écrivez jamais `BeoNux` ni `BEONUX`.
 
-Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
+Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d’au moins 25 % de sa hauteur autour.
 
 ## Palette officielle
 

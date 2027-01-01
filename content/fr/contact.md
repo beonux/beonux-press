@@ -27,7 +27,7 @@ label_docs: "Kit Presse"
 label_docs_nav: "Sections Beonux Press"
 label_footer_nav: "Kit Presse"
 label_project: "Beonux"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page précédente et suivante"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les pages proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Communiqué"
 nav_guides: "Marque & Médias"
@@ -110,7 +110,7 @@ description: "Joignez le service presse de Beonux, demandez une version de test 
 keywords: "contact presse, media, iso test, press@beonux.com"
 translation_key: "contact"
 headline: "Contacts presse"
-lead: "Écrivez-nous pour des faits, un entretien ou des images. Il n'y a pas encore de version de test. Nous vous préviendrons."
+lead: "Écrivez-nous pour des faits, un entretien ou des images. Il n’y a pas encore de version de test. Nous vous préviendrons."
 crumb: "Contacts presse"
 group_label: "Fichiers & contact"
 toc_1: "Adresses directes"
@@ -144,7 +144,7 @@ related_3_label: "Tous les fichiers (ZIP/PDF)"
 
 ## Demander une version de test
 
-Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n'existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
+Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n’existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <p><label for="press-outlet-fr"><strong>Média ou chaîne</strong></label><br /><input id="press-outlet-fr" name="media" type="text" required /></p>

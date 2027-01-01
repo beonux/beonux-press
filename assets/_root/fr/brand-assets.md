@@ -27,11 +27,11 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
     <a href="/images/beonux-wordmark-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
 
-## Règles de nom et d'usage
+## Règles de nom et d’usage
 
-Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N'écrivez jamais `BeoNux` ni `BEONUX`.
+Écrivez **Beonux** dans le texte, ou `beonux` en minuscules dans les commandes. N’écrivez jamais `BeoNux` ni `BEONUX`.
 
-Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d'au moins 25 % de sa hauteur autour.
+Utilisez toujours le **logo b** sans cercle, sans badge et sans ombre. Gardez une marge libre d’au moins 25 % de sa hauteur autour.
 
 ## Palette officielle
 

@@ -17,7 +17,7 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 
 ## Reviewers & facts
 
-- [Reviewer's guide](reviewers-guide.md): Four things to try and three starts to time. Publish what you measure, not what we hope for.
+- [Reviewer’s guide](reviewers-guide.md): Four things to try and three starts to time. Publish what you measure, not what we hope for.
 - [Press FAQ](faq.md): Direct answers to the questions reporters and reviewers ask most about Beonux OS.
 - [Who makes Beonux](leadership.md): Beonux is made in the open by one person. Here is why it exists and where the code lives.
 

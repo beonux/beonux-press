@@ -12,4 +12,4 @@ Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent
 
 ## Structure open source
 
-Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l'image disque aux icônes et aux documents presse.
+Beonux se compose de petits dépôts sur [github.com/beonux](https://github.com/beonux). Chacun a un rôle clair, de l’image disque aux icônes et aux documents presse.

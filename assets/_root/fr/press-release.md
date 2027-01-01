@@ -1,6 +1,6 @@
 # Communiqué de presse
 
-> Lisez le brouillon de l'annonce de Beonux OS 0.0.1.
+> Lisez le brouillon de l’annonce de Beonux OS 0.0.1.
 
 ## État et formats
 
