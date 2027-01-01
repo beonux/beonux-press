@@ -4,8 +4,8 @@
 
 ### Phase 1: Freeze & Green CI
 - [ ] Verify all 14 `beonux` PRs (`beonux-core`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
-- [ ] Build signed `x86-64-v3` and `znver4` OS images (`SHA256SUMS` + GPG signatures).
-- [ ] Test Live USB boot + install on bare metal (AMD `znver4` desktop + an Intel Mac).
+- [ ] Build the signed OS image `beonux-v3_0.0.1.raw.zst` (`SHA256SUMS` + GPG signature).
+- [ ] Test Live USB boot + install on bare metal (an AMD Zen 4 desktop + an Intel Mac).
 
 ### Phase 2: Cloudflare, Email & Press
 - [ ] Deploy `beonux.github.io` (`beonux.com`) and `beonux-wiki` (`docs.beonux.com`) to Cloudflare.
@@ -29,6 +29,6 @@
 ## Part 2: Targeted Distro Outreach Directory
 
 1. **Distro Directories & Trackers:** DistroWatch (`distro@distrowatch.com`), DistroWiz, Arch Linux Forums (derivative rules).
-2. **Linux & Open-Source Press:** 9to5Linux, It's FOSS, Linuxiac, Phoronix (CPU-tier & BORE benchmarks), LWN.net (dm-verity + PQC + A/B architecture), LXer, Linux Today.
+2. **Linux & Open-Source Press:** 9to5Linux, It's FOSS, Linuxiac, Phoronix (BORE benchmarks), LWN.net (dm-verity + PQC + A/B architecture), LXer, Linux Today.
 3. **Linux YouTubers:** DistroTube, The Linux Experiment, Linux Tex, 9to5Linux, Gary Newell, Michael Horn, TechHut.
 4. **Podcasts & Communities:** LINUX Unplugged, Late Night Linux, Destination Linux, This Week in Linux, The Linux Cast, `r/Linux`, `r/DistroHopping`, Hacker News (`Show HN`), Fosstodon (`#Linux`), Lobsters.

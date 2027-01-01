@@ -132,8 +132,8 @@ related_1_href: "/fr/brand-assets/"
 related_1_label: "Logos & charte"
 related_2_href: "/fr/media-gallery/"
 related_2_label: "Images"
-related_3_href: "/fr/press-release/"
-related_3_label: "Communiqué de presse"
+related_3_href: "/fr/fact-sheet/"
+related_3_label: "Fiche technique"
 ---
 
 ## Packs média (ZIP)

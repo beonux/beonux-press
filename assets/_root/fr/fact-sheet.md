@@ -1,6 +1,6 @@
 # Fiche technique
 
-> Vérifiez vite les faits clés de Beonux OS 0.0.1, ses profils CPU et sa sécurité.
+> Vérifiez vite les faits clés de Beonux OS 0.0.1, ses processeurs et sa sécurité.
 
 ## Formats à télécharger
 
@@ -19,7 +19,9 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 
 ## Matériel et reprise
 
-Nous livrons deux profils : `x86-64-v3` (PC Intel/AMD ; Mac Intel pas encore testés) et `znver4` (AMD Zen 4 et 5). L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
+Beonux 0.0.1 tient en une seule image, `beonux-v3_0.0.1.raw.zst`. Elle est faite pour la plupart des PC Intel et AMD. Les Mac Intel ne sont pas encore testés.
+
+L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
 
 ## Vie privée et sécurité
 

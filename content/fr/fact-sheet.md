@@ -106,11 +106,11 @@ cur_leadership: ""
 cur_downloads: ""
 cur_contact: ""
 title: "Fiche technique | Beonux Press"
-description: "Voyez sur quoi repose Beonux OS 0.0.1 : son bureau, son système en lecture seule, ses deux versions de processeur et les points à tester."
-keywords: "fiche technique beonux, erofs, dm-verity, scrolling windows, znver4"
+description: "Voyez sur quoi repose Beonux OS 0.0.1 : son bureau, son système en lecture seule, les processeurs prévus et les points à tester."
+keywords: "fiche technique beonux, erofs, dm-verity, scrolling windows, x86-64-v3"
 translation_key: "fact-sheet"
 headline: "Fiche technique"
-lead: "Vérifiez vite les faits clés de Beonux OS 0.0.1, ses profils CPU et sa sécurité."
+lead: "Vérifiez vite les faits clés de Beonux OS 0.0.1, ses processeurs et sa sécurité."
 crumb: "Fiche technique"
 group_label: "Annonces"
 toc_1: "Formats à télécharger"
@@ -134,8 +134,8 @@ related_1_href: "/fr/faq/"
 related_1_label: "FAQ presse"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
-related_3_href: "/fr/contact/"
-related_3_label: "Contacts presse"
+related_3_href: "/fr/press-release/"
+related_3_label: "Communiqué de presse"
 ---
 
 ## Formats à télécharger
@@ -155,7 +155,9 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 
 ## Matériel et reprise
 
-Nous livrons deux profils : `x86-64-v3` (PC Intel/AMD ; Mac Intel pas encore testés) et `znver4` (AMD Zen 4 et 5). L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
+Beonux 0.0.1 tient en une seule image, `beonux-v3_0.0.1.raw.zst`. Elle est faite pour la plupart des PC Intel et AMD. Les Mac Intel ne sont pas encore testés.
+
+L'objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
 
 ## Vie privée et sécurité
 

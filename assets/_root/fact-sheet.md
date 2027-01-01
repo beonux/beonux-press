@@ -1,6 +1,6 @@
 # Technical fact sheet
 
-> Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print.
+> Check exact Beonux OS 0.0.1 specs, processors, and security facts before going to print.
 
 ## Download formats
 
@@ -19,7 +19,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 
 ## Hardware profiles and recovery
 
-We build two main CPU tiers. `x86-64-v3` is for most Intel and AMD PCs. Intel Macs are not tested yet. `znver4` targets AMD Zen 4 and 5 chips.
+Beonux 0.0.1 is one image, `beonux-v3_0.0.1.raw.zst`. It is for most Intel and AMD PCs. Intel Macs are not tested yet.
 
 Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
 

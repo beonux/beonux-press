@@ -156,4 +156,4 @@ Start Beonux in a new virtual machine, or from a USB stick on a spare PC. Sign i
 
 ## Measure what matters
 
-Record the commit hash, image SHA-256, CPU tier, USB model, and firmware version. Time three cold boots from the boot menu until the launcher accepts text. Share all three times beside our 60-second goal. Hide host names, keys, and personal files before sharing captures.
+Record the commit hash, image SHA-256, processor, USB model, and firmware version. Time three cold boots from the boot menu until the launcher accepts text. Share all three times beside our 60-second goal. Hide host names, keys, and personal files before sharing captures.

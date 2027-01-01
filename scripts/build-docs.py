@@ -77,7 +77,7 @@ DOCS: list[PressDoc] = [
         kicker="TECHNICAL FACT SHEET",
         badge="SPEC SHEET",
         cover_title="Fact Sheet",
-        cover_subtitle="Beonux OS 0.0.1 architecture, scrolling desktop, CPU profiles, and security posture at a glance.",
+        cover_subtitle="Beonux OS 0.0.1 architecture, scrolling desktop, processors, and security posture at a glance.",
     ),
     PressDoc(
         md_rel="reviewers-guide/beonux-v0.0.1-reviewers-guide.md",

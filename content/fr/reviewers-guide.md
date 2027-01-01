@@ -156,4 +156,4 @@ Démarrez Beonux dans une nouvelle machine virtuelle, ou depuis une clé USB sur
 
 ## Mesurer ce qui compte
 
-Notez le commit, le SHA-256, le profil CPU, la clé USB et le firmware. Chronométrez trois démarrages à froid jusqu'au lanceur prêt. Publiez les trois temps près de notre objectif de 60 secondes. Masquez noms d'hôtes et clés avant de diffuser vos captures.
+Notez le commit, le SHA-256, le processeur, la clé USB et le firmware. Chronométrez trois démarrages à froid jusqu'au lanceur prêt. Publiez les trois temps près de notre objectif de 60 secondes. Masquez noms d'hôtes et clés avant de diffuser vos captures.

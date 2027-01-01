@@ -7,7 +7,7 @@ Official Beonux OS press room served at https://media.beonux.com. Every link bel
 ## Announcements
 
 - [Launch press release](press-release.md): Read the draft of the Beonux OS 0.0.1 announcement.
-- [Technical fact sheet](fact-sheet.md): Check exact Beonux OS 0.0.1 specs, CPU profiles, and security facts before going to print.
+- [Technical fact sheet](fact-sheet.md): Check exact Beonux OS 0.0.1 specs, processors, and security facts before going to print.
 
 ## Visuals & brand
 
