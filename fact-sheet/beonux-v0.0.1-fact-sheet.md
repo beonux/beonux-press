@@ -10,7 +10,7 @@ Beonux is a Linux desktop for people who want to change their tools while keepin
 
 ## Hardware and recovery
 
-Beonux 0.0.1 is one image, beonux-v3_0.0.1.raw.zst, for Intel and AMD machines with the x86-64-v3 instructions. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
+Beonux 0.0.1 is one image, beonux-v3_0.0.1.raw.zst, for Intel and AMD machines with the x86-64-v3 instructions. NVIDIA cards are not supported yet. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
 
 ## Privacy and security
 

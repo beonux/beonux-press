@@ -25,7 +25,7 @@ Your own apps & AppImages in \beonuxcode{\textasciitilde{}/Applications}, Arch t
 \end{tabularx}
 \vspace{6pt}
 \section{Hardware and recovery}
-Beonux 0.0.1 is one image, beonux-v3\_0.0.1.raw.zst, for Intel and AMD machines with the x86-64-v3 instructions. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
+Beonux 0.0.1 is one image, beonux-v3\_0.0.1.raw.zst, for Intel and AMD machines with the x86-64-v3 instructions. NVIDIA cards are not supported yet. Test each Intel Mac model separately. The live USB goal is a usable desktop within 60 seconds. The systemd-boot A/B design depends on working slots and a health check before boot approval. Automatic recovery is pending validation.
 
 \section{Privacy and security}
 Key parts of Beonux are written in Rust, a language that prevents many memory errors. OpenSSH prefers the hybrid \beonuxcode{mlkem768x25519-sha256} exchange. Servers may negotiate a fallback. Zero listening sockets at first sign-in is a test target. The assistant is off until you set it up, and its model runs on your own computer. Inspect outbound traffic separately.

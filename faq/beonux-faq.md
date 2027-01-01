@@ -14,7 +14,7 @@ The goal is to start the previous system if a new boot repeatedly fails. The hea
 
 ### What is missing from 0.0.1?
 
-There is no web browser and no screen reader. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried. Steam and other apps that need the older X11 display system will not open.
+There is no web browser and no screen reader. NVIDIA cards are not supported yet. Steam and other apps that need the older X11 display system will not open.
 
 You cannot share your screen in a call yet, or type Chinese, Japanese or Korean. The installer and System Settings are in English only.
 
