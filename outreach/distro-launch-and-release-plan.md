@@ -4,7 +4,7 @@
 
 ### Phase 1: Freeze & Green CI
 - [ ] Verify all 14 `beonux` PRs (`beonux-core`, `beonux-settings`, `beonux-ai`, `beonux-plymouth`, `beonux-upgrade`, `beonux-recovery`, `beonux-decisions`, `beonux-shell`, `beonux-icons`, `beonux-fonts`, `beonux-wiki`, `beonux-press`, `beonux.github.io`, `.github`) are 100% green and merged to `main`.
-- [ ] Build the signed OS image `beonux-v3_0.0.1.raw.zst` (`SHA256SUMS` + GPG signature).
+- [ ] Build the signed OS image `beonux-v3_0.0.1.raw.xz` (`SHA256SUMS` + GPG signature).
 - [ ] Test Live USB boot + install on bare metal (an AMD Zen 4 desktop + an Intel Mac).
 
 ### Phase 2: Cloudflare, Email & Press
