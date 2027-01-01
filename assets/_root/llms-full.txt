@@ -314,7 +314,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 ## Request a review build
 
-Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. No review build exists yet. We will write to you when there is one.
+Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on a PC, an Intel Mac or a virtual machine. No review build exists yet. We will write to you when there is one.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <label for="press-outlet">**Outlet or channel**</label><br /><input id="press-outlet" name="outlet" type="text" required />

@@ -130,8 +130,8 @@ related_1_href: "/fr/leadership/"
 related_1_label: "Qui fait Beonux"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/downloads/"
-related_3_label: "Tous les fichiers (ZIP/PDF)"
+related_3_href: "/fr/reviewers-guide/"
+related_3_label: "Guide des testeurs"
 ---
 
 ## Adresses directes
@@ -144,7 +144,7 @@ related_3_label: "Tous les fichiers (ZIP/PDF)"
 
 ## Demander une version de test
 
-Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n’existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
+Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur un PC, un Mac Intel ou une machine virtuelle. Il n’existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <p><label for="press-outlet-fr"><strong>Média ou chaîne</strong></label><br /><input id="press-outlet-fr" name="media" type="text" required /></p>

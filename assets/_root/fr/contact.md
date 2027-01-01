@@ -12,7 +12,7 @@
 
 ## Demander une version de test
 
-Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur Mac Intel, AMD Zen 4 ou VM. Il n’existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
+Écrivez à **press@beonux.com** avec votre média, votre date et votre PC. Précisez si vous testez sur un PC, un Mac Intel ou une machine virtuelle. Il n’existe pas encore de version de test. Nous vous écrirons quand il y en aura une.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <label for="press-outlet-fr">**Média ou chaîne**</label><br /><input id="press-outlet-fr" name="media" type="text" required />

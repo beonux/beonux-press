@@ -134,8 +134,8 @@ related_1_href: "/fr/faq/"
 related_1_label: "FAQ presse"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
-related_3_href: "/fr/contact/"
-related_3_label: "Contacts presse"
+related_3_href: "/fr/press-release/"
+related_3_label: "Communiqué de presse"
 ---
 
 ## Formats à télécharger

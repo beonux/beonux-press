@@ -126,12 +126,12 @@ edit_href: "https://github.com/beonux/beonux-press/blob/main/README.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fact-sheet/"
-related_1_label: "Fact sheet"
-related_2_href: "/leadership/"
-related_2_label: "Who makes Beonux"
-related_3_href: "/press-release/"
-related_3_label: "Press release"
+related_1_href: "/leadership/"
+related_1_label: "Who makes Beonux"
+related_2_href: "/fact-sheet/"
+related_2_label: "Fact sheet"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer’s guide"
 ---
 
 ## Direct email channels
@@ -144,7 +144,7 @@ related_3_label: "Press release"
 
 ## Request a review build
 
-Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on Intel Mac, AMD Zen 4, or a VM. No review build exists yet. We will write to you when there is one.
+Email **press@beonux.com** with your outlet name, launch date, and test PC. Tell us if you test on a PC, an Intel Mac or a virtual machine. No review build exists yet. We will write to you when there is one.
 
 <form action="mailto:press@beonux.com" method="post" enctype="text/plain">
   <p><label for="press-outlet"><strong>Outlet or channel</strong></label><br /><input id="press-outlet" name="outlet" type="text" required /></p>
