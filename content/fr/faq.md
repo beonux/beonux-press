@@ -166,7 +166,7 @@ On ne peut pas encore partager son écran en visio, ni taper en chinois, en japo
 
 La première session s’ouvre hors ligne. S’il y a un réseau, Beonux règle son heure en ligne et cherche ses mises à jour sur GitHub. La météo reste éteinte tant que vous ne l’activez pas. Elle vient alors d’Open-Meteo.
 
-Les apps viennent de Flathub. Les services de musique ne servent que pour les paroles ou les pochettes animées, si vous les activez.
+Les apps viennent de Flathub, tout comme leur liste après la première session. Les services de musique ne servent que pour les paroles ou les pochettes animées, si vous les activez.
 
 L’assistant est éteint tant que vous ne l’installez pas, et son modèle tourne sur votre ordinateur. Contrôlez toujours `ss -tulnp` et le trafic sortant.
 

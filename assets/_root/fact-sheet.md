@@ -25,4 +25,4 @@ Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac mo
 
 ## Privacy and security
 
-OpenSSH prefers `mlkem768x25519-sha256` with safe fallback for older hosts. Fresh boots target zero open ports (`ss -tulnp`), with `nftables` dropping unknown inbound traffic. The assistant is off until you set it up, and its model runs on your own computer.
+OpenSSH prefers `mlkem768x25519-sha256` with safe fallback for older hosts. On a fresh start, nothing listens to other computers, and `nftables` drops unknown inbound traffic. The assistant is off until you set it up, and its model runs on your own computer.

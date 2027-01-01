@@ -26,7 +26,7 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather is off until you turn it on. Then it comes from Open-Meteo.
 
-Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
+Apps come from Flathub, and so does the list of apps after the first sign-in. Music services are asked only if you turn on lyrics or moving covers.
 
  The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 

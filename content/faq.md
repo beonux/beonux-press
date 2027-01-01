@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fact-sheet/"
 related_1_label: "Fact sheet"
-related_2_href: "/press-release/"
-related_2_label: "Press release"
-related_3_href: "/reviewers-guide/"
-related_3_label: "Reviewer’s guide"
+related_2_href: "/reviewers-guide/"
+related_2_label: "Reviewer’s guide"
+related_3_href: "/press-release/"
+related_3_label: "Press release"
 ---
 
 Download the print copy: [Press FAQ PDF](/downloads/files/beonux-faq.pdf) · [TeX](/downloads/files/beonux-faq.tex) · [Markdown](/downloads/files/beonux-faq.md).
@@ -166,7 +166,7 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather is off until you turn it on. Then it comes from Open-Meteo.
 
-Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
+Apps come from Flathub, and so does the list of apps after the first sign-in. Music services are asked only if you turn on lyrics or moving covers.
 
  The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 

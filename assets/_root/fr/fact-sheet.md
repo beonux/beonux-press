@@ -25,4 +25,4 @@ L’objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Int
 
 ## Vie privée et sécurité
 
-OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Le démarrage vise zéro port ouvert (`ss -tulnp`) sous pare-feu `nftables`. L’assistant est éteint tant que vous ne l’installez pas, et son modèle tourne sur votre ordinateur.
+OpenSSH préfère `mlkem768x25519-sha256` avec repli sûr. Au premier démarrage, rien n’écoute les autres ordinateurs, et le pare-feu `nftables` jette le trafic entrant inconnu. L’assistant est éteint tant que vous ne l’installez pas, et son modèle tourne sur votre ordinateur.
