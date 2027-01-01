@@ -96,7 +96,7 @@ DOCS: list[PressDoc] = [
         kicker="FREQUENTLY ASKED QUESTIONS",
         badge="Q&A",
         cover_title="Press FAQ",
-        cover_subtitle="Clear answers on Arch and CachyOS compatibility, AppImages, Distrobox, A/B recovery, privacy, and post-quantum SSH.",
+        cover_subtitle="Clear answers on Arch and CachyOS compatibility, AppImages, Distrobox, updates, privacy, and post-quantum SSH.",
     ),
     PressDoc(
         md_rel="briefing-deck/beonux-briefing-deck.md",

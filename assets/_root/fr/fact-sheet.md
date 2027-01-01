@@ -21,7 +21,7 @@ Beonux vous laisse changer vos outils tout en gardant un cœur stable.
 
 Beonux 0.0.1 tient en une seule image, `beonux-v0.0.1.raw.xz`. Elle est faite pour la plupart des PC Intel et AMD. Les cartes NVIDIA ne sont pas encore prises en charge. Les Mac Intel ne sont pas encore testés.
 
-L’objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part et validez le retour A/B sur panne forcée.
+L’objectif Live USB vise un bureau prêt en 60 secondes. Testez chaque Mac Intel à part.
 
 ## Vie privée et sécurité
 

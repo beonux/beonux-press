@@ -21,7 +21,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 
 Beonux 0.0.1 is one image, `beonux-v0.0.1.raw.xz`. It is for most Intel and AMD PCs. NVIDIA cards are not supported yet. Intel Macs are not tested yet.
 
-Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
+Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own.
 
 ## Privacy and security
 

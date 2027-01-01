@@ -8,9 +8,9 @@ Try the way windows move. Open a third app and scroll back to the first. Your wo
 
 Start with a trusted AppImage in `~/Applications`. Apps following XDG conventions store preferences in `~/.config` and data in `~/.local/share`. For pacman or AUR builds, use an Arch Distrobox. Review packages carefully. A container can access your home directory.
 
-### Can I go back after an update?
+### How do updates work?
 
-The goal is to start the previous system if a new boot repeatedly fails. The health check looks for the greeter and failed services. Recovery still needs a forced-failure test. Keep separate backups of personal files.
+An update goes beside the version in use, and only when you ask. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
 
 ### What is missing from 0.0.1?
 

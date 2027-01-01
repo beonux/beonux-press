@@ -14,7 +14,7 @@ Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store set
 
 ## How do updates work?
 
-An update goes beside the version in use, and only when a person asks for it. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
+An update goes beside the version in use, and only when you ask. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
 
 ## What is missing from 0.0.1?
 

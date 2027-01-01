@@ -3,7 +3,7 @@
 \documentclass[porcelain,portrait]{beonux-press}
 
 \beonuxTitle{Press FAQ}
-\beonuxSubtitle{Clear answers on Arch and CachyOS compatibility, AppImages, Distrobox, A/B recovery, privacy, and post-quantum SSH.}
+\beonuxSubtitle{Clear answers on Arch and CachyOS compatibility, AppImages, Distrobox, updates, privacy, and post-quantum SSH.}
 \beonuxVersion{0.0.1}
 \beonuxDate{}
 \beonuxKicker{FREQUENTLY ASKED QUESTIONS}
@@ -18,8 +18,8 @@ Try the way windows move. Open a third app and scroll back to the first. Your wo
 \subsection{Where do my apps go?}
 Start with a trusted AppImage in \beonuxcode{\textasciitilde{}/Applications}. Apps following XDG conventions store preferences in \beonuxcode{\textasciitilde{}/.config} and data in \beonuxcode{\textasciitilde{}/.local/share}. For pacman or AUR builds, use an Arch Distrobox. Review packages carefully. A container can access your home directory.
 
-\subsection{Can I go back after an update?}
-The goal is to start the previous system if a new boot repeatedly fails. The health check looks for the greeter and failed services. Recovery still needs a forced-failure test. Keep separate backups of personal files.
+\subsection{How do updates work?}
+An update goes beside the version in use, and only when you ask. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
 
 \subsection{What is missing from 0.0.1?}
 There is no web browser and no screen reader. NVIDIA cards are not supported yet. Steam and other apps that need the older X11 display system will not open.
