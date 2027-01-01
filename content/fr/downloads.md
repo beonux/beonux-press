@@ -132,8 +132,8 @@ related_1_href: "/fr/brand-assets/"
 related_1_label: "Logos & charte"
 related_2_href: "/fr/media-gallery/"
 related_2_label: "Images"
-related_3_href: "/fr/fact-sheet/"
-related_3_label: "Fiche technique"
+related_3_href: "/fr/press-release/"
+related_3_label: "Communiqué de presse"
 ---
 
 ## Packs média (ZIP)
@@ -159,7 +159,7 @@ Chaque archive classe logos, visuels et PDF dans des dossiers numérotés clairs
 | Présentation presse | [PDF](/downloads/files/beonux-briefing-deck-fr.pdf) | [TeX](/downloads/files/beonux-briefing-deck-fr.tex) | [MD](/downloads/files/beonux-briefing-deck-fr.md) |
 | Présentation presse (anglais) | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Charte de marque | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| Classe LaTeX | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
+| Classe LaTeX | Aucun | [beonux-press.cls](/downloads/files/beonux-press.cls) | Aucun |
 
 ## Contrôler en SHA-256
 

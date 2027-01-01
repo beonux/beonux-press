@@ -87,22 +87,22 @@ Grab the complete logo pack in [beonux-logos-0.0.1.zip](/downloads/beonux-logos-
 
   
     <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-white-0.0.1.svg" alt="White plain b symbol on Dusk surface" />
-    **Plain b symbol (Dusk)** — Use on dark surfaces.
+    **Plain b symbol (Dusk)**: Use on dark surfaces.
     <a href="/images/beonux-symbol-white.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
   
   
     <img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-black-0.0.1.svg" alt="Dark plain b symbol on Porcelain surface" />
-    **Plain b symbol (Porcelain)** — Use on light surfaces.
+    **Plain b symbol (Porcelain)**: Use on light surfaces.
     <a href="/images/beonux-symbol-black.svg" download>SVG</a> [ZIP (SVG+PNG)](/downloads/beonux-logos-0.0.1.zip)
   
   
     <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-white-0.0.1.svg" alt="White Beonux wordmark on Dusk surface" />
-    **Beonux wordmark (Dusk)** — Full lockup for dark headers.
+    **Beonux wordmark (Dusk)**: Full lockup for dark headers.
     <a href="/images/beonux-wordmark-white.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
   
     <img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg" alt="Dark Beonux wordmark on Porcelain surface" />
-    **Beonux wordmark (Porcelain)** — Full lockup for light print.
+    **Beonux wordmark (Porcelain)**: Full lockup for light print.
     <a href="/images/beonux-wordmark-black.svg" download>SVG</a> [ZIP](/downloads/beonux-logos-0.0.1.zip)
   
 
@@ -237,7 +237,9 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 ## Does Beonux phone home?
 
-The first sign-in works without a network. When there is one, Beonux asks time servers for the time, GitHub for updates and Open-Meteo for the weather. It can also contact Flathub for apps, location services, and music services for cover pictures.
+The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather comes from Open-Meteo.
+
+Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
 
  The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 
@@ -288,7 +290,7 @@ Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one
 | Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Briefing Deck (French) | [PDF](/downloads/files/beonux-briefing-deck-fr.pdf) | [TeX](/downloads/files/beonux-briefing-deck-fr.tex) | [MD](/downloads/files/beonux-briefing-deck-fr.md) |
 | Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
+| LaTeX Document Class | None | [beonux-press.cls](/downloads/files/beonux-press.cls) | None |
 
 ## Verify downloads with SHA-256
 

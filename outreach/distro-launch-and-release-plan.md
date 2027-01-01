@@ -1,4 +1,4 @@
-# Beonux v0.0.1 — Launch Plan & Outreach Kit
+# Beonux v0.0.1: Launch Plan & Outreach Kit
 
 ## Part 1: Release Phases
 

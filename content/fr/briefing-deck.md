@@ -130,8 +130,8 @@ related_1_href: "/fr/media-gallery/"
 related_1_label: "Images"
 related_2_href: "/fr/reviewers-guide/"
 related_2_label: "Guide des testeurs"
-related_3_href: "/fr/press-release/"
-related_3_label: "Communiqué de presse"
+related_3_href: "/fr/downloads/"
+related_3_label: "Tous les fichiers (ZIP/PDF)"
 ---
 
 ## Télécharger la présentation

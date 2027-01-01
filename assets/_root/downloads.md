@@ -25,7 +25,7 @@ Each ZIP puts our logos, pictures, and PDFs in clean, numbered folders. Pick one
 | Briefing Deck | [PDF](/downloads/files/beonux-briefing-deck.pdf) | [TeX](/downloads/files/beonux-briefing-deck.tex) | [MD](/downloads/files/beonux-briefing-deck.md) |
 | Briefing Deck (French) | [PDF](/downloads/files/beonux-briefing-deck-fr.pdf) | [TeX](/downloads/files/beonux-briefing-deck-fr.tex) | [MD](/downloads/files/beonux-briefing-deck-fr.md) |
 | Brand Guidelines | [PDF](/downloads/files/trademark-and-asset-usage.pdf) | [TeX](/downloads/files/trademark-and-asset-usage.tex) | [MD](/downloads/files/trademark-and-asset-usage.md) |
-| LaTeX Document Class | — | [beonux-press.cls](/downloads/files/beonux-press.cls) | — |
+| LaTeX Document Class | None | [beonux-press.cls](/downloads/files/beonux-press.cls) | None |
 
 ## Verify downloads with SHA-256
 

@@ -164,7 +164,9 @@ You cannot share your screen in a call yet, or type Chinese, Japanese or Korean.
 
 ## Does Beonux phone home?
 
-The first sign-in works without a network. When there is one, Beonux asks time servers for the time, GitHub for updates and Open-Meteo for the weather. It can also contact Flathub for apps, location services, and music services for cover pictures.
+The first sign-in works without a network. When there is one, Beonux asks time servers for the time and GitHub for updates. The weather comes from Open-Meteo.
+
+Apps come from Flathub. Music services are asked only if you turn on lyrics or moving covers.
 
  The assistant is off until you set it up, and its model runs on your own computer. Always inspect both `ss -tulnp` and outbound traffic on your test host.
 

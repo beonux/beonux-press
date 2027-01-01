@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
 - Name the light background of Beonux as it is, `#F2ECE3`, on the brand page and in the brand guidelines.
 - Run the tests on a Mac in CI too.
@@ -30,13 +31,11 @@ All notable changes to this project will be documented in this file.
 - Rebuild the briefing deck, in English and French: five slides, one sentence and one large picture each. The old slides told the presenter what to do and showed the audience a wallpaper.
 - Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.
 - Say that Beonux is free and its software is open source, and that the icons, the logo and the name are protected.
-- Initial `v0.0.1` release.
 - Show pictures of a finished Beonux in place of drawings. One list names each picture and the run that took it, and the gallery, the press kit, the slides and the share picture follow it. The build stops at a picture that no run took.
 - Say that the press kit holds eight documents, with the slides in French.
 - Cut the stylesheet of 1,800 lines into parts of at most 282, joined by the build. The pages get the same file as before.
 - Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.
-- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Stop saying that Beonux goes online only after the first sign-in.
 - Call System Settings by one French name, the one that the system shows.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.

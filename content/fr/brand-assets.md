@@ -143,22 +143,22 @@ Téléchargez le pack complet [beonux-logos-0.0.1.zip](/downloads/beonux-logos-0
 <div class="press-grid">
   <div class="press-card">
     <div class="press-specimen press-specimen-dusk"><img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-white-0.0.1.svg" alt="Logo b blanc sur fond Dusk" /></div>
-    <p class="press-cap"><strong>Logo b (Dusk)</strong> — Sur fond sombre.</p>
+    <p class="press-cap"><strong>Logo b (Dusk)</strong> : Sur fond sombre.</p>
     <p class="press-links"><a href="/images/beonux-symbol-white.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
     <div class="press-specimen press-specimen-porcelain"><img src="https://cloudcdn.pro/beonux/v1/images/press/symbol-black-0.0.1.svg" alt="Logo b sombre sur fond Porcelaine" /></div>
-    <p class="press-cap"><strong>Logo b (Porcelaine)</strong> — Sur fond clair.</p>
+    <p class="press-cap"><strong>Logo b (Porcelaine)</strong> : Sur fond clair.</p>
     <p class="press-links"><a href="/images/beonux-symbol-black.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
     <div class="press-specimen press-specimen-dusk"><img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-white-0.0.1.svg" alt="Logotype blanc Beonux sur fond Dusk" /></div>
-    <p class="press-cap"><strong>Logotype Beonux (Dusk)</strong> — Pour en-têtes sombres.</p>
+    <p class="press-cap"><strong>Logotype Beonux (Dusk)</strong> : Pour en-têtes sombres.</p>
     <p class="press-links"><a href="/images/beonux-wordmark-white.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
   <div class="press-card">
     <div class="press-specimen press-specimen-porcelain"><img src="https://cloudcdn.pro/beonux/v1/images/beonux/wordmark-black-0.0.1.svg" alt="Logotype sombre Beonux sur fond Porcelaine" /></div>
-    <p class="press-cap"><strong>Logotype Beonux (Porcelaine)</strong> — Pour fond clair.</p>
+    <p class="press-cap"><strong>Logotype Beonux (Porcelaine)</strong> : Pour fond clair.</p>
     <p class="press-links"><a href="/images/beonux-wordmark-black.svg" download>SVG</a> <a href="/downloads/beonux-logos-0.0.1.zip">ZIP</a></p>
   </div>
 </div>
