@@ -4,7 +4,7 @@
 
 ## Project mission
 
-Beonux is for people who keep many windows open. The windows sit in one long row. You can undo an update, and the assistant works on your own computer. All of its code is open.
+Beonux is for people who keep many windows open. The windows sit in one long row. An update waits until you ask for it, and the assistant works on your own computer. All of its code is open.
 
 ## Creator bio
 

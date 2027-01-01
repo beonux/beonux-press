@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/leadership/"
 related_1_label: "Who makes Beonux"
-related_2_href: "/reviewers-guide/"
-related_2_label: "Reviewer’s guide"
-related_3_href: "/faq/"
-related_3_label: "Press FAQ"
+related_2_href: "/faq/"
+related_2_label: "Press FAQ"
+related_3_href: "/reviewers-guide/"
+related_3_label: "Reviewer’s guide"
 ---
 
 ## Status and formats
@@ -164,7 +164,7 @@ At the centre of the experience is a window manager designed to respect your foc
 
 Made for the AI era, Beonux gives you room to work with AI on your terms. Its assistant waits to be asked, and stays off until you turn it on. It runs on your own computer, and reads your files only if you allow it. If you choose an online service or an agent, it opens beside your work, in its own window.
 
-Beneath the surface, Beonux protects what matters most. The system stays apart from your files, and each update sits beside the version you know. If you don’t like it, go back.
+Beneath the surface, Beonux protects what matters most. The system stays apart from your files, and each update sits beside the version you know.
 
 Connect to another computer over SSH, and Beonux uses quantum-ready encryption if the other side supports it. Need more? Portable apps and separate development environments fit right in without disturbing the calm.
 

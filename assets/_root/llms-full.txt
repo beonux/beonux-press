@@ -28,7 +28,7 @@ At the centre of the experience is a window manager designed to respect your foc
 
 Made for the AI era, Beonux gives you room to work with AI on your terms. Its assistant waits to be asked, and stays off until you turn it on. It runs on your own computer, and reads your files only if you allow it. If you choose an online service or an agent, it opens beside your work, in its own window.
 
-Beneath the surface, Beonux protects what matters most. The system stays apart from your files, and each update sits beside the version you know. If you don’t like it, go back.
+Beneath the surface, Beonux protects what matters most. The system stays apart from your files, and each update sits beside the version you know.
 
 Connect to another computer over SSH, and Beonux uses quantum-ready encryption if the other side supports it. Need more? Portable apps and separate development environments fit right in without disturbing the calm.
 
@@ -69,7 +69,7 @@ Beonux lets you change your daily apps while keeping the base system steady.
 
 ## Hardware profiles and recovery
 
-Beonux 0.0.1 is one image, `beonux-v3_0.0.1.raw.xz`. It is for most Intel and AMD PCs. NVIDIA cards are not supported yet. Intel Macs are not tested yet.
+Beonux 0.0.1 is one image, `beonux-v0.0.1.raw.xz`. It is for most Intel and AMD PCs. NVIDIA cards are not supported yet. Intel Macs are not tested yet.
 
 Our live USB target is a ready desktop within 60 seconds. Test each Intel Mac model on its own, and note that A/B fail tests need live checks.
 
@@ -225,9 +225,9 @@ Try the scrolling desktop first. Open a third app and scroll back to the first w
 
 Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store settings in `~/.config` and data in `~/.local/share`. For pacman or AUR builds, create an Arch Distrobox container.
 
-## Can I roll back an update?
+## How do updates work?
 
-Yes. Beonux keeps the previous version beside the new one, and you can return to it. Keep a separate backup of your own files.
+An update goes beside the version in use, and only when a person asks for it. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
 
 ## What is missing from 0.0.1?
 
@@ -253,7 +253,7 @@ OpenSSH prefers `mlkem768x25519-sha256` when talking to modern servers. Older se
 
 ## Project mission
 
-Beonux is for people who keep many windows open. The windows sit in one long row. You can undo an update, and the assistant works on your own computer. All of its code is open.
+Beonux is for people who keep many windows open. The windows sit in one long row. An update waits until you ask for it, and the assistant works on your own computer. All of its code is open.
 
 ## Creator bio
 

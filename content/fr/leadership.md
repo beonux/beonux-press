@@ -132,13 +132,13 @@ related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
 related_2_href: "/fr/contact/"
 related_2_label: "Contacts presse"
-related_3_href: "/fr/media-gallery/"
-related_3_label: "Images"
+related_3_href: "/fr/downloads/"
+related_3_label: "Tous les fichiers (ZIP/PDF)"
 ---
 
 ## Mission du projet
 
-Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour peut s’annuler et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
+Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour attend votre accord et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
 
 ## Biographie du créateur
 

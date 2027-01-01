@@ -4,7 +4,7 @@
 
 ## Mission du projet
 
-Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour peut s’annuler et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
+Beonux s’adresse à ceux qui gardent beaucoup de fenêtres ouvertes et veulent un système discret. Les fenêtres forment une longue rangée, une mise à jour attend votre accord et l’assistant travaille sur votre ordinateur. Tout le code est ouvert.
 
 ## Biographie du créateur
 

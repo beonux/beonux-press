@@ -128,10 +128,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/media-gallery/"
 related_1_label: "Images"
-related_2_href: "/fr/reviewers-guide/"
-related_2_label: "Guide des testeurs"
-related_3_href: "/fr/downloads/"
-related_3_label: "Tous les fichiers (ZIP/PDF)"
+related_2_href: "/fr/downloads/"
+related_2_label: "Tous les fichiers (ZIP/PDF)"
+related_3_href: "/fr/reviewers-guide/"
+related_3_label: "Guide des testeurs"
 ---
 
 ## Télécharger la présentation

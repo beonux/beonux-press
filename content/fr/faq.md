@@ -117,8 +117,8 @@ toc_1: "Pourquoi essayer face à Arch ou CachyOS ?"
 toc_1_id: "pourquoi-essayer-face-a-arch-ou-cachyos"
 toc_2: "Où vont mes apps ?"
 toc_2_id: "ou-vont-mes-apps"
-toc_3: "Puis-je revenir en arrière ?"
-toc_3_id: "puis-je-revenir-en-arriere"
+toc_3: "Comment se passent les mises à jour ?"
+toc_3_id: "comment-se-passent-les-mises-a-jour"
 toc_4: "Que manque-t-il à la 0.0.1 ?"
 toc_4_id: "que-manque-t-il-a-la-0-0-1"
 toc_5: "Le bureau appelle-t-il le web ?"
@@ -152,9 +152,9 @@ Testez d’abord le bureau à fenêtres défilantes. Ouvrez une troisième fenê
 
 Placez vos AppImages sûres dans `~/Applications`. Les apps XDG rangent leurs réglages dans `~/.config` et `~/.local/share`. Pour pacman ou AUR, utilisez un conteneur Arch Distrobox.
 
-## Puis-je revenir en arrière ?
+## Comment se passent les mises à jour ?
 
-Oui. Beonux garde la version précédente à côté de la nouvelle, et vous pouvez y revenir. Gardez une sauvegarde à part de vos fichiers.
+Une mise à jour s’installe à côté de la version en service, et seulement à la demande. Si une nouvelle version ne démarre pas, l’ordinateur lance la précédente. Nous l’avons testé dans des machines virtuelles. Gardez une sauvegarde à part de vos fichiers.
 
 ## Que manque-t-il à la 0.0.1 ?
 

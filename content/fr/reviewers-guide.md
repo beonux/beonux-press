@@ -132,8 +132,8 @@ related_1_href: "/fr/press-release/"
 related_1_label: "Communiqué de presse"
 related_2_href: "/fr/fact-sheet/"
 related_2_label: "Fiche technique"
-related_3_href: "/fr/briefing-deck/"
-related_3_label: "Présentation presse"
+related_3_href: "/fr/faq/"
+related_3_label: "FAQ presse"
 ---
 
 ## État et fichiers

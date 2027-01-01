@@ -12,9 +12,9 @@ Try the scrolling desktop first. Open a third app and scroll back to the first w
 
 Put trusted desktop AppImages into `~/Applications`. Standard XDG apps store settings in `~/.config` and data in `~/.local/share`. For pacman or AUR builds, create an Arch Distrobox container.
 
-## Can I roll back an update?
+## How do updates work?
 
-Yes. Beonux keeps the previous version beside the new one, and you can return to it. Keep a separate backup of your own files.
+An update goes beside the version in use, and only when a person asks for it. If a new version does not start, the computer starts the one before. We have tested this in virtual computers. Keep a separate backup of your own files.
 
 ## What is missing from 0.0.1?
 
